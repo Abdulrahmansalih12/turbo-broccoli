@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SH — ساعات فاخرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E0C09;
+  --bg2:#16120D;
+  --surface:#1D1812;
+  --line:rgba(201,164,92,.18);
+  --gold:#C9A45C;
+  --gold-bright:#E8C988;
+  --ivory:#F2EAD9;
+  --muted:#9A8C75;
+  --dial:#1A2B3C;
+  --case:#C9A45C;
+  --strap:#3E2A1B;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ivory);
+  font-family:'Tajawal',sans-serif;
+  overflow-x:hidden;
+  line-height:1.7;
+}
+::selection{background:var(--gold);color:#0E0C09}
+h1,h2,h3{font-family:'Amiri',serif;font-weight:700}
+.latin{font-family:'Marcellus',serif}
+
+/* ============ PRELOADER ============ */
+#preloader{
+  position:fixed;inset:0;background:var(--bg);z-index:1000;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;
+  transition:opacity .8s var(--ease), visibility .8s;
+}
+#preloader.done{opacity:0;visibility:hidden}
+#preloader svg{width:140px;height:100px}
+#preloader .mono-path{
+  fill:none;stroke:var(--gold);stroke-width:2;
+  stroke-dasharray:600;stroke-dashoffset:600;
+  animation:draw 2s var(--ease) forwards;
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+#preloader .pl-line{
+  width:0;height:1px;background:var(--gold);
+  animation:plline 1.6s .6s var(--ease) forwards;
+}
+@keyframes plline{to{width:180px}}
+#preloader .pl-text{
+  font-size:11px;letter-spacing:8px;color:var(--muted);
+  opacity:0;animation:fadeup 1s 1.2s forwards;
+}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ============ NAV ============ */
+nav{
+  position:fixed;top:0;right:0;left:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 5vw;
+  background:linear-gradient(to bottom, rgba(14,12,9,.92), rgba(14,12,9,0));
+  backdrop-filter:blur(0px);
+  transition:all .5s var(--ease);
+}
+nav.scrolled{
+  background:rgba(14,12,9,.85);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+  padding:14px 5vw;
+}
+.logo{
+  font-family:'Marcellus',serif;font-size:30px;color:var(--gold);
+  letter-spacing:4px;text-decoration:none;position:relative;
+}
+.logo span{color:var(--ivory)}
+.nav-links{display:flex;gap:34px;list-style:none}
+.nav-links a{
+  color:var(--muted);text-decoration:none;font-size:14px;letter-spacing:1px;
+  position:relative;transition:color .3s;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-6px;right:0;width:0;height:1px;
+  background:var(--gold);transition:width .4s var(--ease);
+}
+.nav-links a:hover{color:var(--ivory)}
+.nav-links a:hover::after{width:100%}
+.cart-btn{
+  position:relative;background:none;border:1px solid var(--line);
+  color:var(--gold);width:46px;height:46px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .35s var(--ease);font-size:18px;
+}
+.cart-btn:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,164,92,.18)}
+.cart-count{
+  position:absolute;top:-5px;left:-5px;background:var(--gold);color:#0E0C09;
+  font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  transform:scale(0);transition:transform .4s cubic-bezier(.34,1.8,.64,1);
+}
+.cart-count.show{transform:scale(1)}
+.cart-count.pop{animation:pop .45s cubic-bezier(.34,2.2,.64,1)}
+@keyframes pop{50%{transform:scale(1.5)}}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;padding:120px 6vw 60px;gap:40px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 70% at 28% 50%, rgba(201,164,92,.09), transparent 65%);
+  pointer-events:none;
+}
+.hero-text{position:relative;z-index:2}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  color:var(--gold);font-size:13px;letter-spacing:5px;margin-bottom:26px;
+  opacity:0;animation:fadeup .9s 2.2s var(--ease) forwards;
+}
+.eyebrow::before{content:'';width:44px;height:1px;background:var(--gold)}
+.hero h1{
+  font-size:clamp(44px,5.6vw,82px);line-height:1.25;margin-bottom:24px;
+}
+.hero h1 .reveal-line{display:block;overflow:hidden}
+.hero h1 .reveal-line i{
+  display:block;font-style:normal;transform:translateY(110%);
+  animation:lineup 1.1s var(--ease) forwards;
+}
+.hero h1 .reveal-line:nth-child(1) i{animation-delay:2.3s}
+.hero h1 .reveal-line:nth-child(2) i{animation-delay:2.45s}
+.hero h1 .gold-grad{
+  background:linear-gradient(110deg,var(--gold) 20%,var(--gold-bright) 50%,var(--gold) 80%);
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:lineup 1.1s 2.45s var(--ease) forwards, shimmer 4s 3.5s linear infinite;
+}
+@keyframes lineup{to{transform:translateY(0)}}
+@keyframes shimmer{to{background-position:200% center}}
+.hero p{
+  color:var(--muted);max-width:440px;font-size:17px;font-weight:300;margin-bottom:40px;
+  opacity:0;animation:fadeup 1s 2.8s var(--ease) forwards;
+}
+.hero-cta{display:flex;gap:18px;opacity:0;animation:fadeup 1s 3s var(--ease) forwards}
+.btn{
+  padding:16px 38px;font-size:15px;font-family:'Tajawal';font-weight:500;letter-spacing:1px;
+  cursor:pointer;text-decoration:none;display:inline-block;
+  transition:all .4s var(--ease);position:relative;overflow:hidden;
+}
+.btn-gold{
+  background:var(--gold);color:#0E0C09;border:1px solid var(--gold);
+}
+.btn-gold::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  transform:translateX(100%);transition:transform .7s var(--ease);
+}
+.btn-gold:hover::before{transform:translateX(-100%)}
+.btn-gold:hover{box-shadow:0 12px 36px rgba(201,164,92,.35);transform:translateY(-3px)}
+.btn-ghost{background:transparent;color:var(--ivory);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+
+/* hero watch */
+.hero-watch{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  perspective:1200px;z-index:2;
+  opacity:0;animation:watchIn 1.6s 2s var(--ease) forwards;
+}
+@keyframes watchIn{
+  from{opacity:0;transform:translateY(60px) scale(.92)}
+  to{opacity:1;transform:none}
+}
+.watch-stage{
+  transform-style:preserve-3d;transition:transform .25s ease-out;
+  filter:drop-shadow(0 50px 80px rgba(0,0,0,.65)) drop-shadow(0 0 60px rgba(201,164,92,.1));
+}
+.hero-watch svg{width:min(46vw,520px);height:auto}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.ring-deco{
+  position:absolute;border:1px solid var(--line);border-radius:50%;
+  pointer-events:none;
+}
+.ring-deco.r1{width:560px;height:560px;animation:spin 60s linear infinite}
+.ring-deco.r2{width:680px;height:680px;border-style:dashed;opacity:.5;animation:spin 90s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.particles{position:absolute;inset:0;pointer-events:none;z-index:1}
+.particle{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:var(--gold);opacity:0;
+  animation:rise linear infinite;
+}
+@keyframes rise{
+  0%{opacity:0;transform:translateY(0) scale(.5)}
+  15%{opacity:.7}
+  85%{opacity:.4}
+  100%{opacity:0;transform:translateY(-90vh) scale(1.2)}
+}
+.scroll-hint{
+  position:absolute;bottom:30px;right:50%;transform:translateX(50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  color:var(--muted);font-size:11px;letter-spacing:4px;
+  opacity:0;animation:fadeup 1s 3.6s forwards;
+}
+.scroll-hint .wheel{
+  width:1px;height:46px;background:linear-gradient(var(--gold),transparent);
+  position:relative;overflow:hidden;
+}
+.scroll-hint .wheel::after{
+  content:'';position:absolute;top:-12px;right:0;width:1px;height:12px;background:var(--gold-bright);
+  animation:scrolldot 1.8s ease-in-out infinite;
+}
+@keyframes scrolldot{to{top:50px}}
+
+/* ============ MARQUEE ============ */
+.marquee{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  overflow:hidden;padding:22px 0;background:var(--bg2);
+  display:flex;white-space:nowrap;
+}
+.marquee-track{display:flex;gap:60px;animation:marquee 30s linear infinite;padding-left:60px}
+.marquee span{
+  font-family:'Marcellus',serif;font-size:16px;letter-spacing:6px;color:var(--muted);
+  display:flex;align-items:center;gap:60px;
+}
+.marquee b{color:var(--gold);font-weight:400}
+@keyframes marquee{to{transform:translateX(50%)}}
+
+/* ============ SECTIONS ============ */
+section{padding:110px 6vw}
+.sec-head{text-align:center;margin-bottom:70px}
+.sec-head .eyebrow{animation:none;opacity:1;margin-bottom:16px}
+.sec-head h2{font-size:clamp(34px,4vw,56px)}
+.sec-head p{color:var(--muted);max-width:520px;margin:14px auto 0;font-weight:300}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.22s}.reveal.d3{transition-delay:.34s}
+.reveal.d4{transition-delay:.46s}.reveal.d5{transition-delay:.58s}.reveal.d6{transition-delay:.7s}
+
+/* ============ COLLECTION ============ */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;max-width:1300px;margin:0 auto}
+.card{
+  background:linear-gradient(170deg,var(--surface),var(--bg2));
+  border:1px solid var(--line);padding:38px 28px 30px;position:relative;
+  overflow:hidden;cursor:pointer;
+  transition:transform .55s var(--ease),border-color .55s,box-shadow .55s;
+}
+.card::before{ /* shine sweep */
+  content:'';position:absolute;top:0;bottom:0;width:60%;
+  background:linear-gradient(100deg,transparent,rgba(232,201,136,.07),transparent);
+  left:-80%;transform:skewX(-15deg);transition:left .8s var(--ease);
+}
+.card:hover::before{left:130%}
+.card:hover{
+  transform:translateY(-12px);border-color:rgba(201,164,92,.5);
+  box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 40px rgba(201,164,92,.08);
+}
+.card .watch-thumb{
+  display:flex;justify-content:center;margin-bottom:26px;
+  transition:transform .6s var(--ease);
+}
+.card:hover .watch-thumb{transform:scale(1.08) rotate(-4deg)}
+.card .watch-thumb svg{width:170px;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.card .tag{
+  position:absolute;top:18px;right:18px;font-size:11px;letter-spacing:2px;
+  color:var(--gold);border:1px solid var(--line);padding:5px 12px;border-radius:20px;
+  background:rgba(14,12,9,.6);
+}
+.card h3{font-size:23px;margin-bottom:4px}
+.card .latin-name{font-family:'Marcellus';font-size:12px;letter-spacing:3px;color:var(--muted);margin-bottom:14px}
+.card .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.card .price{font-family:'Marcellus';font-size:24px;color:var(--gold)}
+.card .add-btn{
+  background:none;border:1px solid var(--line);color:var(--ivory);
+  padding:10px 20px;font-family:'Tajawal';font-size:13px;cursor:pointer;
+  transition:all .35s var(--ease);
+}
+.card .add-btn:hover{background:var(--gold);color:#0E0C09;border-color:var(--gold)}
+.swatches{display:flex;gap:8px;margin-top:6px}
+.swatch{
+  width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid transparent;
+  transition:transform .3s var(--ease),border-color .3s;position:relative;
+}
+.swatch:hover{transform:scale(1.25)}
+.swatch.active{border-color:var(--gold-bright);transform:scale(1.18)}
+
+/* ============ CONFIGURATOR ============ */
+#config{background:radial-gradient(ellipse 70% 80% at 70% 40%, #1A150E, var(--bg) 70%)}
+.config-wrap{
+  display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;
+  max-width:1300px;margin:0 auto;
+}
+.config-stage{
+  display:flex;align-items:center;justify-content:center;position:relative;
+  perspective:1100px;min-height:480px;
+}
+.config-stage .ring-deco.r1{width:480px;height:480px}
+.config-stage .ring-deco.r2{width:580px;height:580px}
+#configWatchBox{transform-style:preserve-3d;transition:transform .25s ease-out}
+#configWatchBox svg{
+  width:min(40vw,440px);height:auto;
+  filter:drop-shadow(0 40px 70px rgba(0,0,0,.7));
+}
+#configWatchBox.morph{animation:morph .7s var(--ease)}
+@keyframes morph{
+  0%{transform:scale(1)}
+  35%{transform:scale(.94) rotate(-3deg)}
+  100%{transform:scale(1)}
+}
+.opt-group{margin-bottom:34px}
+.opt-group h4{
+  font-size:13px;letter-spacing:3px;color:var(--muted);margin-bottom:14px;
+  display:flex;align-items:center;gap:12px;font-weight:500;
+}
+.opt-group h4::after{content:'';flex:1;height:1px;background:var(--line)}
+.opt-group h4 b{color:var(--gold);font-weight:500}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);
+  padding:11px 20px;cursor:pointer;font-family:'Tajawal';font-size:14px;
+  transition:all .35s var(--ease);position:relative;
+}
+.chip:hover{border-color:var(--gold);color:var(--ivory);transform:translateY(-2px)}
+.chip.active{
+  background:var(--gold);color:#0E0C09;border-color:var(--gold);font-weight:700;
+  box-shadow:0 6px 20px rgba(201,164,92,.3);
+}
+.color-chips{display:flex;gap:12px;flex-wrap:wrap}
+.color-dot{
+  width:42px;height:42px;border-radius:50%;cursor:pointer;position:relative;
+  border:2px solid rgba(255,255,255,.12);
+  transition:transform .35s cubic-bezier(.34,1.6,.64,1),border-color .3s,box-shadow .3s;
+}
+.color-dot:hover{transform:scale(1.15) translateY(-2px)}
+.color-dot.active{
+  border-color:var(--gold-bright);transform:scale(1.15);
+  box-shadow:0 0 0 4px rgba(201,164,92,.18),0 8px 20px rgba(0,0,0,.4);
+}
+.color-dot.active::after{
+  content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:16px;text-shadow:0 1px 4px rgba(0,0,0,.7);
+}
+.config-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--line);padding-top:28px;margin-top:8px;
+}
+.config-price{font-family:'Marcellus';font-size:40px;color:var(--gold)}
+.config-price small{font-size:16px;color:var(--muted)}
+#configName{
+  font-family:'Amiri';font-size:20px;color:var(--ivory);margin-bottom:4px;
+  transition:opacity .3s;
+}
+
+/* ============ FEATURES ============ */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:1200px;margin:0 auto}
+.feat{
+  border:1px solid var(--line);padding:42px 32px;text-align:center;
+  background:linear-gradient(180deg,rgba(201,164,92,.03),transparent);
+  transition:all .5s var(--ease);
+}
+.feat:hover{border-color:rgba(201,164,92,.45);transform:translateY(-8px)}
+.feat .icon{
+  width:64px;height:64px;border:1px solid var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 22px;
+  font-size:26px;color:var(--gold);transition:all .5s var(--ease);
+}
+.feat:hover .icon{background:var(--gold);color:#0E0C09;transform:rotate(360deg)}
+.feat h3{font-size:21px;margin-bottom:10px}
+.feat p{color:var(--muted);font-size:14px;font-weight:300}
+
+/* ============ FOOTER ============ */
+footer{
+  border-top:1px solid var(--line);padding:60px 6vw 36px;text-align:center;
+  background:var(--bg2);
+}
+footer .logo{font-size:40px}
+footer p{color:var(--muted);font-size:13px;margin-top:14px;letter-spacing:1px}
+
+/* ============ CART DRAWER ============ */
+.cart-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
+  opacity:0;visibility:hidden;transition:all .45s var(--ease);z-index:200;
+}
+.cart-overlay.open{opacity:1;visibility:visible}
+.cart-drawer{
+  position:fixed;top:0;bottom:0;left:0;width:min(420px,92vw);z-index:201;
+  background:var(--bg2);border-right:1px solid var(--line);
+  transform:translateX(-105%);transition:transform .55s var(--ease);
+  display:flex;flex-direction:column;
+}
+.cart-drawer.open{transform:none}
+.cart-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:26px 28px;border-bottom:1px solid var(--line);
+}
+.cart-head h3{font-size:24px}
+.cart-close{background:none;border:none;color:var(--muted);font-size:26px;cursor:pointer;transition:color .3s,transform .3s}
+.cart-close:hover{color:var(--gold);transform:rotate(90deg)}
+.cart-items{flex:1;overflow-y:auto;padding:20px 28px}
+.cart-empty{text-align:center;color:var(--muted);padding:60px 0;font-weight:300}
+.cart-empty .big{font-size:48px;display:block;margin-bottom:14px;opacity:.5}
+.cart-item{
+  display:flex;gap:16px;align-items:center;padding:16px 0;
+  border-bottom:1px solid var(--line);
+  animation:slidein .5s var(--ease);
+}
+@keyframes slidein{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.cart-item .ci-dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);flex-shrink:0}
+.cart-item .ci-info{flex:1}
+.cart-item .ci-info h4{font-size:15px;font-family:'Tajawal';font-weight:500}
+.cart-item .ci-info small{color:var(--muted);font-size:12px}
+.cart-item .ci-price{font-family:'Marcellus';color:var(--gold)}
+.cart-item .ci-del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:17px;transition:color .3s}
+.cart-item .ci-del:hover{color:#D9694F}
+.cart-foot{padding:24px 28px;border-top:1px solid var(--line)}
+.cart-total{display:flex;justify-content:space-between;margin-bottom:18px;font-size:18px}
+.cart-total b{font-family:'Marcellus';color:var(--gold);font-size:24px}
+.checkout-btn{width:100%;text-align:center}
+
+/* fly to cart */
+.fly-dot{
+  position:fixed;width:18px;height:18px;border-radius:50%;background:var(--gold);
+  z-index:500;pointer-events:none;box-shadow:0 0 20px rgba(201,164,92,.7);
+}
+
+/* toast */
+.toast{
+  position:fixed;bottom:30px;right:50%;transform:translateX(50%) translateY(100px);
+  background:var(--surface);border:1px solid var(--gold);color:var(--ivory);
+  padding:14px 30px;font-size:14px;z-index:300;opacity:0;
+  transition:all .5s cubic-bezier(.34,1.5,.64,1);
+}
+.toast.show{transform:translateX(50%) translateY(0);opacity:1}
+.toast b{color:var(--gold)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:140px}
+  .hero p{margin:0 auto 36px}
+  .hero-cta{justify-content:center}
+  .eyebrow{justify-content:center}
+  .eyebrow::before{display:none}
+  .hero-watch{order:-1}
+  .hero-watch svg{width:min(70vw,360px)}
+  .ring-deco.r1{width:min(78vw,420px);height:min(78vw,420px)}
+  .ring-deco.r2{width:min(92vw,500px);height:min(92vw,500px)}
+  .config-wrap{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.15s !important;animation-iteration-count:1 !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <svg viewBox="0 0 140 100">
+    <path class="mono-path" d="M52 28 C52 18 42 14 32 14 C20 14 12 20 12 30 C12 50 50 46 50 68 C50 80 40 86 28 86 C16 86 8 80 8 70" />
+    <path class="mono-path" style="animation-delay:.3s" d="M74 14 L74 86 M128 14 L128 86 M74 50 L128 50" />
+  </svg>
+  <div class="pl-line"></div>
+  <div class="pl-text">SH · TIMEPIECES</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="logo" href="#">S<span>H</span></a>
+  <ul class="nav-links">
+    <li><a href="#collection">التشكيلة</a></li>
+    <li><a href="#config">صمّم ساعتك</a></li>
+    <li><a href="#why">لماذا SH</a></li>
+  </ul>
+  <button class="cart-btn" id="cartBtn" aria-label="السلة">🛍
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="particles" id="particles"></div>
+  <div class="hero-text">
+    <div class="eyebrow">SINCE 2026 · HANDCRAFTED</div>
+    <h1>
+      <span class="reveal-line"><i>الوقت ليس رقماً،</i></span>
+      <span class="reveal-line"><i class="gold-grad">الوقت أناقة.</i></span>
+    </h1>
+    <p>ساعات SH الفاخرة — تصميم دقيق، حركة سويسرية، وتفاصيل تُصنع يدوياً. اختر طرازك، لونك، ونقشتك الخاصة.</p>
+    <div class="hero-cta">
+      <a href="#config" class="btn btn-gold">صمّم ساعتك الآن</a>
+      <a href="#collection" class="btn btn-ghost">تصفح التشكيلة</a>
+    </div>
+  </div>
+  <div class="hero-watch">
+    <div class="ring-deco r1"></div>
+    <div class="ring-deco r2"></div>
+    <div class="watch-stage" id="heroStage">
+      <div class="float" id="heroWatch"></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>اكتشف</span><div class="wheel"></div></div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>SAPPHIRE CRYSTAL <b>✦</b> SWISS MOVEMENT <b>✦</b> 5 ATM <b>✦</b> HAND ASSEMBLED <b>✦</b> ضمان سنتان <b>✦</b> شحن مجاني <b>✦</b></span>
+    <span>SAPPHIRE CRYSTAL <b>✦</b> SWISS MOVEMENT <b>✦</b> 5 ATM <b>✦</b> HAND ASSEMBLED <b>✦</b> ضمان سنتان <b>✦</b> شحن مجاني <b>✦</b></span>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="sec-head reveal">
+    <div class="eyebrow" style="display:inline-flex">THE COLLECTION</div>
+    <h2>التشكيلة الحصرية</h2>
+    <p>ستة طرازات، كل طراز بألوان متعددة — مرّر فوق الساعة وجرّب الألوان مباشرة.</p>
+  </div>
+  <div class="grid" id="collectionGrid"></div>
+</section>
+
+<!-- CONFIGURATOR -->
+<section id="config">
+  <div class="sec-head reveal">
+    <div class="eyebrow" style="display:inline-flex">ATELIER SH</div>
+    <h2>صمّم ساعتك الخاصة</h2>
+    <p>اختر الميناء، النقشة، المعدن والسير — وشاهد ساعتك تتشكّل أمامك لحظياً.</p>
+  </div>
+  <div class="config-wrap">
+    <div class="config-stage reveal">
+      <div class="ring-deco r1"></div>
+      <div class="ring-deco r2"></div>
+      <div id="configWatchBox"></div>
+    </div>
+    <div class="config-panel reveal d2">
+      <div id="configName">SH Atelier — <span class="latin">CUSTOM</span></div>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:30px">قطعة تُجمّع حسب طلبك خلال ١٠ أيام</p>
+
+      <div class="opt-group">
+        <h4>لون الميناء <b id="dialLabel">أزرق ليلي</b></h4>
+        <div class="color-chips" id="dialColors"></div>
+      </div>
+
+      <div class="opt-group">
+        <h4>النقشة — MUSTER <b id="patternLabel">شعاع الشمس</b></h4>
+        <div class="chips" id="patternChips"></div>
+      </div>
+
+      <div class="opt-group">
+        <h4>معدن الهيكل <b id="caseLabel">ذهبي</b></h4>
+        <div class="color-chips" id="caseColors"></div>
+      </div>
+
+      <div class="opt-group">
+        <h4>السير <b id="strapLabel">جلد بني</b></h4>
+        <div class="color-chips" id="strapColors"></div>
+      </div>
+
+      <div class="config-foot">
+        <div>
+          <small style="color:var(--muted)">السعر الإجمالي</small>
+          <div class="config-price"><span id="configPrice">389</span> <small>€</small></div>
+        </div>
+        <button class="btn btn-gold" id="configAdd">أضف للسلة</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="why">
+  <div class="sec-head reveal">
+    <div class="eyebrow" style="display:inline-flex">WHY SH</div>
+    <h2>لماذا تختار SH؟</h2>
+  </div>
+  <div class="features">
+    <div class="feat reveal d1"><div class="icon">✦</div><h3>حرفية يدوية</h3><p>كل ساعة تُجمّع وتُفحص يدوياً قطعةً قطعة قبل الشحن.</p></div>
+    <div class="feat reveal d2"><div class="icon">◷</div><h3>حركة سويسرية</h3><p>دقة لا تتزحزح — حركة كوارتز وميكانيكية معتمدة.</p></div>
+    <div class="feat reveal d3"><div class="icon">⛨</div><h3>ضمان سنتان</h3><p>ضمان شامل واستبدال مجاني خلال ٣٠ يوماً.</p></div>
+    <div class="feat reveal d4"><div class="icon">➤</div><h3>شحن سريع</h3><p>شحن مجاني لجميع الطلبات مع تتبّع مباشر.</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="logo latin" href="#">S<span>H</span></a>
+  <p>SH TIMEPIECES © 2026 — الوقت أناقة</p>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>سلّتك</h3>
+    <button class="cart-close" id="cartClose">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>المجموع</span><b><span id="cartTotal">0</span> €</b></div>
+    <button class="btn btn-gold checkout-btn" id="checkoutBtn">إتمام الشراء</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= WATCH SVG GENERATOR ================= */
+let uid = 0;
+function watchSVG({dial='#1A2B3C', pattern='sunray', metal='#C9A45C', strap='#3E2A1B', live=false, id=null}={}){
+  const u = id || ('w' + (++uid));
+  const metalDark = shade(metal,-35), metalLight = shade(metal,40);
+  const dialDark = shade(dial,-30), dialLight = shade(dial,35);
+  const strapDark = shade(strap,-30);
+
+  // dial patterns (Muster)
+  let patternDef='', patternUse='';
+  if(pattern==='sunray'){
+    let rays='';
+    for(let i=0;i<60;i++){
+      const a=i*6*Math.PI/180;
+      rays+=`<line x1="200" y1="200" x2="${200+118*Math.cos(a)}" y2="${200+118*Math.sin(a)}" stroke="${dialLight}" stroke-width="${i%2?0.6:1.2}" opacity="${i%2?0.25:0.45}"/>`;
+    }
+    patternUse=`<g clip-path="url(#clip-${u})">${rays}</g>`;
+  } else if(pattern==='guilloche'){
+    let rings='';
+    for(let r=10;r<118;r+=9){
+      rings+=`<circle cx="200" cy="200" r="${r}" fill="none" stroke="${dialLight}" stroke-width="0.8" opacity="0.3"/>`;
+    }
+    for(let i=0;i<24;i++){
+      const a=i*15*Math.PI/180;
+      rings+=`<circle cx="${200+55*Math.cos(a)}" cy="${200+55*Math.sin(a)}" r="40" fill="none" stroke="${dialLight}" stroke-width="0.5" opacity="0.18"/>`;
+    }
+    patternUse=`<g clip-path="url(#clip-${u})">${rings}</g>`;
+  } else if(pattern==='skeleton'){
+    let gear='';
+    gear+=`<circle cx="160" cy="230" r="34" fill="none" stroke="${metalLight}" stroke-width="2" opacity="0.55"/>`;
+    gear+=`<circle cx="160" cy="230" r="22" fill="none" stroke="${metalLight}" stroke-width="1" opacity="0.4"/>`;
+    for(let i=0;i<10;i++){const a=i*36*Math.PI/180;gear+=`<line x1="${160+22*Math.cos(a)}" y1="${230+22*Math.sin(a)}" x2="${160+34*Math.cos(a)}" y2="${230+34*Math.sin(a)}" stroke="${metalLight}" stroke-width="2" opacity="0.5"/>`;}
+    gear+=`<circle cx="248" cy="168" r="26" fill="none" stroke="${metalLight}" stroke-width="2" opacity="0.5"/>`;
+    for(let i=0;i<8;i++){const a=i*45*Math.PI/180;gear+=`<line x1="${248+16*Math.cos(a)}" y1="${168+16*Math.sin(a)}" x2="${248+26*Math.cos(a)}" y2="${168+26*Math.sin(a)}" stroke="${metalLight}" stroke-width="2" opacity="0.45"/>`;}
+    gear+=`<circle cx="225" cy="255" r="16" fill="none" stroke="${metalLight}" stroke-width="1.5" opacity="0.45"/>`;
+    patternUse=`<g clip-path="url(#clip-${u})">${gear}</g>`;
+  } else if(pattern==='marble'){
+    patternUse=`<g clip-path="url(#clip-${u})" opacity="0.5">
+      <path d="M90 160 Q160 120 230 170 T320 200" fill="none" stroke="${dialLight}" stroke-width="2.5" opacity="0.5"/>
+      <path d="M100 240 Q180 280 250 230 T320 250" fill="none" stroke="${dialLight}" stroke-width="1.6" opacity="0.4"/>
+      <path d="M110 120 Q200 160 280 110" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.25"/>
+      <path d="M85 200 Q150 215 200 195 T310 175" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.2"/>
+    </g>`;
+  }
+
+  // hour markers
+  let markers='';
+  for(let i=0;i<12;i++){
+    const a=(i*30-90)*Math.PI/180;
+    if(i%3===0){
+      markers+=`<rect x="-3" y="-118" width="6" height="20" rx="1.5" fill="${metalLight}" transform="translate(200,200) rotate(${i*30})" />`;
+    } else {
+      markers+=`<circle cx="${200+106*Math.cos(a)}" cy="${200+106*Math.sin(a)}" r="2.6" fill="${metalLight}"/>`;
+    }
+  }
+
+  return `<svg viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="met-${u}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${metalLight}"/>
+        <stop offset="45%" stop-color="${metal}"/>
+        <stop offset="100%" stop-color="${metalDark}"/>
+      </linearGradient>
+      <radialGradient id="dial-${u}" cx="38%" cy="32%" r="85%">
+        <stop offset="0%" stop-color="${dialLight}"/>
+        <stop offset="55%" stop-color="${dial}"/>
+        <stop offset="100%" stop-color="${dialDark}"/>
+      </radialGradient>
+      <linearGradient id="strap-${u}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="${strapDark}"/>
+        <stop offset="50%" stop-color="${strap}"/>
+        <stop offset="100%" stop-color="${strapDark}"/>
+      </linearGradient>
+      <linearGradient id="glass-${u}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+        <stop offset="45%" stop-color="#ffffff" stop-opacity="0.02"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+      <clipPath id="clip-${u}"><circle cx="200" cy="200" r="120"/></clipPath>
+    </defs>
+
+    <!-- strap top -->
+    <path d="M150 18 L250 18 L242 78 L158 78 Z" fill="url(#strap-${u})" rx="8"/>
+    <rect x="150" y="10" width="100" height="14" rx="7" fill="${strapDark}"/>
+    <line x1="166" y1="34" x2="234" y2="34" stroke="${strapDark}" stroke-width="2" opacity="0.6"/>
+    <line x1="163" y1="52" x2="237" y2="52" stroke="${strapDark}" stroke-width="2" opacity="0.6"/>
+    <!-- strap bottom -->
+    <path d="M158 322 L242 322 L250 545 L150 545 Z" fill="url(#strap-${u})"/>
+    <rect x="150" y="538" width="100" height="14" rx="7" fill="${strapDark}"/>
+    <line x1="160" y1="370" x2="240" y2="370" stroke="${strapDark}" stroke-width="2" opacity="0.6"/>
+    <line x1="162" y1="420" x2="238" y2="420" stroke="${strapDark}" stroke-width="2" opacity="0.6"/>
+    <line x1="164" y1="470" x2="236" y2="470" stroke="${strapDark}" stroke-width="2" opacity="0.6"/>
+
+    <!-- lugs -->
+    <path d="M132 92 L150 60 L168 84 Z" fill="url(#met-${u})"/>
+    <path d="M268 92 L250 60 L232 84 Z" fill="url(#met-${u})"/>
+    <path d="M132 308 L150 340 L168 316 Z" fill="url(#met-${u})"/>
+    <path d="M268 308 L250 340 L232 316 Z" fill="url(#met-${u})"/>
+
+    <!-- crown -->
+    <rect x="346" y="188" width="20" height="24" rx="5" fill="url(#met-${u})"/>
+    <line x1="352" y1="190" x2="352" y2="210" stroke="${metalDark}" stroke-width="1.5"/>
+    <line x1="358" y1="190" x2="358" y2="210" stroke="${metalDark}" stroke-width="1.5"/>
+
+    <!-- case -->
+    <circle cx="200" cy="200" r="152" fill="url(#met-${u})"/>
+    <circle cx="200" cy="200" r="152" fill="none" stroke="${metalDark}" stroke-width="1.5"/>
+    <circle cx="200" cy="200" r="136" fill="${metalDark}"/>
+    <circle cx="200" cy="200" r="130" fill="url(#met-${u})"/>
+
+    <!-- dial -->
+    <circle cx="200" cy="200" r="120" fill="url(#dial-${u})"/>
+    ${patternUse}
+    <circle cx="200" cy="200" r="120" fill="none" stroke="${metalDark}" stroke-width="1" opacity="0.6"/>
+    ${markers}
+
+    <!-- brand -->
+    <text x="200" y="155" text-anchor="middle" fill="${metalLight}" font-family="Marcellus, serif" font-size="22" letter-spacing="6">SH</text>
+    <text x="200" y="268" text-anchor="middle" fill="${metalLight}" font-family="Marcellus, serif" font-size="9" letter-spacing="3" opacity="0.7">SWISS MADE</text>
+
+    <!-- hands -->
+    <g class="hand-h" id="${u}-h" transform-origin="200 200">
+      <rect x="196.5" y="135" width="7" height="70" rx="3.5" fill="${metalLight}"/>
+    </g>
+    <g class="hand-m" id="${u}-m" transform-origin="200 200">
+      <rect x="198" y="103" width="4" height="102" rx="2" fill="${metalLight}"/>
+    </g>
+    <g class="hand-s" id="${u}-s" transform-origin="200 200">
+      <line x1="200" y1="226" x2="200" y2="95" stroke="#D9694F" stroke-width="2"/>
+      <circle cx="200" cy="200" r="5" fill="#D9694F"/>
+    </g>
+    <circle cx="200" cy="200" r="3" fill="${metalLight}"/>
+
+    <!-- glass reflection -->
+    <ellipse cx="160" cy="150" rx="95" ry="70" fill="url(#glass-${u})" transform="rotate(-20 160 150)"/>
+  </svg>`;
+}
+
+function shade(hex,p){
+  const n=parseInt(hex.slice(1),16);
+  let r=(n>>16)+p, g=((n>>8)&255)+p, b=(n&255)+p;
+  r=Math.max(0,Math.min(255,r));g=Math.max(0,Math.min(255,g));b=Math.max(0,Math.min(255,b));
+  return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+}
+
+/* ================= LIVE CLOCK ================= */
+const liveWatches = []; // {hid,mid,sid}
+function tick(){
+  const now=new Date();
+  const s=now.getSeconds()+now.getMilliseconds()/1000;
+  const m=now.getMinutes()+s/60;
+  const h=(now.getHours()%12)+m/60;
+  liveWatches.forEach(w=>{
+    const eh=document.getElementById(w+'-h'), em=document.getElementById(w+'-m'), es=document.getElementById(w+'-s');
+    if(eh){eh.setAttribute('transform',`rotate(${h*30} 200 200)`);}
+    if(em){em.setAttribute('transform',`rotate(${m*6} 200 200)`);}
+    if(es){es.setAttribute('transform',`rotate(${s*6} 200 200)`);}
+  });
+  requestAnimationFrame(tick);
+}
+
+/* ================= HERO WATCH ================= */
+const heroState={dial:'#1A2B3C',pattern:'sunray',metal:'#C9A45C',strap:'#3E2A1B'};
+document.getElementById('heroWatch').innerHTML = watchSVG({...heroState, id:'hero'});
+liveWatches.push('hero');
+
+/* tilt 3D */
+function addTilt(stageId, max=12){
+  const stage=document.getElementById(stageId);
+  if(!stage) return;
+  const parent=stage.closest('section')||stage.closest('header');
+  parent.addEventListener('mousemove',e=>{
+    const r=stage.getBoundingClientRect();
+    const x=(e.clientX-(r.left+r.width/2))/r.width;
+    const y=(e.clientY-(r.top+r.height/2))/r.height;
+    stage.style.transform=`rotateY(${x*max}deg) rotateX(${-y*max}deg)`;
+  });
+  parent.addEventListener('mouseleave',()=>{stage.style.transform='rotateY(0) rotateX(0)'});
+}
+addTilt('heroStage');
+
+/* particles */
+const pBox=document.getElementById('particles');
+for(let i=0;i<26;i++){
+  const p=document.createElement('div');p.className='particle';
+  p.style.right=Math.random()*100+'%';
+  p.style.bottom='-10px';
+  p.style.animationDuration=(7+Math.random()*9)+'s';
+  p.style.animationDelay=(Math.random()*10)+'s';
+  p.style.width=p.style.height=(2+Math.random()*3)+'px';
+  p.style.opacity=0;
+  pBox.appendChild(p);
+}
+
+/* ================= COLLECTION ================= */
+const models=[
+  {ar:'الليل الملكي', latin:'ROYAL NIGHT', price:329, tag:'الأكثر مبيعاً', pattern:'sunray', metal:'#C9A45C', strap:'#1C1C1E',
+   colors:['#1A2B3C','#101014','#27343F','#3A1F2B']},
+  {ar:'الصحراء', latin:'SAHARA', price:289, tag:'جديد', pattern:'guilloche', metal:'#D8B98C', strap:'#3E2A1B',
+   colors:['#C9B48F','#8C6B45','#4A3826','#A88A5E']},
+  {ar:'الزمرّد', latin:'EMERALD', price:359, tag:'محدود', pattern:'guilloche', metal:'#C9A45C', strap:'#10241C',
+   colors:['#14352A','#0E2A21','#1E4A39','#0F3D2E']},
+  {ar:'الهيكل المكشوف', latin:'SKELETON X', price:449, tag:'حرفية', pattern:'skeleton', metal:'#B9BCC4', strap:'#1C1C1E',
+   colors:['#15161B','#1E2026','#26282F','#101014']},
+  {ar:'الرخام الأبيض', latin:'MARBLE BLANC', price:309, tag:'أنيق', pattern:'marble', metal:'#D4AF6A', strap:'#5C4632',
+   colors:['#D8D2C4','#C5BBA6','#B0A890','#E2DCCE']},
+  {ar:'الياقوت', latin:'RUBY', price:339, tag:'فاخر', pattern:'sunray', metal:'#C9A45C', strap:'#2B0E12',
+   colors:['#4A1620','#5C1B27','#38101A','#6B2230']},
+];
+
+const grid=document.getElementById('collectionGrid');
+models.forEach((m,mi)=>{
+  const card=document.createElement('div');
+  card.className='card reveal d'+((mi%3)+1);
+  const wid='card'+mi;
+  card.innerHTML=`
+    <span class="tag">${m.tag}</span>
+    <div class="watch-thumb" id="${wid}-box">${watchSVG({dial:m.colors[0],pattern:m.pattern,metal:m.metal,strap:m.strap,id:wid})}</div>
+    <h3>${m.ar}</h3>
+    <div class="latin-name">${m.latin}</div>
+    <div class="swatches">${m.colors.map((c,ci)=>`<div class="swatch ${ci===0?'active':''}" style="background:${c}" data-c="${ci}"></div>`).join('')}</div>
+    <div class="price-row">
+      <div class="price">${m.price} €</div>
+      <button class="add-btn">أضف للسلة +</button>
+    </div>`;
+  grid.appendChild(card);
+  liveWatches.push(wid);
+
+  // swatch switching with morph animation
+  card.querySelectorAll('.swatch').forEach(sw=>{
+    sw.addEventListener('click',e=>{
+      e.stopPropagation();
+      card.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+      sw.classList.add('active');
+      const box=document.getElementById(wid+'-box');
+      box.style.transition='transform .25s, opacity .25s';
+      box.style.opacity='0';box.style.transform='scale(.85) rotate(-8deg)';
+      setTimeout(()=>{
+        box.innerHTML=watchSVG({dial:m.colors[+sw.dataset.c],pattern:m.pattern,metal:m.metal,strap:m.strap,id:wid});
+        box.style.opacity='1';box.style.transform='';
+      },220);
+    });
+  });
+
+  card.querySelector('.add-btn').addEventListener('click',e=>{
+    e.stopPropagation();
+    const activeColor=m.colors[+card.querySelector('.swatch.active').dataset.c];
+    addToCart({name:m.ar+' — '+m.latin, price:m.price, color:activeColor}, e.target);
+  });
+});
+
+/* ================= CONFIGURATOR ================= */
+const cfg={dial:'#1A2B3C',pattern:'sunray',metal:'#C9A45C',strap:'#3E2A1B'};
+const dialOpts=[
+  {c:'#1A2B3C',n:'أزرق ليلي'},{c:'#101014',n:'أسود فحمي'},{c:'#14352A',n:'أخضر زمرّدي'},
+  {c:'#4A1620',n:'أحمر ياقوتي'},{c:'#C9B48F',n:'رملي'},{c:'#D8D2C4',n:'أبيض عاجي'},
+];
+const patternOpts=[
+  {k:'sunray',n:'شعاع الشمس',add:0},{k:'guilloche',n:'غيوشيه',add:30},
+  {k:'skeleton',n:'هيكل مكشوف',add:90},{k:'marble',n:'رخامي',add:40},
+];
+const caseOpts=[
+  {c:'#C9A45C',n:'ذهبي',add:0},{c:'#B9BCC4',n:'فضي',add:0},
+  {c:'#C98A6B',n:'ذهبي وردي',add:25},{c:'#3A3A40',n:'أسود مطفي',add:20},
+];
+const strapOpts=[
+  {c:'#3E2A1B',n:'جلد بني',add:0},{c:'#1C1C1E',n:'جلد أسود',add:0},
+  {c:'#10241C',n:'جلد أخضر',add:15},{c:'#8A8D96',n:'ستانلس ستيل',add:45},
+];
+const BASE=389;
+
+function renderConfigWatch(){
+  const box=document.getElementById('configWatchBox');
+  box.classList.remove('morph');void box.offsetWidth;
+  box.classList.add('morph');
+  setTimeout(()=>{
+    box.innerHTML=watchSVG({...cfg,id:'cfg'});
+    if(!liveWatches.includes('cfg')) liveWatches.push('cfg');
+  },180);
+}
+document.getElementById('configWatchBox').innerHTML=watchSVG({...cfg,id:'cfg'});
+liveWatches.push('cfg');
+addTilt('configWatchBox',9);
+
+function buildChips(){
+  const dc=document.getElementById('dialColors');
+  dialOpts.forEach((o,i)=>{
+    const d=document.createElement('div');
+    d.className='color-dot'+(i===0?' active':'');d.style.background=o.c;d.title=o.n;
+    d.onclick=()=>{select(dc,d);cfg.dial=o.c;document.getElementById('dialLabel').textContent=o.n;update();};
+    dc.appendChild(d);
+  });
+  const pc=document.getElementById('patternChips');
+  patternOpts.forEach((o,i)=>{
+    const d=document.createElement('button');
+    d.className='chip'+(i===0?' active':'');d.textContent=o.n+(o.add?` +${o.add}€`:'');
+    d.onclick=()=>{select(pc,d);cfg.pattern=o.k;document.getElementById('patternLabel').textContent=o.n;update();};
+    pc.appendChild(d);
+  });
+  const cc=document.getElementById('caseColors');
+  caseOpts.forEach((o,i)=>{
+    const d=document.createElement('div');
+    d.className='color-dot'+(i===0?' active':'');d.style.background=`linear-gradient(135deg, ${shade(o.c,40)}, ${o.c}, ${shade(o.c,-30)})`;d.title=o.n;
+    d.onclick=()=>{select(cc,d);cfg.metal=o.c;document.getElementById('caseLabel').textContent=o.n;update();};
+    cc.appendChild(d);
+  });
+  const sc=document.getElementById('strapColors');
+  strapOpts.forEach((o,i)=>{
+    const d=document.createElement('div');
+    d.className='color-dot'+(i===0?' active':'');d.style.background=o.c;d.title=o.n;
+    d.onclick=()=>{select(sc,d);cfg.strap=o.c;document.getElementById('strapLabel').textContent=o.n;update();};
+    sc.appendChild(d);
+  });
+}
+function select(parent,el){parent.querySelectorAll('.active').forEach(x=>x.classList.remove('active'));el.classList.add('active');}
+buildChips();
+
+let currentPrice=BASE;
+function calcPrice(){
+  const p=patternOpts.find(o=>o.k===cfg.pattern)?.add||0;
+  const c=caseOpts.find(o=>o.c===cfg.metal)?.add||0;
+  const s=strapOpts.find(o=>o.c===cfg.strap)?.add||0;
+  return BASE+p+c+s;
+}
+function update(){
+  renderConfigWatch();
+  const target=calcPrice();
+  animateNumber(document.getElementById('configPrice'),currentPrice,target,500);
+  currentPrice=target;
+}
+function animateNumber(el,from,to,dur){
+  const t0=performance.now();
+  function step(t){
+    const k=Math.min(1,(t-t0)/dur);
+    const e=1-Math.pow(1-k,3);
+    el.textContent=Math.round(from+(to-from)*e);
+    if(k<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+document.getElementById('configAdd').addEventListener('click',e=>{
+  const dialName=document.getElementById('dialLabel').textContent;
+  const patName=document.getElementById('patternLabel').textContent;
+  addToCart({name:`SH Atelier — ${dialName} / ${patName}`,price:currentPrice,color:cfg.dial},e.target);
+});
+
+/* ================= CART ================= */
+const cart=[];
+const drawer=document.getElementById('cartDrawer');
+const overlay=document.getElementById('cartOverlay');
+function openCart(){drawer.classList.add('open');overlay.classList.add('open');renderCart();}
+function closeCart(){drawer.classList.remove('open');overlay.classList.remove('open');}
+document.getElementById('cartBtn').onclick=openCart;
+document.getElementById('cartClose').onclick=closeCart;
+overlay.onclick=closeCart;
+
+function addToCart(item,sourceEl){
+  cart.push(item);
+  flyToCart(sourceEl);
+  setTimeout(()=>{
+    const cc=document.getElementById('cartCount');
+    cc.textContent=cart.length;
+    cc.classList.add('show');
+    cc.classList.remove('pop');void cc.offsetWidth;cc.classList.add('pop');
+    showToast(`تمت إضافة <b>${item.name}</b> للسلة ✓`);
+  },650);
+}
+function flyToCart(src){
+  const dot=document.createElement('div');dot.className='fly-dot';
+  const r=src.getBoundingClientRect();
+  const target=document.getElementById('cartBtn').getBoundingClientRect();
+  dot.style.left=r.left+r.width/2+'px';dot.style.top=r.top+'px';
+  document.body.appendChild(dot);
+  const dx=target.left+target.width/2-(r.left+r.width/2);
+  const dy=target.top+target.height/2-r.top;
+  dot.animate([
+    {transform:'translate(0,0) scale(1)',opacity:1},
+    {transform:`translate(${dx*0.5}px,${dy-130}px) scale(1.1)`,opacity:1,offset:0.5},
+    {transform:`translate(${dx}px,${dy}px) scale(0.2)`,opacity:0.6}
+  ],{duration:700,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=()=>dot.remove();
+}
+function renderCart(){
+  const box=document.getElementById('cartItems');
+  if(!cart.length){
+    box.innerHTML='<div class="cart-empty"><span class="big">◷</span>سلّتك فارغة بعد...<br>الوقت يمضي، اختر ساعتك!</div>';
+  } else {
+    box.innerHTML=cart.map((it,i)=>`
+      <div class="cart-item">
+        <div class="ci-dot" style="background:radial-gradient(circle at 35% 30%, ${shade(it.color,40)}, ${it.color})"></div>
+        <div class="ci-info"><h4>${it.name}</h4><small>قطعة واحدة</small></div>
+        <div class="ci-price">${it.price} €</div>
+        <button class="ci-del" data-i="${i}">×</button>
+      </div>`).join('');
+    box.querySelectorAll('.ci-del').forEach(b=>b.onclick=()=>{
+      cart.splice(+b.dataset.i,1);renderCart();
+      const cc=document.getElementById('cartCount');
+      cc.textContent=cart.length;
+      if(!cart.length)cc.classList.remove('show');
+    });
+  }
+  const total=cart.reduce((s,i)=>s+i.price,0);
+  animateNumber(document.getElementById('cartTotal'),+document.getElementById('cartTotal').textContent||0,total,400);
+}
+document.getElementById('checkoutBtn').onclick=()=>{
+  if(!cart.length){showToast('سلّتك فارغة — اختر ساعة أولاً');return;}
+  showToast('شكراً لك! <b>طلبك قيد المعالجة</b> ✦');
+  cart.length=0;renderCart();
+  document.getElementById('cartCount').classList.remove('show');
+  setTimeout(closeCart,1200);
+};
+
+let toastTimer;
+function showToast(html){
+  const t=document.getElementById('toast');
+  t.innerHTML=html;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ================= SCROLL FX ================= */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',scrollY>60);
+},{passive:true});
+
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ================= INIT ================= */
+requestAnimationFrame(tick);
+setTimeout(()=>document.getElementById('preloader').classList.add('done'),2100);
+</script>
+</body>
+</html>
