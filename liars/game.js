@@ -54,13 +54,13 @@ function play(c,o,k,t){
  bottle(){noise(0,.05,1.3,'highpass',2500,3500,.7,.4);tone(0,.07,.5,260,120,.2);for(let i=0;i<11;i++){const f=2400+R()*5200;tone(i*.022+R()*.03,.08+R()*.2,.13*(1-i/14),f,f*.985,.5)}noise(.08,.4,.22,'highpass',4500,6000,.7,.4)},
  win(){for(const a of[0,.16,.38])for(const[f,v]of[[1870,.2],[3120,.13],[4890,.07]]){tone(a,.75,v,f*(1+a*.06),f*(1+a*.06)*.997,.5)}tone(.0,.12,.4,140,70,.2)}}[k]||(()=>{}))()}
 // The gun is a real recording: S&W 642 .38 Special from The Free Firearm Sound Library (CC0), mixed for a small room.
-const seq=(n,k)=>Array.from({length:k},(_,i)=>n+(i+1)),REC={bang:seq('shot',3),cock:['cock'],click:['dry'],place:seq('place',4),slide:seq('slide',3),flip:['slide1','place2'],fan:['fan'],shuffle:['shuffle'],ooh:['ooh'],laugh:seq('laugh',2),ow:seq('ow',4),fall:['fall'],scrape:['scrape'],music:['music'],fire:['fire']},VOL={place:.55,slide:.3,flip:.6,fan:.4,shuffle:.35,ooh:.5,laugh:.45,ow:.75,scrape:.45},raw={},buf={};
+const seq=(n,k)=>Array.from({length:k},(_,i)=>n+(i+1)),REC={bang:seq('shot',3),cock:['cock'],click:['dry'],place:seq('place',4),slide:seq('slide',3),flip:['slide1','place2'],fan:['fan'],shuffle:['shuffle'],ooh:['ooh'],laugh:seq('laugh',2),ow:seq('ow',4),fall:['fall'],scrape:['scrape'],music:['music']},VOL={place:.55,slide:.3,flip:.6,fan:.4,shuffle:.35,ooh:.5,laugh:.45,ow:.75,scrape:.45},raw={},buf={};
 for(const f of new Set(Object.values(REC).flat()))raw[f]=fetch('snd/'+f+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
-// a quiet room: a far fireplace and a clock, and soft music only when asked; both drop away while a gun is raised
+// a silent room: nothing plays by itself, only soft music when asked; it drops away while a gun is raised
 let quiet=ls.get('quiet')??true;const bed={};
 const loop=k=>{if(!buf[k]||bed[k])return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[k];s.loop=true;g.gain.value=0;s.connect(g);g.connect(ac.destination);s.start();bed[k]=g;mixBed()};
-const mixBed=()=>{if(!ac)return;const tense=V&&(V.ph=='shoot'||V.ph=='shot'),set=(k,v)=>bed[k]?.gain.setTargetAtTime(mute?0:v,ac.currentTime,.5);set('music',quiet?0:tense?.03:voiceT>Date.now()?.06:.1);set('fire',tense?.05:.13)};
-const wake=()=>{if(ac)return;try{ac=new (window.AudioContext||webkitAudioContext)();out=rig(ac);for(const f in raw)raw[f].then(b=>b&&ac.decodeAudioData(b)).then(b=>{if(b){buf[f]=b;if(f=='music'||f=='fire')loop(f)}}).catch(()=>{})}catch{}};
+const mixBed=()=>{if(!ac)return;const tense=V&&(V.ph=='shoot'||V.ph=='shot'),set=(k,v)=>bed[k]?.gain.setTargetAtTime(mute?0:v,ac.currentTime,.5);set('music',quiet?0:tense?.03:voiceT>Date.now()?.06:.1)};
+const wake=()=>{if(ac)return;try{ac=new (window.AudioContext||webkitAudioContext)();out=rig(ac);for(const f in raw)raw[f].then(b=>b&&ac.decodeAudioData(b)).then(b=>{if(b){buf[f]=b;if(f=='music')loop(f)}}).catch(()=>{})}catch{}};
 addEventListener('pointerdown',()=>{wake();ac?.resume?.()},true);
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?!mic&&ac.suspend():ac.resume()});
 const snd=(k,rate)=>{if(mute||document.hidden)return;try{wake();ac.resume();const l=(REC[k]||[]).filter(f=>buf[f]);if(l.length){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[l[ri(l.length)]];s.playbackRate.value=rate||(k=='bang'||k=='place'||k=='slide'||k=='flip'?.94+R()*.1:1);g.gain.value=VOL[k]??1;s.connect(g);g.connect(ac.destination);s.start()}else play(ac,out,k,ac.currentTime+.005)}catch{}};
