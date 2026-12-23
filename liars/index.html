@@ -31,7 +31,7 @@ input{font:700 17px Tajawal,Tahoma,sans-serif;width:100%;min-height:48px;padding
 </style></head><body>
 <canvas id="cv" aria-label="طاولة البار ثلاثية الأبعاد" data-ia="scene"></canvas>
 <div id="load" class="wood"><div class="pap"><i class="pin"></i><b></b><svg class="cyl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#2b160a"/><g fill="#e2c892"><circle cx="50" cy="50" r="6"/><circle cx="75" cy="50" r="10"/><circle cx="62.5" cy="71.6" r="10"/><circle cx="37.5" cy="71.6" r="10"/><circle cx="25" cy="50" r="10"/><circle cx="37.5" cy="28.4" r="10"/></g><circle cx="62.5" cy="28.4" r="10" fill="#a81c16"/></svg><div class="bar" role="progressbar" aria-label="التحميل" aria-valuemin="0" aria-valuemax="100"><i></i></div><p></p></div></div>
-<script src="lang.js?v=d76cb712"></script>
+<script src="lang.js?v=f27f426d"></script>
 <script>{// language: what the player picked; else Arabic for whoever already played here or has Arabic on the phone; else German or English
 let g='';try{g=JSON.parse(localStorage.getItem('kb_lang'));if(!g&&(localStorage.getItem('kb_name')||localStorage.getItem('kb_seat')))g='ar'}catch{}const q=(navigator.languages||[navigator.language||'']).map(x=>x.slice(0,2));window.LNG=window.I18N[g]?g:q.includes('ar')?'ar':q.includes('de')?'de':'en';const W=window.I18N[window.LNG];document.documentElement.lang=window.LNG;document.documentElement.dir=W.dir;document.querySelector('#load b').innerHTML=W.t1+'<br>'+W.t2;document.querySelector('#load .bar').setAttribute('aria-label',W.loading);window.LT=()=>window.I18N[window.LNG]}</script>
 <script>{// SZ: bytes of the shared files and of each place; only the chosen place is loaded
@@ -73,7 +73,7 @@ window.loadOn=pl=>{clearTimeout(h);n=0;T=SZ[pl]||1;at=Date.now();end=false;if(!w
 #lwho{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(364px,100%)}.who{background:#f3e7cb;color:#2b160a;padding:5px 5px 7px;box-shadow:0 6px 12px #000a;font:400 17px/1.3 var(--fd);text-align:center;transform:rotate(var(--r))}.who:nth-child(odd){--r:-1.6deg}.who:nth-child(even){--r:1.5deg}.who span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-top:4px}.who img,.who i{display:grid;place-items:center;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 20%;background:#2b160a26;font:400 34px/1 var(--fd);color:#2b160a80}
 #hotN{display:grid;gap:9px}
 .nop{display:grid;place-items:center;font-size:24px;min-height:46px}
-.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}#langs{display:flex;direction:ltr;background:#0000006b;padding:3px}#langs button{min-height:42px;min-width:50px;padding:4px 10px;border-radius:0;background:none;color:#e2c892;font:800 15px/1 Tajawal,Tahoma,sans-serif}#langs button[aria-pressed=true]{background:#e2c892 url(pl/paper.webp) 30% 60%/460px;color:#2b160a}
+.foot{display:flex;align-items:center;justify-content:center;gap:clamp(5px,2.4vw,14px);max-width:100%}.foot .lnk{padding-inline:4px;white-space:nowrap}#mus2{width:46px;min-height:46px;padding:0;border-radius:0;background:#0000006b;color:#e2c892}#mus2 .ic{width:24px;height:24px}#langs{display:flex;direction:ltr;background:#0000006b;padding:3px}#langs button{min-height:42px;min-width:44px;padding:4px clamp(5px,2vw,10px);border-radius:0;background:none;color:#e2c892;font:800 15px/1 Tajawal,Tahoma,sans-serif}#langs button[aria-pressed=true]{background:#e2c892 url(pl/paper.webp) 30% 60%/460px;color:#2b160a}
 /* German and English: a western poster face, a little smaller because the words are longer */
 html[dir=ltr]{--fd:Rye,Rakkas,Georgia,serif}html[dir=ltr] :is(#load b,#home h1){font-size:clamp(34px,10.4vw,43px);line-height:1.16}html[dir=ltr] .poster{font-size:19px}html[dir=ltr] .slip{font-size:22px;padding-block:8px}html[dir=ltr] .slip.red{font-size:27px}html[dir=ltr] .slip.sm{font-size:17px}html[dir=ltr] .pic{font-size:13.5px;line-height:1.35}html[dir=ltr] .pic span{font-size:12px}html[dir=ltr] .pic:nth-child(3) b{font-family:Rye,Rakkas}
 html[dir=ltr] .lnk{font-size:16px}html[dir=ltr] .top h2{font-size:clamp(26px,8vw,33px)}html[dir=ltr] .shot{font-size:16px;line-height:1.5}html[dir=ltr] .stamp{font-size:18px;line-height:1.7;padding:0 10px}html[dir=ltr] .sheet b:not(.stamp){font-size:25px}@media(orientation:portrait){html[dir=ltr] .sheet .stamp{top:auto;bottom:16px;inset-inline-end:10px}}html[dir=ltr] .arn{font-size:1.4em;line-height:1.1}html[dir=ltr] #want2 h2{font-size:clamp(40px,13vw,52px);line-height:1.2}html[dir=ltr] #name{font-size:29px}html[dir=ltr] #job{font-size:16px}html[dir=ltr] .box h2{font-size:25px;line-height:1.25}html[dir=ltr] .inp{font-size:21px}html[dir=ltr] #code{font-size:36px}html[dir=ltr] #code::placeholder{font-size:20px}html[dir=ltr] .who{font-size:13px;line-height:1.5}html[dir=ltr] #rules h2{font-size:27px!important}
@@ -84,7 +84,7 @@ html[dir=ltr] :is(#load .bar i,#time,#peek .run){transform-origin:left}
 <div class="slips"><button id="on" class="slip red" data-i="online">العب أونلاين</button><button id="solo" class="slip" data-i="solo">ضد الكمبيوتر</button><button id="hot" class="slip" data-i="hot">موبايل واحد</button><button id="res" class="slip sm" hidden data-i="res">ارجع لآخر طاولة</button></div>
 <p class="msg" role="status"></p>
 <div class="pics" id="opt"></div>
-<div class="foot"><button id="how" class="lnk" data-i="how">شلون تنلعب؟</button><div id="langs" role="group" aria-label="اللغة" data-ia="lang"></div></div>
+<div class="foot"><button id="how" class="lnk" data-i="how">شلون تنلعب؟</button><button id="mus2" aria-label="الموسيقى" data-ia="mus"></button><div id="langs" role="group" aria-label="اللغة" data-ia="lang"></div></div>
 </main>
 
 <section id="pgon" class="pg wood" hidden aria-label="أونلاين" data-ia="onl"><div class="top"><h2 data-i="onl">أونلاين</h2><button class="lnk" data-back data-i="back">رجوع</button></div>
@@ -149,7 +149,7 @@ dialog li{margin-bottom:8px}dialog ol{padding-inline-start:22px}
 @media (orientation:landscape) and (max-height:540px){
 #home,#lobby,.pg{gap:10px;padding:10px max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px))}
 #home,#lobby{display:grid;grid-template-columns:minmax(0,350px) minmax(0,350px);justify-content:center;align-content:safe center;justify-items:center;gap:12px 34px}
-.poster{margin:0;padding:24px 14px 12px;font-size:21px}#home h1{font-size:44px}#home .slips{grid-row:1/3;grid-column:2;align-self:center;gap:9px}.slip{min-height:54px;font-size:27px}.slip.red{min-height:62px;font-size:33px}.slip.sm{min-height:44px;font-size:22px}#home .pics{margin:0}.pic{padding-top:22px;font-size:17px}.pic span{font-size:15px}.im{height:54px}.foot{grid-column:2}#how{min-height:36px}#langs button{min-height:36px}#home>.msg{grid-column:1}
+.poster{margin:0;padding:24px 14px 12px;font-size:21px}#home h1{font-size:44px}#home .slips{grid-row:1/3;grid-column:2;align-self:center;gap:9px}.slip{min-height:54px;font-size:27px}.slip.red{min-height:62px;font-size:33px}.slip.sm{min-height:44px;font-size:22px}#home .pics{margin:0}.pic{padding-top:22px;font-size:17px}.pic span{font-size:15px}.im{height:54px}.foot{grid-column:2}#how{min-height:36px}#langs button{min-height:36px}#mus2{min-height:42px;width:42px}#home>.msg{grid-column:1}
 .code{font-size:50px}#lwho{grid-column:1}#lobby .pics{grid-column:2;grid-row:1}#lobby .slips{grid-column:2;grid-row:2;gap:8px}#hotN{grid-row:1/3;gap:6px;padding:26px 18px 12px}#hotN h2{font-size:29px}#hotN p{display:none}.inp{min-height:42px;font-size:23px}
 .top{min-height:42px;width:100%}.top h2{font-size:34px}#pkp{width:100%;max-width:760px;grid-template-columns:repeat(4,1fr);gap:14px}.shot{font-size:20px;padding:8px 8px 5px}.shot img{aspect-ratio:1/.68}.shot .stamp{font-size:20px;width:104px;margin-left:-52px}
 #pkm{width:100%;max-width:800px;grid-template-columns:repeat(3,1fr);gap:16px}.sheet{min-height:250px;grid-template-columns:1fr;align-content:start;font-size:16px}.sheet b{font-size:33px}.sheet .card{grid-column:1;grid-row:3;width:62px;justify-self:end}.sheet .stamp{inset-inline-end:auto;inset-inline-start:16px;top:auto;bottom:34px}
@@ -171,10 +171,10 @@ dialog{max-height:calc(100dvh - 20px);overflow:auto}#sps{left:max(10px,env(safe-
 </main>
 <dialog id="rules"><h2 data-i="howT" style="font:400 42px/1.2 var(--fd)"></h2><ol id="rl"></ol><h2 data-i="spT" style="font:400 34px/1.3 var(--fd);margin-bottom:6px"></h2><ul id="rs" style="padding-inline-start:20px;margin:0 0 14px"></ul><div class="slips" style="width:100%;position:sticky;bottom:0"><button id="rc" class="slip red" data-i="got">فهمت</button></div></dialog>
 <script src="lib/three.min.js"></script>
-<script src="people.js?v=d76cb712"></script>
-<script src="scene.js?v=d76cb712"></script>
+<script src="people.js?v=f27f426d"></script>
+<script src="scene.js?v=f27f426d"></script>
 <script src="lib/peerjs.min.js"></script>
-<script src="room.js?v=d76cb712"></script>
-<script src="game.js?v=d76cb712"></script>
+<script src="room.js?v=f27f426d"></script>
+<script src="game.js?v=f27f426d"></script>
 <script>{const S=window.Stage;if(!S||!S.ok||S.isReady||!window.People)loadOff();else S.onReady=loadOff}</script>
 </body></html>
