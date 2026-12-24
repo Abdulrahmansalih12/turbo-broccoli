@@ -75,6 +75,8 @@ input,textarea{width:100%;min-height:52px;font-size:16px;padding:10px 14px;borde
 .warn{border:3px solid var(--fire);border-radius:18px;padding:12px;font-weight:800;margin:0 0 12px}
 .tbar{height:14px;border:3px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}.tbar i{display:block;height:100%;background:var(--fire);animation:shrink linear forwards}
 @keyframes shrink{from{width:100%}to{width:0}}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tri .choice{padding:20px 6px}
+.mine{list-style:none;margin:8px 0 0;padding:0}.mine li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:2px dashed var(--mut);overflow-wrap:anywhere}
 .nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.nums .on{background:var(--rose);color:#fff}
 .gc.dk{color:#fff}
 </style>
@@ -109,7 +111,12 @@ const G=[
 {id:'daily',n:'تحدي اليوم',c:'var(--mint)',d:'مهمة صغيرة لكل واحد كل يوم'},
 {id:'fast',n:'هذا لو هذا',c:'var(--gold)',d:'جاوب بأقل من 5 ثواني!'}
 ];
+const SECRET=['نحجي عن رغباتنا بصراحة أكثر','ليلة كاملة إحنا الثنين وحدنا بفندق','إنت تاخذ المبادرة وآني أتبعك','آني آخذ المبادرة وإنت تتبعني','نطوّل بالبوس قبل أي شي ثاني','مساج لبعض على ضو خافت','نسبح سوا','تلبسلي شي خاص يعجبني','نجرب مكان غير غرفة النوم','نسوي شي جديد ما مسوينه قبل','نلعب أدوار، چنه أول مرة نتعارف','نغمّض عيون واحد منا ونعتمد على اللمس بس','الكلام الجريء بأذن الثاني','رسايل جريئة خلال اليوم','مكالمة بالليل بكلام جريء','الضو شغال حتى نشوف بعض','الضو مطفي ونحس بس','نبدي بهدوء وعلى مهلنا','نكون مندفعين وبدون تخطيط','نحدد ليلة خاصة إلنا كل أسبوع','مفاجأة جريئة بوقت ما أتوقعه','نكعد الصبح ونبدي يومنا بقرب','أكلك شنو أحب بالضبط وإنت تسمع','تعلّمني شنو تحب خطوة خطوة','نلعب لعبة والخسران ينفذ طلب الفايز','نرقص سوا رقصة قريبة كلش','موسيقى نختارها سوا لليلتنا','نبقى بالحضن وقت طويل بعدها','نحجي بعدها شنو عجبنا','نكتب قائمة أشياء نريد نجربها سوا','نتفق على كلمة توقف كل شي فوراً','كل واحد يحجي خيال عنده والثاني يسمع بدون حكم','نأجل ونشوّق بعض لحد ما نلتقي','يوم كامل بدون تلفونات بس إحنا'];
+const FRANK=['شنو أكثر شي يحسسك إنك مرغوب؟','شنو يخليك ترتاح وتثق بيّ بلحظاتنا الخاصة؟','شنو الشي اللي تحبه وما كلتلي عليه لأنك مستحي؟','شنو الشي اللي ما تريده أبداً، حتى نعرف حدودنا؟','شلون تحب نبدي، بهدوء لو باندفاع؟','شنو أكثر وقت باليوم تكون رغبتك بيه أقوى؟','وين تحب ألمسك حتى ترتاح؟','شنو خيال يجي ببالك عنّا؟','شنو الشي اللي أسويه ويحمّسك فوراً؟','شلون تحب أكلك إني أريدك؟','وإذا مالك خلق، شلون تحب تكلي بدون ما أزعل؟','شنو الشي اللي تريد نجربه أول ما نلتقي؟','شنو كنت تتصور عن الجنس قبل، وتغيّر رأيك بيه؟','شنو يقتل المزاج عندك بسرعة؟','شنو يرجّع المزاج بسرعة؟','شكد القرب الجسدي مهم إلك بالعلاقة؟','شنو تحتاج مني بعدها، حضن لو حجي لو نوم؟','شنو تحب أكثر، تقود لو تنقاد؟','شنو شكل ليلتنا المثالية من أولها لآخرها؟','شنو أكثر لبس عليّ يحمّسك؟','شلون نبقى قريبين من بعض وإحنا بعاد؟','شنو رأيك نحجي عن الحماية والفحوصات سوا؟','شنو أكثر لحظة حسيت بيها بقوة إنك تريدني؟','شنو الكلمة اللي لو أكولها إلك تذوب؟','أكو شي سويته وما ارتحتله؟ كلي حتى ما أعيده','شنو الشي اللي تتمنى أسألك عنه؟'];
 const HG=[
+{id:'secret',n:'سرنا',c:'var(--plum)',dk:1,d:'ينكشف بس اللي ثنينكم تريدوه'},
+{id:'frank',n:'نحجي بصراحة',c:'var(--rose)',dk:1,d:'أسئلة عن العلاقة الحميمة'},
+{id:'ours',n:'أسئلتنا',c:'var(--gold)',d:'اكتبوا أسئلتكم بنفسكم'},
 {id:'hot',n:'صراحة وجرأة',c:'var(--fire)',dk:1,d:'سؤال جريء لو تحدي'},
 {id:'hwyr',n:'هل تفضّل الحار',c:'var(--rose)',dk:1,d:'خيارين… وكلهم حلوين'},
 {id:'never',n:'ما عمري…',c:'var(--plum)',dk:1,d:'اللي سواها يعترف'},
@@ -118,7 +125,7 @@ const HG=[
 {id:'rate',n:'قيّمني من 10',c:'var(--gold)',d:'رقم واحد بس… وبصراحة'},
 {id:'hfast',n:'سريع وحار',c:'var(--mint)',d:'اختار بأقل من 3 ثواني'}
 ];
-const I={fast:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',hwyr:'<path d="M8 4L4 8l4 4M4 8h9M16 12l4 4-4 4M20 16h-9"/>',never:'<path d="M12 21s-7-4.4-9.5-9C1 9 2.5 5 6 4.5c2-.3 3.8.8 6 3 2.2-2.2 4-3.3 6-3 3.5.5 5 4.5 3.5 7.5-2.5 4.6-9.5 9-9.5 9z"/><path d="M8 11h8"/>',wheel:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>',finish:'<path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="18" r="1"/><circle cx="14" cy="18" r="1"/>',rate:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',hfast:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',know:'<circle cx="9" cy="9" r="4"/><circle cx="16" cy="15" r="4"/><path d="M12 8l2-2M20 19l1 1"/>',deep:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M16 4l.5 1.5L18 6l-1.5.5L16 8l-.5-1.5L14 6l1.5-.5z"/>',wyr:'<path d="M8 4L4 8l4 4M4 8h9M16 12l4 4-4 4M20 16h-9"/>',daily:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/>',hot:'<path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-1.5-2-1.5-3C5 10 5 13 5 15c0 4 3 7 7 7z"/>'};
+const I={secret:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/>',frank:'<path d="M3 5h18v11h-9l-5 4v-4H3z"/><path d="M8 10h8"/>',ours:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',fast:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',hwyr:'<path d="M8 4L4 8l4 4M4 8h9M16 12l4 4-4 4M20 16h-9"/>',never:'<path d="M12 21s-7-4.4-9.5-9C1 9 2.5 5 6 4.5c2-.3 3.8.8 6 3 2.2-2.2 4-3.3 6-3 3.5.5 5 4.5 3.5 7.5-2.5 4.6-9.5 9-9.5 9z"/><path d="M8 11h8"/>',wheel:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>',finish:'<path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="18" r="1"/><circle cx="14" cy="18" r="1"/>',rate:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',hfast:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',know:'<circle cx="9" cy="9" r="4"/><circle cx="16" cy="15" r="4"/><path d="M12 8l2-2M20 19l1 1"/>',deep:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M16 4l.5 1.5L18 6l-1.5.5L16 8l-.5-1.5L14 6l1.5-.5z"/>',wyr:'<path d="M8 4L4 8l4 4M4 8h9M16 12l4 4-4 4M20 16h-9"/>',daily:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/>',hot:'<path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-1.5-2-1.5-3C5 10 5 13 5 15c0 4 3 7 7 7z"/>'};
 const icon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[id]}</svg>`;
 
 /* ========== Seeded order: same code = same cards on both phones ========== */
@@ -129,7 +136,7 @@ const card=(name,arr,n)=>deck(name,arr)[n%arr.length];
 
 let S;
 const LS='ehna-ethnen';
-function save(){try{localStorage.setItem(LS,JSON.stringify({a:S.a,b:S.b,code:S.code,adult:S.adult,sc:S.sc,match:S.match,done:S.done,me:S.me}))}catch(e){}}
+function save(){try{localStorage.setItem(LS,JSON.stringify({a:S.a,b:S.b,code:S.code,adult:S.adult,sc:S.sc,match:S.match,done:S.done,me:S.me,own:S.own}))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}}
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 
@@ -176,11 +183,24 @@ return `${top('صراحة وجرأة')}<div class="stack"><div class="tabs"><but
 
 const who=n=>n%2?esc(S.b):esc(S.a);
 const simple=(id,title,list,bg,dk,line)=>{const n=S.n[id]||0;return `${top(title)}<div class="stack"><div class="card ${dk?'dk':''}" style="background:${bg}"><p style="margin:0;opacity:.85">${line(n)}</p><div class="q">${esc(card(id,list,n))}</div></div><button class="btn w ${dk?'':'p'}" data-a="next" data-v="${id}">اللي بعده</button>${numBar(id)}</div>`};
+const codeBox=btn=>`<div class="panel stack" style="text-align:center"><p style="margin:0;font-weight:800">كول هذا الكود لـ ${esc(pn())}</p><div class="code">${cc(S.me,S.ch)}</div><form id="cf" class="stack"><label>واكتب الكود اللي عند ${esc(pn())}<input id="pc" inputmode="numeric" maxlength="2" autocomplete="off" style="text-align:center;font-size:24px"></label>${S.bad?'<p style="margin:0;color:var(--fire);font-weight:800">الكود ما يطابق. تأكدوا من رقم البطاقة وكلمة السر، وإنو كل واحد مختار اسمه.</p>':''}<button class="btn w">${btn}</button></form></div>`;
 const pair=(id,title,list,c1,c2,timer)=>{const n=S.n[id]||0,o=card(id,list,n),oc=other(),done=S.ch!=null&&oc!=null,L=linked();
 return `${top(title)}<div class="stack">${timer&&S.ch==null?`<div class="tbar"><i style="animation-duration:${timer}s"></i></div>`:''}<p style="text-align:center;margin:0;font-weight:800">${done?'':S.ch==null?(L&&peerDid()?`${esc(pn())} اختار، باقي إنت!`:'كل واحد يختار من جواله'):L?`ننتظر ${esc(pn())} يختار…`:'اختيارك انحفظ'}</p>
 <button class="choice ${S.ch===0?'on':''}" style="background:${c1}" data-a="pick" data-v="0" ${done?'disabled':''}>${esc(o[0])}</button><div class="or">لو</div><button class="choice ${S.ch===1?'on':''}" style="background:${c2}" data-a="pick" data-v="1" ${done?'disabled':''}>${esc(o[1])}</button>
-${done?`<div class="res" style="background:${oc===S.ch?'var(--mint)':'var(--gold)'}" role="status"><h3>${oc===S.ch?'اتفقتوا!':'اختلفتوا!'}</h3><p>${oc===S.ch?`ثنينكم: ${esc(o[S.ch])}`:`إنت: ${esc(o[S.ch])} · ${esc(pn())}: ${esc(o[oc])}`}</p></div>`:S.ch!=null&&!L?`<div class="panel stack" style="text-align:center"><p style="margin:0;font-weight:800">كول هذا الكود لـ ${esc(pn())}</p><div class="code">${cc(S.me,S.ch)}</div><form id="cf" class="stack"><label>واكتب الكود اللي عند ${esc(pn())}<input id="pc" inputmode="numeric" maxlength="2" autocomplete="off" style="text-align:center;font-size:24px"></label>${S.bad?'<p style="margin:0;color:var(--fire);font-weight:800">الكود ما يطابق. تأكدوا من رقم البطاقة وكلمة السر، وإنو كل واحد مختار اسمه.</p>':''}<button class="btn w">شوف اتفقنا لو لا</button></form></div>`:''}
+${done?`<div class="res" style="background:${oc===S.ch?'var(--mint)':'var(--gold)'}" role="status"><h3>${oc===S.ch?'اتفقتوا!':'اختلفتوا!'}</h3><p>${oc===S.ch?`ثنينكم: ${esc(o[S.ch])}`:`إنت: ${esc(o[S.ch])} · ${esc(pn())}: ${esc(o[oc])}`}</p></div>`:S.ch!=null&&!L?codeBox('شوف اتفقنا لو لا'):''}
 <button class="btn w p" data-a="next" data-v="${id}">اللي بعده</button><p style="text-align:center;margin:0;font-weight:800">اتفقتوا ${S.match[0]} من ${S.match[1]}</p>${numBar(id)}</div>`};
+const TRI=['إي','يمكن','لا'];
+const tri=(o)=>{const oc=other(),done=S.ch!=null&&oc!=null,L=linked(),m=done&&S.ch<2&&oc<2;
+return `<div class="tri">${TRI.map((t,i)=>`<button class="choice ${S.ch===i?'on':''}" style="background:${['var(--mint)','var(--gold)','var(--peach)'][i]}" data-a="pick" data-v="${i}" ${done?'disabled':''}>${t}</button>`).join('')}</div>
+${done?`<div class="res" style="background:${m?'var(--mint)':'var(--sky)'}" role="status"><h3>${m?(S.ch+oc===0?'ثنينكم تريدون!':'أكو مجال!'):'مو هاي'}</h3><p>${m?(S.ch+oc===0?'احجوا عنها 😉':'واحد منكم على الأقل كال «يمكن»، احجوا براحتكم'):'كملوا على اللي بعدها، بدون أسئلة وبدون زعل'}</p></div>`:S.ch==null?`<p style="text-align:center;margin:0;font-weight:800">${L&&peerDid()?`${esc(pn())} جاوب، باقي إنت`:'جاوب بسرّية'}</p>`:L?`<p style="text-align:center;margin:0;font-weight:800">ننتظر ${esc(pn())} يجاوب…</p>`:codeBox('شوف النتيجة')}`};
+V.secret=()=>{if(!S.adult)return gate();const n=S.n.secret||0;return `${top('سرنا')}<div class="stack"><div class="card dk" style="background:var(--plum)"><p style="margin:0;opacity:.85">تحب هالشي بيناتنا؟</p><div class="q">${esc(card('secret',SECRET,n))}</div></div>${tri()}<button class="btn w p" data-a="next" data-v="secret">اللي بعده</button>${numBar('secret')}</div>`};
+V.frank=()=>S.adult?simple('frank','نحجي بصراحة',FRANK,'var(--rose)',1,n=>`${who(n)} يجاوب أول`):gate();
+V.ours=()=>{if(!S.adult)return gate();const l=ownList(),q=ownAt(),n=S.n.ours||0;return `${top('أسئلتنا')}<div class="stack">
+${q?`<div class="card" style="background:var(--gold)"><p style="margin:0;font-weight:800">سؤال ${n%l.length+1} من ${l.length}${q.y?'':` · ${who(n)} يجاوب أول`}</p><div class="q" style="overflow-wrap:anywhere">${esc(q.t)}</div></div>${q.y?tri():''}<button class="btn w p" data-a="next" data-v="ours">اللي بعده</button>`:'<div class="card" style="background:var(--gold)"><div class="q">بعد ماكو أسئلة. اكتبوا أول واحد!</div></div>'}
+<form id="of" class="panel stack"><label>سؤال جديد<textarea id="nq" rows="2" maxlength="200" placeholder="اكتب أي سؤال تريدوه بينكم…">${esc(S.nq||'')}</textarea></label>
+<div class="tabs"><button type="button" class="btn ghost sm ${S.ny?'':'on'}" data-a="ny" data-v="0">سؤال مفتوح</button><button type="button" class="btn ghost sm ${S.ny?'on':''}" data-a="ny" data-v="1">إي / يمكن / لا</button></div>
+<button class="btn w">ضيف السؤال</button><p class="mut note" style="margin:0">الأسئلة تنحفظ على جوالاتكم بس. ${linked()?`تنضاف عند ${esc(pn())} هم.`:'تنتقل للجوال الثاني من تصيرون مربوطين.'}</p></form>
+${l.length?`<details class="panel"><summary style="cursor:pointer;font-weight:800">كل أسئلتنا (${l.length})</summary><ul class="mine">${l.map(x=>`<li><span>${esc(x.t)}</span><button class="btn ghost sm" data-a="delq" data-v="${x.id}">امسح</button></li>`).join('')}</ul></details>`:''}</div>`};
 V.fast=()=>pair('fast','هذا لو هذا',FAST,'var(--gold)','var(--sky)',5);
 V.hwyr=()=>S.adult?pair('hwyr','هل تفضّل الحار',HWYR,'var(--rose)','var(--peach)',0):gate();
 V.hfast=()=>S.adult?pair('hfast','سريع وحار',HFAST,'var(--fire)','var(--rose)',3):gate();
@@ -202,15 +222,20 @@ const online=()=>!!net&&net.cs.some(c=>c.connected);
 let wasOnline=false;
 const pn=()=>S.me?S.a:S.b;
 const gid=()=>S.g==='hot'?'hot'+(S.ht||'t'):S.g;
-const key=()=>gid()+':'+(S.n[gid()]||0);
+const ownList=()=>Object.entries(S.own).filter(([,q])=>!q.d).sort(([a],[b])=>a<b?-1:1).map(([id,q])=>({id,...q}));
+const ownAt=()=>{const l=ownList();return l.length?l[(S.n.ours||0)%l.length]:null};
+const digest=()=>hash(Object.entries(S.own).map(([i,q])=>i+(q.d?'x':'')).sort().join());
+const key=()=>gid()+':'+(S.n[gid()]||0)+(S.g==='ours'?':'+(ownAt()?.id||''):'');
 const peerDid=()=>linked()&&peer.ans.key===key()&&peer.ans.ch!=null;
 const other=()=>peerDid()?peer.ans.ch:S.pc;
-const cc=(who,ch)=>{const h=hash(S.code.trim().toLowerCase()+'|'+key()+'|'+who),x=h%90;return 10+(ch?(x+1+(h>>>8)%89)%90:x)};
+const cc=(who,ch)=>{const h=hash(S.code.trim().toLowerCase()+'|'+key()+'|'+who),x=h%90;return 10+(x+ch*(1+(h>>>8)%44))%90};
 const bar=()=>S.me==null?'':clash()?`<div class="warn">ثنينكم مختارين نفس الشخص. اكتبوا الأسماء بنفس الترتيب، وكل واحد يختار اسمه. <button class="btn ghost sm" data-a="edit">صلّحها</button></div>`:!CAN_LINK?'':`<div class="link ${linked()?'on':''}"><i></i>${linked()?`مربوطين إنت و ${esc(pn())}`:online()?`ننتظر ${esc(pn())} يفتح الصفحة…`:'جاي نتصل بالانترنت…'}</div>`;
+const isTri=()=>S.g==='secret'||S.g==='ours';
 const clear=()=>{S.kr=false;S.ka='';S.ch=null;S.rt=0;S.pc=null;S.bad=false};
-function settle(){if(S.s!=='game'||S.ch==null||other()==null||S.cnt===key())return;S.cnt=key();S.match[1]++;if(other()===S.ch)S.match[0]++;save()}
+function settle(){if(S.s!=='game'||isTri()||S.ch==null||other()==null||S.cnt===key())return;S.cnt=key();S.match[1]++;if(other()===S.ch)S.match[0]++;save()}
+let ownSent=0;
 async function send(){if(!net||S.me==null||!['home','game'].includes(S.s))return;
- const m={id:ID,me:S.me,nav:{v:S.nv||0,by:S.nb||'',s:S.s,g:S.g||null,ht:S.ht||'t',n:S.g?S.n[gid()]||0:0,sc:S.sc,match:S.match,wv:S.wv||'',wt:S.wTurn??null,rt:S.rt||0},ans:S.g?{key:key(),ch:S.ch??null,ka:S.kr?S.ka||'':null}:{}};
+ const m={id:ID,me:S.me,nav:{v:S.nv||0,by:S.nb||'',s:S.s,g:S.g||null,ht:S.ht||'t',n:S.g?S.n[gid()]||0:0,sc:S.sc,match:S.match,wv:S.wv||'',wt:S.wTurn??null,rt:S.rt||0},od:digest(),own:peer&&linked()&&peer.od!==digest()&&Date.now()-ownSent>2000?(ownSent=Date.now(),S.own):undefined,ans:S.g?{key:key(),ch:S.ch??null,ka:S.kr?S.ka||'':null}:{}};
  const mine=net,iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},mine.key,new TextEncoder().encode(JSON.stringify(m)))),out=new Uint8Array(12+ct.length);
  out.set(iv);out.set(ct,12);mine.cs.forEach(c=>c.connected&&c.publish(mine.topic,out))}
 const bump=()=>{S.nv=(S.nv||0)+1;S.nb=ID;send()};
@@ -218,8 +243,10 @@ const okPair=x=>Array.isArray(x)&&x.length===2&&x.every(Number.isFinite);
 async function hear(buf,mine){let m;try{buf=new Uint8Array(buf);m=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},mine.key,buf.slice(12))))}catch(e){return}
  if(mine!==net||!m||m.id===ID||(m.me!==0&&m.me!==1)||!m.nav)return;
  const before=JSON.stringify([peer&&peer.ans,linked(),clash()]),fresh=!linked(),v=m.nav,a=m.ans||{};
- peer={me:m.me,ans:{key:a.key,ch:a.ch===0||a.ch===1?a.ch:null,ka:typeof a.ka==='string'?a.ka.slice(0,400):null}};seen=Date.now();
+ peer={me:m.me,ans:{key:a.key,ch:[0,1,2].includes(a.ch)?a.ch:null,ka:typeof a.ka==='string'?a.ka.slice(0,400):null}};peer.od=m.od;seen=Date.now();
  let nav=false;
+ if(m.own&&typeof m.own==='object'&&linked()){const k0=S.g?key():'';let ch=false;for(const [i,q] of Object.entries(m.own).slice(0,300)){if(!/^[a-z0-9]{6,30}$/.test(i)||!q)continue;const c=S.own[i];if(q.d){if(!c||!c.d){S.own[i]={d:1};ch=true}}else if(!c&&typeof q.t==='string'){S.own[i]={t:q.t.slice(0,200),y:q.y?1:0};ch=true}}
+  if(ch){if((S.g?key():'')!==k0)clear();save();nav=true}}
  if(linked()&&['home','game'].includes(S.s)&&(v.v>(S.nv||0)||(v.v===(S.nv||0)&&v.by>(S.nb||'')))&&(v.s==='home'||(v.s==='game'&&[...G,...HG].some(x=>x.id===v.g)))){
   const k=S.g?key():'';S.nv=v.v;S.nb=v.by;S.s=v.s;S.g=v.g;S.ht=v.ht==='d'?'d':'t';if(S.g)S.n[gid()]=Math.max(0,v.n|0);
   if((S.g?key():'')!==k)clear();
@@ -234,8 +261,9 @@ async function connect(){if(net){net.cs.forEach(c=>c.end(true));net=null}peer=nu
 setInterval(()=>{send();if(S&&(wasLinked!==linked()||wasOnline!==online())){wasLinked=linked();wasOnline=online();render()}},3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)send()});
 
-function render(){const f=document.activeElement?.id;app.innerHTML=(S.s==='game'?V[S.g]:V[S.s])();
- if(['ka','pc'].includes(f)){const e=document.getElementById(f);if(e){e.focus();e.setSelectionRange?.(e.value.length,e.value.length)}}}
+function render(){const f=document.activeElement?.id,dt=document.querySelector('details')?.open;app.innerHTML=(S.s==='game'?V[S.g]:V[S.s])();
+ if(['ka','pc','nq'].includes(f)){const e=document.getElementById(f);if(e){e.focus();e.setSelectionRange?.(e.value.length,e.value.length)}}
+ if(dt){const d=document.querySelector('details');if(d)d.open=true}}
 
 const A={
 home(){S.s='home';render();scrollTo(0,0);bump()},
@@ -248,6 +276,8 @@ kRev(){S.ka=document.getElementById('ka').value.trim();S.kr=true;render();send()
 kHit(){const n=S.n.know||0;S.sc[n%2?0:1]++;save();A.next('know')},
 pick(v){S.ch=+v;settle();render();send()},
 adult(){S.adult=true;save();render()},
+ny(v){S.ny=+v;render()},
+delq(id){S.own[id]={d:1};clear();save();render();ownSent=0;send()},
 hTab(t){S.ht=t;clear();render();bump()},
 rt(v){S.rt=+v;render();bump()},
 spin(){if(S.spinning)return;S.spinning=true;const q=document.getElementById('wq');let k=0;const t=setInterval(()=>{q.textContent=WHEEL[Math.random()*WHEEL.length|0];if(++k>14){clearInterval(t);S.wv=q.textContent;S.wTurn=S.wTurn==null?0:1-S.wTurn;S.spinning=false;render();bump()}},90)}
@@ -256,13 +286,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 document.addEventListener('change',e=>{
  if(e.target.id==='jump'){const id=document.querySelector('[data-a=next]')?.dataset.v;if(id){S.n[id]=Math.max(0,(+e.target.value||1)-1);clear();render();bump()}}
  if(e.target.dataset.c){const d=today();S.done[d]=S.done[d]||{};S.done[d][e.target.dataset.c]=e.target.checked;save();render()}});
-document.addEventListener('input',e=>{if(e.target.id==='ka')S.ka=e.target.value});
+document.addEventListener('input',e=>{if(e.target.id==='ka')S.ka=e.target.value;if(e.target.id==='nq')S.nq=e.target.value});
 document.addEventListener('submit',e=>{e.preventDefault();
- if(e.target.id==='cf'){const x=+document.getElementById('pc').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),o=1-S.me;S.pc=x===cc(o,0)?0:x===cc(o,1)?1:null;S.bad=S.pc==null;settle();return render()}
+ if(e.target.id==='cf'){const x=+document.getElementById('pc').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),o=1-S.me;S.pc=x===cc(o,0)?0:x===cc(o,1)?1:isTri()&&x===cc(o,2)?2:null;S.bad=S.pc==null;settle();return render()}
+ if(e.target.id==='of'){const t=document.getElementById('nq').value.trim();if(!t||ownList().length>=150)return;S.own[Date.now().toString(36)+Math.random().toString(36).slice(2,6).padEnd(4,'0')]={t:t.slice(0,200),y:S.ny?1:0};S.nq='';save();render();ownSent=0;return send()}
  if(e.target.id!=='sf')return;
  const v=i=>document.getElementById(i).value.trim();S.a=v('a');S.b=v('b');S.code=v('code');if(!S.a||!S.b||!S.code)return;S.me=null;save();S.s='who';render();scrollTo(0,0)});
 
-const start=d=>{const L=load();S=d&&d.s?d:{s:L.a&&L.code?(L.me==null?'who':'home'):'setup',me:L.me??null,a:L.a||'',b:L.b||'',code:L.code||'',adult:!!L.adult,sc:L.sc||[0,0],match:L.match||[0,0],done:L.done||{},n:{}};S.n=S.n||{};if(S.me==null&&S.s!=='setup')S.s=S.a?'who':'setup';render();connect()};
+const start=d=>{const L=load();S=d&&d.s?d:{s:L.a&&L.code?(L.me==null?'who':'home'):'setup',me:L.me??null,a:L.a||'',b:L.b||'',code:L.code||'',adult:!!L.adult,sc:L.sc||[0,0],match:L.match||[0,0],done:L.done||{},n:{}};S.n=S.n||{};S.own=S.own||load().own||{};if(S.me==null&&S.s!=='setup')S.s=S.a?'who':'setup';render();connect()};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
