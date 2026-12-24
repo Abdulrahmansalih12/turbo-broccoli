@@ -140,7 +140,7 @@ const V={};
 V.setup=()=>`<div class="hero"><div class="hearts" style="color:var(--rose)">${heart}${heart}</div><h1>أنا وهي وهنا</h1><p>ألعاب إلك وإلها — كل واحد من جواله وإنتو على المكالمة</p></div>
 <form id="sf" class="panel stack"><label>الاسم الأول<input id="a" value="${esc(S.a||'')}" maxlength="16" required></label><label>الاسم الثاني<input id="b" value="${esc(S.b||'')}" maxlength="16" required></label>
 <label>كلمة السر المشتركة<input id="code" value="${esc(S.code||'')}" maxlength="30" placeholder="مثلاً: قمرنا" required></label>
-<p class="mut note" style="margin:0">اكتبوا نفس الأسماء بنفس الترتيب (نفس الاسم الأول ونفس الاسم الثاني) ونفس كلمة السر على الجوالين — هيج تطلعلكم نفس الأسئلة بنفس الترتيب بدون انترنت ولا حساب.</p>
+<p class="mut note" style="margin:0">اكتبوا نفس الأسماء بنفس الترتيب (نفس الاسم الأول ونفس الاسم الثاني) ونفس كلمة السر على الجوالين — هيج تطلعلكم نفس الأسئلة. ما يحتاج حساب.</p>
 <button class="btn w">يلا نبدي</button></form>`;
 V.who=()=>`<div class="hero"><h1>منو إنت؟</h1><p>هذا الجوال مال منو؟</p></div><div class="stack"><button class="choice" style="background:var(--sky)" data-a="me" data-v="0">${esc(S.a)}</button><button class="choice" style="background:var(--peach)" data-a="me" data-v="1">${esc(S.b)}</button></div>`;
 const gcard=(g,h)=>`<button class="gc ${g.dk?'dk':''}" style="background:${g.c}" data-a="open" data-v="${g.id}">${h?'<span class="age">+18</span>':''}${icon(g.id)}<b>${g.n}</b><small>${g.d}</small></button>`;
@@ -192,19 +192,21 @@ V.wheel=()=>{if(!S.adult)return gate();return `${top('دولاب الحب')}<div
 /* ========== Linking two phones ==========
    Messages are encrypted with a key made from the shared password, then relayed by public MQTT brokers.
    claude.ai pages can't open sockets, so there the players swap a two-digit code instead. */
-const BROKERS=window.EHNA_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const BROKERS=window.EHNA_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const CAN_LINK=!/claude/.test(location.hostname)&&!!(window.crypto&&crypto.subtle);
 const ID=Math.random().toString(36).slice(2,12);
 let peer=null,seen=0,net=null,wasLinked=false;
 const linked=()=>!!peer&&Date.now()-seen<12000&&peer.me!==S.me;
 const clash=()=>!!peer&&Date.now()-seen<12000&&peer.me===S.me;
+const online=()=>!!net&&net.cs.some(c=>c.connected);
+let wasOnline=false;
 const pn=()=>S.me?S.a:S.b;
 const gid=()=>S.g==='hot'?'hot'+(S.ht||'t'):S.g;
 const key=()=>gid()+':'+(S.n[gid()]||0);
 const peerDid=()=>linked()&&peer.ans.key===key()&&peer.ans.ch!=null;
 const other=()=>peerDid()?peer.ans.ch:S.pc;
 const cc=(who,ch)=>{const h=hash(S.code.trim().toLowerCase()+'|'+key()+'|'+who),x=h%90;return 10+(ch?(x+1+(h>>>8)%89)%90:x)};
-const bar=()=>S.me==null?'':clash()?`<div class="warn">ثنينكم مختارين نفس الشخص. اكتبوا الأسماء بنفس الترتيب، وكل واحد يختار اسمه. <button class="btn ghost sm" data-a="edit">صلّحها</button></div>`:!CAN_LINK?'':`<div class="link ${linked()?'on':''}"><i></i>${linked()?`مربوطين إنت و ${esc(pn())}`:`ننتظر ${esc(pn())} يفتح الصفحة…`}</div>`;
+const bar=()=>S.me==null?'':clash()?`<div class="warn">ثنينكم مختارين نفس الشخص. اكتبوا الأسماء بنفس الترتيب، وكل واحد يختار اسمه. <button class="btn ghost sm" data-a="edit">صلّحها</button></div>`:!CAN_LINK?'':`<div class="link ${linked()?'on':''}"><i></i>${linked()?`مربوطين إنت و ${esc(pn())}`:online()?`ننتظر ${esc(pn())} يفتح الصفحة…`:'جاي نتصل بالانترنت…'}</div>`;
 const clear=()=>{S.kr=false;S.ka='';S.ch=null;S.rt=0;S.pc=null;S.bad=false};
 function settle(){if(S.s!=='game'||S.ch==null||other()==null||S.cnt===key())return;S.cnt=key();S.match[1]++;if(other()===S.ch)S.match[0]++;save()}
 async function send(){if(!net||S.me==null||!['home','game'].includes(S.s))return;
@@ -228,8 +230,8 @@ async function connect(){if(net){net.cs.forEach(c=>c.end(true));net=null}peer=nu
  try{if(!window.mqtt)await new Promise((ok,no)=>{const t=document.createElement('script');t.src=window.EHNA_MQTT||'mqtt.min.js';t.onload=ok;t.onerror=no;document.head.append(t)});
  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(S.code.trim().toLowerCase()),'PBKDF2',false,['deriveBits']),bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode('ana-w-hiya-w-hna'),iterations:200000},base,384));
  const mine=net={key:await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['encrypt','decrypt']),topic:'awh/'+[...bits.slice(32)].map(x=>x.toString(16).padStart(2,'0')).join(''),cs:[]};
- mine.cs=BROKERS.map(u=>{const c=mqtt.connect(u,{reconnectPeriod:3000,connectTimeout:8000,keepalive:30});c.on('connect',()=>c.subscribe(mine.topic,()=>send()));c.on('message',(t,b)=>hear(b,mine));c.on('error',()=>{});return c})}catch(e){}}
-setInterval(()=>{send();if(S&&wasLinked!==linked()){wasLinked=linked();render()}},3000);
+ mine.cs=BROKERS.map(u=>{const c=mqtt.connect(u,{reconnectPeriod:3000,connectTimeout:8000,keepalive:30});c.on('connect',()=>c.subscribe(mine.topic,()=>{send();if(wasOnline!==online()){wasOnline=online();render()}}));c.on('message',(t,b)=>hear(b,mine));c.on('error',()=>{});return c})}catch(e){}}
+setInterval(()=>{send();if(S&&(wasLinked!==linked()||wasOnline!==online())){wasLinked=linked();wasOnline=online();render()}},3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)send()});
 
 function render(){const f=document.activeElement?.id;app.innerHTML=(S.s==='game'?V[S.g]:V[S.s])();
