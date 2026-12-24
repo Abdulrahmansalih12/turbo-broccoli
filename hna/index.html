@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>أنا وهي وهنا</title>
+<meta name="claude:search" content="أنا وهي وهنا: ألعاب قصيرة للكابلز بالعربي يلعبها اثنين وهم بعاد على المكالمة، كل واحد من جواله وبنفس كلمة السر، والبرنامج يكلهم اتفقوا لو اختلفوا: شكد تعرفني، أسئلة الليل، هل تفضّل للكابلز، تحديات يومية، ووضع حار رومانسي للكبار. تصميم وردي وبنفسجي ببطاقات مدورة.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff1f4,#1c0f1f);--card:light-dark(#ffffff,#2a1830);--ink:light-dark(#2a0f24,#fbe9f0);--mut:light-dark(#8a5c78,#c9a6bc);--line:light-dark(#2a0f24,#0d060f);--rose:#ff4d79;--plum:#7b2cbf;--peach:#ffb38a;--sky:#6ec3ff;--mint:#3fd0a6;--fire:#e0213f;--gold:#ffc94d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border:3px solid var(--line);border-radius:999px;background:var(--rose);color:#fff;font-weight:800;box-shadow:3px 4px 0 var(--line);cursor:pointer}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--line)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.btn.ghost{background:var(--card);color:var(--ink)}.btn.w{width:100%}.btn.sm{min-height:44px;padding:4px 16px;font-size:15px}.btn.p{background:var(--plum)}.btn.f{background:var(--fire)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:26px;box-shadow:4px 5px 0 var(--line);padding:20px}
+.mut{color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:10px}.stack>*+*{margin-top:14px}
+input,textarea{width:100%;min-height:52px;font-size:16px;padding:10px 14px;border:3px solid var(--line);border-radius:16px;background:var(--card)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.top h2{font-size:28px}
+.hero{text-align:center;padding:22px 0 6px}
+.hero h1{font-size:clamp(50px,14vw,86px)}
+.hearts{display:flex;justify-content:center;gap:8px;margin-bottom:6px}
+.hearts svg{width:30px;height:30px}
+.names{font-family:Lalezar,sans-serif;font-size:28px;color:var(--rose)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:22px}
+.gc{position:relative;min-height:190px;border:3px solid var(--line);border-radius:26px;box-shadow:4px 6px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;cursor:pointer;text-align:center;color:#2a0f24}
+.gc svg{width:52px;height:52px}
+.gc b{font-family:Lalezar,sans-serif;font-weight:400;font-size:25px;line-height:1.1}
+.gc small{font-size:14px;font-weight:700;opacity:.85;line-height:1.35}
+.gc.dk{color:#fff}
+.age{position:absolute;top:-10px;inset-inline-start:-6px;background:var(--line);color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:1px 10px}
+.sec{font-size:30px;margin:30px 0 0}
+.foot{text-align:center;margin-top:24px;font-size:14px}
+</style>
+<div id="app" class="wrap"><div class="hero"><h1>أنا وهي وهنا</h1><p>جاري التحميل…</p></div></div>
+
+<style>
+.card{border:3px solid var(--line);border-radius:30px;box-shadow:5px 6px 0 var(--line);padding:30px 22px;text-align:center;color:#2a0f24;min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.card .q{font-family:Lalezar,sans-serif;font-size:clamp(28px,7.5vw,42px);line-height:1.25}
+.card.dk{color:#fff}
+.num{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800}
+.num input{width:90px;text-align:center;min-height:44px}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.score div{border:3px solid var(--line);border-radius:18px;padding:8px;text-align:center;font-weight:800;background:var(--card)}
+.score b{display:block;font-family:Lalezar,sans-serif;font-weight:400;font-size:34px;line-height:1.1}
+.choice{border:3px solid var(--line);border-radius:24px;box-shadow:4px 5px 0 var(--line);padding:24px 16px;font-family:Lalezar,sans-serif;font-size:clamp(24px,6.5vw,32px);line-height:1.2;cursor:pointer;width:100%;color:#2a0f24}
+.choice.on{outline:6px solid var(--ink);outline-offset:2px}
+.or{font-family:Lalezar,sans-serif;font-size:26px;text-align:center}
+.reveal{font-family:Lalezar,sans-serif;font-size:30px;border:3px dashed var(--line);border-radius:18px;padding:12px;text-align:center;background:var(--gold);color:#2a0f24;overflow-wrap:anywhere}
+.ch{display:flex;gap:14px;align-items:flex-start;border:3px solid var(--line);border-radius:22px;padding:16px;background:var(--card);box-shadow:3px 4px 0 var(--line)}
+.ch input{width:30px;height:30px;min-height:0;flex:none;accent-color:var(--rose);margin-top:4px}
+.ch.done .t{text-decoration:line-through;opacity:.55}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs .btn{border-radius:18px}
+.tabs .on{background:var(--fire);color:#fff}
+.note{font-size:14px}
+.link{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;margin:0 0 12px}
+.link i{width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--line)}.link.on i{background:var(--mint)}
+.res{border:3px solid var(--line);border-radius:24px;padding:16px;text-align:center;color:#2a0f24;box-shadow:4px 5px 0 var(--line)}
+.res h3{font-size:44px}.res p{margin:6px 0 0;font-weight:800}
+.code{font-family:Lalezar,sans-serif;font-size:60px;line-height:1;color:var(--rose);text-align:center}
+.warn{border:3px solid var(--fire);border-radius:18px;padding:12px;font-weight:800;margin:0 0 12px}
+.tbar{height:14px;border:3px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}.tbar i{display:block;height:100%;background:var(--fire);animation:shrink linear forwards}
+@keyframes shrink{from{width:100%}to{width:0}}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.nums .on{background:var(--rose);color:#fff}
+.gc.dk{color:#fff}
+</style>
+
+<script>
+{
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const heart='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2 4.5 5.8 4c2.2-.3 4 .9 6.2 3.2C14.2 4.9 16 3.7 18.2 4 22 4.5 23.6 8.6 22 11.7 19.5 16.4 12 21 12 21z"/></svg>';
+
+/* ========== Content ========== */
+const KNOW=['شنو أكلتي المفضلة؟','شنو أكثر شي يعصبني؟','شنو لوني المفضل؟','وين أحب أسافر أكثر شي؟','شنو أكثر أغنية أسمعها هالفترة؟','شنو أكبر خوف عندي؟','شنو حلمي بعد خمس سنين؟','شنو أول شي أسويه من أكعد الصبح؟','شنو المشروب اللي أطلبه دايماً؟','منو أقرب شخص إلي بعائلتي؟','شنو الشي اللي يضحكني دايماً؟','شنو أكثر شي أحبه بنفسي؟','شنو الهدية اللي تفرحني أكثر شي؟','شنو أكثر أكلة أكرهها؟','شنو أحلى ذكرى إلي من طفولتي؟','شنو المسلسل أو الفلم اللي أرجعله دايماً؟','شنو عادة عندي تضحكك؟','إذا عندي يوم فاضي كامل، شنو أسوي؟','شنو أكثر شي يوترني؟','شنو أحب أسمع منك أكثر شي؟','شنو الريحة اللي تذكرني بالبيت؟','شنو أكثر شي أحبه بيك؟','شنو أول انطباع أخذته عنك؟','شنو الشي اللي أصرف عليه فلوس بدون ما أحس؟','شنو أكثر فصل أحبه؟','شنو حيواني المفضل؟','قهوة لو شاي؟','صباحي لو ليلي؟','شنو أول تطبيق أفتحه الصبح؟','شنو الشغلة اللي أتمنى أتعلمها؟','وين أحب نطلع أول ما نلتقي؟','شنو أكثر شي يخليني أزعل منك؟','شلون أتصالح إذا زعلت؟','شنو أغنيتنا أنا وهي وهنا؟','شنو اللقب اللي أحب تناديني بيه؟','شنو أكثر شي يتعبني بالشغل أو الدراسة؟','وين المكان اللي أرتاح بيه؟','شنو الشي اللي أفتخر بيه بنفسي؟','إذا ربحت مليون، شنو أول شي أسويه؟','شنو الطبخة اللي أعرف أسويها أحسن شي؟'];
+const DEEP=['شنو أول شي لاحظته بيّ؟','شنو الذكرى ويانا اللي ما تنساها؟','شي تخاف منه وما كلته لأحد؟','شوكت حسيت إنك تحبني أول مرة؟','شنو الشي اللي تتمنى نسويه سوا قريباً؟','شنو الشي اللي تغيّر بيك من عرفتني؟','شنو أكثر شي تشتاقله بيّ لما نكون بعاد؟','شلون تتخيل بيتنا بالمستقبل؟','شنو الكلمة اللي تحب تسمعها مني لما تكون تعبان؟','شنو الشي اللي يخليك تحس بالأمان ويايا؟','شنو أصعب يوم مر عليك هالسنة؟','شنو الحلم اللي ما كلته لأحد؟','شنو الشي اللي تتمنى أفهمه عنك أكثر؟','شنو أكثر شي تفتخر بيه بعلاقتنا؟','شلون تحب نحتفل بذكرانا؟','شنو الشي اللي تحب أسويه إلك أكثر شي؟','شنو الشي اللي لازم نحسّنه سوا؟','شنو لحظة ضحكت بيها ويايا من قلبك؟','شنو الشي اللي ما تتنازل عنه بشريك حياتك؟','شنو تعلمت مني؟','إذا نكدر نسافر هسه لأي مكان، وين نروح؟','شنو أكثر شي يطمّنك بالمستقبل؟','شوكت آخر مرة حسيت بالفخر بيّ؟','شنو الأغنية اللي تذكرك بيّ وليش؟','شنو الشي البسيط اللي أسويه ويفرحك هواية؟','شلون تتخيل يوم عادي إلنا بعد عشر سنين؟','شنو الشي اللي تحب نسويه كل أسبوع حتى لو بعاد؟','شنو أكثر شي يخوفك بالعلاقات؟','شنو الشي اللي تريدني أعرفه عن طفولتك؟','شنو أحلى رسالة وصلتك مني؟','شنو الصفة اللي تحبها بيّ وما كلتلي عليها؟','إذا كتبنا كتاب عن قصتنا، شنو يكون اسمه؟','شنو الشي اللي تريد نسويه أول ما نلتقي؟','شلون تحب أدعمك لما تكون مضغوط؟','شنو الوعد اللي تريد نوعد بيه بعض؟','شنو أكثر شي تحبه بصوتي؟'];
+const WYR=[['سفرة للبحر','سفرة للجبل'],['عشاء رومانسي بمطعم','أكل بالبيت وفلم'],['مكالمة فيديو ساعة','فويسات طول اليوم'],['هدية غالية','رسالة مكتوبة بخط الإيد'],['نعيش بمدينة كبيرة','نعيش بقرية هادئة'],['نطبخ سوا','نطلب أكل'],['سهرة برا','سهرة بالبيت'],['عرس كبير','عرس صغير للمقربين بس'],['سفرة لأوروبا','سفرة لدولة عربية'],['شتاء ويا بطانية','صيف ويا بحر'],['تكتبلي شعر','تغنيلي أغنية'],['مفاجأة بيوم عادي','احتفال كبير بيوم مهم'],['نلعب ألعاب','نحجي سوالف'],['صور هواية بالسفرة','ولا صورة ونعيش اللحظة'],['فطور بالفراش','عشاء على ضو الشموع'],['نتمشى بالليل','نسوق بالسيارة بلا هدف'],['بيت بالمدينة','بيت يم البحر'],['قطة','جلب'],['نتعلم لغة سوا','نتعلم رقص سوا'],['تعرف كل أفكاري','أعرف كل أفكارك'],['نتصالح بسرعة','ناخذ وقت ونحجي بهدوء'],['رحلة تخييم','فندق فخم'],['فلم رعب','فلم كوميدي'],['سيارة كلاسيك','سيارة حديثة'],['موعد مفاجأة أرتبه آني','موعد مفاجأة ترتبه إنت'],['مكالمة قبل النوم','رسالة أول الصبح'],['سفرة طويلة مرة بالسنة','سفرات قصيرة هواية'],['نتسوق سوا','كل واحد يشتري للثاني مفاجأة'],['نرقص بالمطبخ','نغني بالسيارة'],['نعيش قصة حب مثل الأفلام','نعيش قصة حب هادئة وبسيطة']];
+const DAILY=['دز صورة لشي ذكّرك بيّ اليوم','سجّل فويس تغنيلي بيه مقطع من أغنية','اكتبلي 3 أشياء تحبها بيّ','دز سيلفي بأحلى ابتسامة','احجيلي عن أحلى شي صار ويّاك اليوم','اختار أغنية تهديها إلي وكول ليش','دز صورة للسما وين ما تكون','اكتبلي رسالة صبح حلوة قبل الساعة 10','كلي شي ما كلته لأحد','اطبخ شي ودز صورته','دزلي صورة قديمة إلك من الطفولة','سوّي قائمة 5 أماكن نروحها سوا','قلّد صوتي بفويس','اكتبلي قصيدة صغيرة من 4 سطور','دز ميم يذكرك بيّ','احجيلي عن أول مرة شفتني','اختار فلم نشوفه سوا بنفس الوقت بالليل','كلي 3 أشياء تشكرني عليها','دز صورة لأكلتك اليوم','خطط لموعدنا الجاي وكلي التفاصيل','دز فويس "تصبح على خير" بلهجة غريبة','اكتب اسمي بطريقة مبدعة ودز صورة','دز صورة لمكان تحبه بمدينتك','احجيلي نكتة لحد ما أضحك','رتّب بلايليست 5 أغاني إلنا','اكتب 3 أحلام تريد نحققها سوا','دز صورة لملابسك اليوم وآني أقيّمها','تحدي: 10 دقايق مكالمة بدون ضحك','اسألني سؤال ما سألتني إياه أبداً','دز فويس تكول بيه شنو تحب بصوتي'];
+const HOT_T=['شنو أول شي جذبك بيّ؟','شنو أكثر لبس إلي تحبه؟','وين تحب أبوسك أول ما نلتقي؟','شوكت آخر مرة اشتقتلي لدرجة ما نمت؟','شنو الشي اللي يخليك تذوب بيّ؟','قيّم أول بوسة إلنا من 10','شنو أحلى غزل تحب تسمعه مني؟','شنو الحلم الرومانسي اللي حلمت بيه عني؟','شنو أكثر شي تشتاقله بحضني؟','شنو الرسالة اللي لو وصلتك مني هسه تخليك تبتسم؟','شنو أكثر شي تحبه بشكلي؟','شنو الموعد المثالي إلنا من البداية للنهاية؟','شنو العطر اللي تحبه علي؟','شنو الشي اللي تستحي تطلبه مني؟','شنو الشي اللي لو أسويه تنهار من الحب؟','شنو أحلى صورة إلي عندك وليش؟','شنو أول شي تسويه لما نشوف بعض؟','وصف حضني بثلاث كلمات','شنو الشي اللي يخليك تغار؟','إذا عندنا ليلة وحدة بس سوا، شلون تقضيها؟','شنو أكثر شي تحبه بصوتي بالليل؟','شنو الحركة اللي أسويها وتخبلك؟','شنو أكثر مكان رومانسي تحلم نروحه؟','شنو الكلمة اللي تحب أهمسلك بيها؟','شنو أول مرة حسيت إنك منجذب إلي بقوة؟'];
+const HOT_D=['اهمسلي بفويس شنو تريد نسوي بموعدنا الجاي','دزلي سيلفي بنظرة خاصة إلي بس — بالحدود اللي ترتاحلها','سجّل فويس تكول بيه أحلى غزل تعرفه','كلي 5 أشياء تحبها بشكلي بدون توقف','اكتبلي رسالة غزل ودزها قبل ما تعد لـ 10','غنيلي مقطع رومانسي بصوت واطي','وصفلي شلون تتخيل حضننا الجاي بالتفصيل','خلي الكاميرا عليك ودزلي بوسة','رش عطري المفضل قبل المكالمة الجاية','دز صورة لأحلى لبس عندك وكلي شوكت راح تلبسه إلي','احجيلي بأنعم صوت عندك لمدة دقيقة','غازلني بلهجة غير لهجتك','كلي شنو أول شي راح تسويه لما نلتقي — بالتفصيل','خليني أختارلك لبس المكالمة الجاية','اكتب اسمي على إيدك ودز صورة','دزلي فويس "تصبح على خير" بأنعم صوت','سويلي مفاجأة رومانسية صغيرة قبل نهاية الأسبوع','خلّي المكالمة الجاية على ضو الشموع','ارقصلي 20 ثانية على الفيديو','كمّل الجملة: «أول ما أشوفك راح…»','باوعني بالفيديو 30 ثانية بدون ما تضحك','اختارلي لقب جديد وناديني بيه لآخر المكالمة','اكتبلي 3 أسباب تخليك مشتاق إلي هسه','دزلي فويس تكول بيه اسمي بثلاث طرق مختلفة','غمّض عيونك ووصفلي آخر مرة كنا سوا'];
+
+HOT_T.push('شنو أكثر شي يجذبك بعيوني؟','شنو أكثر صورة إلي تخليك تشتاق؟','شوكت آخر مرة غرت عليّ؟','شنو اللبس اللي تتمنى تشوفني بيه؟','شنو أطول بوسة تتخيلها إلنا؟','شنو أحلى لحظة رومانسية بخيالك ويايا؟','إذا كنت هسه يمي، شنو أول شي تسويه؟','شنو أحلى شي بضحكتي؟','شنو الشي اللي أسويه بدون ما أدري ويخبلك؟','وين تحب تكون أول سهرة إلنا وحدنا؟','شنو أكثر وقت باليوم تشتاقلي بيه؟','لو تكدر توكف الوقت بلحظة ويايا، أي لحظة؟','شنو أكثر شي يخليك تستحي ويايا؟','شنو الغزل اللي قلته إلي وما نسيته؟','شنو أكثر شي يحمّسك بالموعد الجاي؟');
+HOT_D.push('دزلي فويس تتنفس بيه وتكول اسمي بس','غازلني بجملة وحدة تخليني أذوب','دز صورة لعيونك بس','وصفلي شنو لابس هسه بطريقة رومانسية','كلي «اشتقتلك» بثلاث نبرات مختلفة','دز إيموجي واحد يوصف شعورك هسه واشرحه','كلي أحلى حلم حلمته بيّ','وصفلي البوسة الجاية','دز صورة إيدك وكلي شوكت راح نمسك إيدين','سويلي إعلان تقنعني بيه أبوسك','حط أغنية رومانسية بخلفية المكالمة','كلي «أحبك» بثلاث لغات','دز سيلفي بنص ابتسامة ونظرة جريئة','خلّي آخر رسالة إلي اليوم تكون غزل','اختار كلمة سر رومانسية بيناتنا للموعد الجاي');
+const HWYR=[['بوسة على الجبين','بوسة على الإيد'],['حضن طويل','بوسة طويلة'],['موعد بفندق يم البحر','موعد بكوخ بالثلج'],['أهمسلك بأذنك','أكتبلك رسالة حارة'],['أشوفك بلبس أحمر','أشوفك بلبس أسود'],['رقصة بطيئة','سهرة على الشموع'],['تمسك إيدي بكل مكان','تحضني من ورا فجأة'],['تصحى على بوسة','تنام بحضني'],['ليلة ماطرة وإحنا سوا','ليلة صيف على السطح'],['إنت تبدي بالغزل','آني أبدي بالغزل'],['نظرة طويلة بدون كلام','كلام حلو بدون ما نباوع'],['فيديو كول بالليل','فويس طويل الصبح'],['بوسة مفاجئة قدام الناس','بوسة بس إحنا الثنين'],['تلعب بشعري','ألعب بشعرك'],['نطبخ سوا ونضحك','عشاء جاهز على الشموع'],['أول ما نلتقي حضن','أول ما نلتقي بوسة'],['أغنية رومانسية','سكوت ونسمع دقات القلب'],['سهرة لحد الصبح','نومة مبكرة بالحضن'],['رسالة حارة فجأة بالدوام','مفاجأة بالليل'],['تغازلني قدام الناس','تغازلني بالسر بس'],['بوسة سريعة هواية','بوسة وحدة طويلة'],['عطرك علي','عطري عليك']];
+const NEVER=['ما عمري حلمت بيك وكعدت أبتسم','ما عمري شميت ريحة وتذكرتك','ما عمري سهرت أباوع صورك','ما عمري كتبت رسالة إلك ومسحتها','ما عمري تخيلت عرسنا','ما عمري تخيلت أول ليلة إلنا ببيتنا','ما عمري قريت رسايلنا القديمة وضحكت','ما عمري لبست شي حتى أعجبك','ما عمري حسيت قلبي يدق لما تتصل','ما عمري سويت نفسي نايم حتى ما أبين مشتاق','ما عمري تخيلت بوستنا الجاية','ما عمري خليت صورتك خلفية بالسر','ما عمري زعلت بس حتى تراضيني','ما عمري سمعت أغنية وتذكرتك وتأثرت','ما عمري استحيت من رسالة دزيتها إلك','ما عمري تمنيت تكون يمي بنص الليل','ما عمري سويت سكرين شوت لكلامك الحلو','ما عمري رقصت وحدي وآني أفكر بيك','ما عمري غرت عليك من شخص ما يستاهل','ما عمري فكرت بأسامي ولادنا','ما عمري تدربت على كلام حلو قبل ما أكوله إلك','ما عمري شميت ملابسي لأن ريحتك بيها'];
+const WHEEL=['بوسة بالكاميرا','همسة 5 ثواني','غزل عن العيون','فويس «أحبك» بأحلى صوت','سؤال حار من اختيارك','دقيقة نباوع بعض بدون ضحك','إيموجي يوصف شعورك','غني 10 ثواني رومانسي','احكي أحلى ذكرى إلنا','وعد للقاء الجاي','لقب حلو جديد للثاني','سيلفي حلو هسه','3 أشياء تحبها بشكل الثاني','رقصة 10 ثواني','تخمين: شنو لابس الثاني هسه','حضن بالكاميرا 10 ثواني','اختار تحدي للثاني','جوكر: إنت تختار'];
+const FINISH=['أحلى شي بيك هو…','أول ما أشوفك راح…','لما تبتسم أحس…','أكثر شي أشتاقله هو…','لو كنت يمي هسه چان…','أحلى موعد إلنا يكون…','لما أسمع صوتك بالليل…','أحب لما تلبس…','أستحي أكلك إني…','الشي اللي يخبلني بيك…','آخر مرة فكرت بيك كنت…','أتمنى نكون هسه ب…','أحلى بوسة تكون…','لما تغار عليّ أحس…','ما أكدر أقاوم لما…','حضنك يذكرني ب…','سر صغير عني: …','أحبك أكثر لما…','لو عندي ساعة وحدة وياك…','أول شي أسويه ببيتنا…'];
+const RATE=['شكد مشتاقلي هسه؟','شكد صوتي حلو بالليل؟','شكد تغار عليّ؟','شكد بوستنا الأخيرة كانت حلوة؟','شكد تفكر بيّ باليوم؟','شكد آني رومانسي؟','شكد ضحكتي تخبلك؟','شكد تريد تشوفني هسه؟','شكد مستحي هسه؟','شكد آني جذاب؟','شكد عطري يعجبك؟','شكد تحب حضني؟','شكد مكالماتنا بالليل حلوة؟','شكد تثق بيّ؟','شكد آني مجنون بيك؟','شكد اليوم كنت أحلى من أمس؟'];
+const FAST=[['شاي','قهوة'],['صيف','شتاء'],['بحر','جبل'],['ليل','نهار'],['تمن','خبز'],['قطة','جلب'],['فلم','مسلسل'],['طلعة','بيت'],['حار','حلو'],['صور','فيديو'],['مسج','مكالمة'],['سيارة','طيارة'],['ورد','شوكولاتة'],['عطر','ساعة'],['أحمر','أسود'],['رقص','غناء'],['مطعم','طبخ'],['صبح','مسا'],['بيتزا','برغر'],['ضحك','بجي بالفلم'],['كلاسيك','رياضي'],['مدينة','قرية'],['أول موعد','أول بوسة'],['هدية','مفاجأة'],['نوم','سهر'],['آيس كريم','كيك'],['حجي','سكوت'],['مشي','سياقة'],['أغاني عربي','أغاني أجنبي'],['ذهب','فضة']];
+const HFAST=[['بوسة','حضن'],['همسة','نظرة'],['شموع','ضو القمر'],['عطر','لبس'],['فيديو كول','فويس'],['خجل','جرأة'],['إيد','شعر'],['رومانسي','مجنون'],['بالسر','قدام الناس'],['ليل','فجر'],['أحمر','أسود'],['غزل','غيرة'],['رقصة','أغنية'],['شفايف','عيون'],['أول بوسة','آخر بوسة'],['سهرة','صبحية']];
+const G=[
+{id:'know',n:'شكد تعرفني؟',c:'var(--peach)',d:'واحد يجاوب عن نفسه والثاني يحزر'},
+{id:'deep',n:'أسئلة الليل',c:'var(--plum)',dk:1,d:'أسئلة عميقة للمكالمات الطويلة'},
+{id:'wyr',n:'هل تفضّل؟',c:'var(--sky)',d:'كل واحد يختار بسرّية… اتفقتوا؟'},
+{id:'daily',n:'تحدي اليوم',c:'var(--mint)',d:'مهمة صغيرة لكل واحد كل يوم'},
+{id:'fast',n:'هذا لو هذا',c:'var(--gold)',d:'جاوب بأقل من 5 ثواني!'}
+];
+const HG=[
+{id:'hot',n:'صراحة وجرأة',c:'var(--fire)',dk:1,d:'سؤال جريء لو تحدي'},
+{id:'hwyr',n:'هل تفضّل الحار',c:'var(--rose)',dk:1,d:'خيارين… وكلهم حلوين'},
+{id:'never',n:'ما عمري…',c:'var(--plum)',dk:1,d:'اللي سواها يعترف'},
+{id:'wheel',n:'دولاب الحب',c:'var(--peach)',d:'دوّر وشوف شنو يطلعلك'},
+{id:'finish',n:'كمّل الجملة',c:'var(--sky)',d:'جملة تبدي… وإنت تكمّلها'},
+{id:'rate',n:'قيّمني من 10',c:'var(--gold)',d:'رقم واحد بس… وبصراحة'},
+{id:'hfast',n:'سريع وحار',c:'var(--mint)',d:'اختار بأقل من 3 ثواني'}
+];
+const I={fast:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',hwyr:'<path d="M8 4L4 8l4 4M4 8h9M16 12l4 4-4 4M20 16h-9"/>',never:'<path d="M12 21s-7-4.4-9.5-9C1 9 2.5 5 6 4.5c2-.3 3.8.8 6 3 2.2-2.2 4-3.3 6-3 3.5.5 5 4.5 3.5 7.5-2.5 4.6-9.5 9-9.5 9z"/><path d="M8 11h8"/>',wheel:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>',finish:'<path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="18" r="1"/><circle cx="14" cy="18" r="1"/>',rate:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',hfast:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',know:'<circle cx="9" cy="9" r="4"/><circle cx="16" cy="15" r="4"/><path d="M12 8l2-2M20 19l1 1"/>',deep:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M16 4l.5 1.5L18 6l-1.5.5L16 8l-.5-1.5L14 6l1.5-.5z"/>',wyr:'<path d="M8 4L4 8l4 4M4 8h9M16 12l4 4-4 4M20 16h-9"/>',daily:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/>',hot:'<path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-1.5-2-1.5-3C5 10 5 13 5 15c0 4 3 7 7 7z"/>'};
+const icon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[id]}</svg>`;
+
+/* ========== Seeded order: same code = same cards on both phones ========== */
+const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const deck=(name,arr)=>{const r=rng(hash(S.code.trim().toLowerCase()+'|'+name)),o=arr.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=r()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}return o.map(i=>arr[i])};
+const card=(name,arr,n)=>deck(name,arr)[n%arr.length];
+
+let S;
+const LS='ehna-ethnen';
+function save(){try{localStorage.setItem(LS,JSON.stringify({a:S.a,b:S.b,code:S.code,adult:S.adult,sc:S.sc,match:S.match,done:S.done,me:S.me}))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}}
+const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+
+/* ========== Views ========== */
+const top=t=>`<div class="top"><h2>${t}</h2><button class="btn ghost sm" data-a="home">الرئيسية</button></div>${bar()}`;
+const numBar=(id)=>linked()?'':`<div class="num"><button class="btn ghost sm" data-a="prev" data-v="${id}" aria-label="السابق">→</button><span>رقم</span><input id="jump" type="number" min="1" value="${(S.n[id]||0)+1}" aria-label="رقم البطاقة"><button class="btn ghost sm" data-a="next" data-v="${id}" aria-label="التالي">←</button></div><p class="mut note" style="text-align:center;margin:6px 0 0">خلّوا نفس الرقم على الجوالين حتى تشوفون نفس البطاقة</p>`;
+const V={};
+V.setup=()=>`<div class="hero"><div class="hearts" style="color:var(--rose)">${heart}${heart}</div><h1>أنا وهي وهنا</h1><p>ألعاب إلك وإلها — كل واحد من جواله وإنتو على المكالمة</p></div>
+<form id="sf" class="panel stack"><label>الاسم الأول<input id="a" value="${esc(S.a||'')}" maxlength="16" required></label><label>الاسم الثاني<input id="b" value="${esc(S.b||'')}" maxlength="16" required></label>
+<label>كلمة السر المشتركة<input id="code" value="${esc(S.code||'')}" maxlength="30" placeholder="مثلاً: قمرنا" required></label>
+<p class="mut note" style="margin:0">اكتبوا نفس الأسماء بنفس الترتيب (نفس الاسم الأول ونفس الاسم الثاني) ونفس كلمة السر على الجوالين — هيج تطلعلكم نفس الأسئلة بنفس الترتيب بدون انترنت ولا حساب.</p>
+<button class="btn w">يلا نبدي</button></form>`;
+V.who=()=>`<div class="hero"><h1>منو إنت؟</h1><p>هذا الجوال مال منو؟</p></div><div class="stack"><button class="choice" style="background:var(--sky)" data-a="me" data-v="0">${esc(S.a)}</button><button class="choice" style="background:var(--peach)" data-a="me" data-v="1">${esc(S.b)}</button></div>`;
+const gcard=(g,h)=>`<button class="gc ${g.dk?'dk':''}" style="background:${g.c}" data-a="open" data-v="${g.id}">${h?'<span class="age">+18</span>':''}${icon(g.id)}<b>${g.n}</b><small>${g.d}</small></button>`;
+V.home=()=>`<div class="hero"><div class="hearts" style="color:var(--rose)">${heart}${heart}</div><h1>أنا وهي وهنا</h1><p class="names">${esc(S.a)} و ${esc(S.b)}</p></div>${bar()}
+<h3 class="sec">ألعاب سريعة</h3><div class="grid">${G.map(g=>gcard(g)).join('')}</div>
+<h3 class="sec" style="color:var(--fire)">الركن الحار <span class="age" style="position:static;font-size:16px;font-family:Tajawal">+18</span></h3><div class="grid">${HG.map(g=>gcard(g,1)).join('')}</div>
+<div class="panel" style="margin-top:28px"><h3 style="font-size:24px">شلون تلعبون وإنتو بعاد</h3><p style="margin:6px 0 0">${CAN_LINK?'افتحوا الصفحة ثنينكم بنفس كلمة السر، وانتظروا تطلع «مربوطين». بعدها أي لعبة يفتحها واحد تنفتح عند الثاني، والبرنامج يكلكم اتفقتوا لو لا.':'كل واحد يختار من جواله ويطلعله كود من رقمين. كولوا الكود لبعض واكتبوه، والبرنامج يكلكم اتفقتوا لو لا.'}</p></div>
+<p class="foot"><button class="btn ghost sm" data-a="edit">غيّر الأسماء أو كلمة السر</button></p>`;
+
+V.know=()=>{const n=S.n.know||0,q=card('know',KNOW,n),si=n%2,sub=si?S.b:S.a,oth=si?S.a:S.b,L=linked(),pa=L&&peer.ans.key===key()?peer.ans.ka:null,both=S.kr&&pa!=null,mine=S.me===si;
+const judge=`<div class="row" style="justify-content:center"><button class="btn" data-a="kHit">${esc(oth)} حزرها (+1)</button><button class="btn ghost" data-a="next" data-v="know">ما حزرها</button></div>`;
+return `${top('شكد تعرفني؟')}<div class="stack"><div class="score"><div>${esc(S.a)}<b>${S.sc[0]}</b></div><div>${esc(S.b)}<b>${S.sc[1]}</b></div></div>
+<div class="card" style="background:var(--peach)"><p style="margin:0;font-weight:800">${esc(sub)} يجاوب عن نفسه · ${esc(oth)} يحزر</p><div class="q">${esc(q)}</div></div>
+${S.kr?'':`<textarea id="ka" rows="2" placeholder="${mine?'اكتب جوابك عن نفسك…':'اكتب تخمينك…'}">${esc(S.ka||'')}</textarea><button class="btn w p" data-a="kRev">ثبّت جوابي</button>`}
+${L?(both?`<div class="reveal">${esc(sub)}: ${esc((mine?S.ka:pa)||'—')}</div><div class="reveal">${esc(oth)} حزر: ${esc((mine?pa:S.ka)||'—')}</div>${mine?judge:`<p style="text-align:center;margin:0">${esc(sub)} يقرر إذا حزرتها لو لا</p>`}`:`<p style="text-align:center;margin:0;font-weight:800">${S.kr?`ننتظر جواب ${esc(pn())}…`:pa!=null?`${esc(pn())} جاوب، باقي إنت`:'الجوابين ينكشفون سوا'}</p>`):S.kr?`<div class="reveal">${esc(S.ka||'—')}</div><p style="text-align:center;margin:0">كولوا 3، 2، 1… واقروا جوابكم بنفس الوقت!</p>${judge}`:''}
+${numBar('know')}</div>`};
+
+V.deep=()=>{const n=S.n.deep||0;return `${top('أسئلة الليل')}<div class="stack"><div class="card dk" style="background:var(--plum)"><p style="margin:0;opacity:.8">${n%2?esc(S.b):esc(S.a)} يجاوب أول</p><div class="q">${esc(card('deep',DEEP,n))}</div></div><button class="btn w" data-a="next" data-v="deep">السؤال الجاي</button>${numBar('deep')}</div>`};
+
+V.wyr=()=>pair('wyr','هل تفضّل؟',WYR,'var(--sky)','var(--peach)',0);
+
+V.daily=()=>{const d=today(),r=rng(hash(S.code.trim().toLowerCase()+'|daily|'+d)),i=r()*DAILY.length|0,j=(i+1+(r()*(DAILY.length-1)|0))%DAILY.length,done=S.done[d]||{};
+const row=(k,name,t)=>`<label class="ch ${done[k]?'done':''}"><input type="checkbox" data-c="${k}" ${done[k]?'checked':''}><span><b>${esc(name)}</b><br><span class="t">${esc(t)}</span></span></label>`;
+return `${top('تحدي اليوم')}<div class="stack"><p class="mut" style="margin:0">${new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'})} · كل يوم تطلع مهمة جديدة لكل واحد</p>${row('a',S.a,DAILY[i])}${row('b',S.b,DAILY[j])}
+<p class="mut note">خلّصوا المهمة قبل نهاية اليوم وأشّروا عليها. باچر تتغير المهمات.</p></div>`};
+
+const gate=()=>`${top('الركن الحار')}<div class="panel stack" style="text-align:center"><h2 style="font-size:40px;color:var(--fire)">+18</h2><p>هذا القسم بيه أسئلة وتحديات رومانسية وجريئة للكابلز. هو للكبار فوق 18 سنة بس، وإنتو ثنينكم لازم تكونون موافقين.</p><p class="mut note">أي سؤال أو تحدي ما يعجب واحد منكم، تخطّوه — بدون عقوبة وبدون زعل.</p><button class="btn f w" data-a="adult">إحنا فوق 18 وموافقين</button></div>`;
+V.hot=()=>{if(!S.adult)return gate();
+const t=S.ht||'t',L=t==='t'?HOT_T:HOT_D,n=S.n['hot'+t]||0;
+return `${top('صراحة وجرأة')}<div class="stack"><div class="tabs"><button class="btn ghost ${t==='t'?'on':''}" data-a="hTab" data-v="t">صراحة</button><button class="btn ghost ${t==='d'?'on':''}" data-a="hTab" data-v="d">جرأة</button></div>
+<div class="card dk" style="background:var(--fire)"><p style="margin:0;opacity:.85">الدور على ${n%2?esc(S.b):esc(S.a)}</p><div class="q">${esc(card('hot'+t,L,n))}</div></div>
+<div class="row"><button class="btn p" style="flex:1" data-a="next" data-v="hot${t}">اللي بعده</button><button class="btn ghost" data-a="next" data-v="hot${t}">تخطّي</button></div>${numBar('hot'+t)}</div>`};
+
+const who=n=>n%2?esc(S.b):esc(S.a);
+const simple=(id,title,list,bg,dk,line)=>{const n=S.n[id]||0;return `${top(title)}<div class="stack"><div class="card ${dk?'dk':''}" style="background:${bg}"><p style="margin:0;opacity:.85">${line(n)}</p><div class="q">${esc(card(id,list,n))}</div></div><button class="btn w ${dk?'':'p'}" data-a="next" data-v="${id}">اللي بعده</button>${numBar(id)}</div>`};
+const pair=(id,title,list,c1,c2,timer)=>{const n=S.n[id]||0,o=card(id,list,n),oc=other(),done=S.ch!=null&&oc!=null,L=linked();
+return `${top(title)}<div class="stack">${timer&&S.ch==null?`<div class="tbar"><i style="animation-duration:${timer}s"></i></div>`:''}<p style="text-align:center;margin:0;font-weight:800">${done?'':S.ch==null?(L&&peerDid()?`${esc(pn())} اختار، باقي إنت!`:'كل واحد يختار من جواله'):L?`ننتظر ${esc(pn())} يختار…`:'اختيارك انحفظ'}</p>
+<button class="choice ${S.ch===0?'on':''}" style="background:${c1}" data-a="pick" data-v="0" ${done?'disabled':''}>${esc(o[0])}</button><div class="or">لو</div><button class="choice ${S.ch===1?'on':''}" style="background:${c2}" data-a="pick" data-v="1" ${done?'disabled':''}>${esc(o[1])}</button>
+${done?`<div class="res" style="background:${oc===S.ch?'var(--mint)':'var(--gold)'}" role="status"><h3>${oc===S.ch?'اتفقتوا!':'اختلفتوا!'}</h3><p>${oc===S.ch?`ثنينكم: ${esc(o[S.ch])}`:`إنت: ${esc(o[S.ch])} · ${esc(pn())}: ${esc(o[oc])}`}</p></div>`:S.ch!=null&&!L?`<div class="panel stack" style="text-align:center"><p style="margin:0;font-weight:800">كول هذا الكود لـ ${esc(pn())}</p><div class="code">${cc(S.me,S.ch)}</div><form id="cf" class="stack"><label>واكتب الكود اللي عند ${esc(pn())}<input id="pc" inputmode="numeric" maxlength="2" autocomplete="off" style="text-align:center;font-size:24px"></label>${S.bad?'<p style="margin:0;color:var(--fire);font-weight:800">الكود ما يطابق. تأكدوا من رقم البطاقة وكلمة السر، وإنو كل واحد مختار اسمه.</p>':''}<button class="btn w">شوف اتفقنا لو لا</button></form></div>`:''}
+<button class="btn w p" data-a="next" data-v="${id}">اللي بعده</button><p style="text-align:center;margin:0;font-weight:800">اتفقتوا ${S.match[0]} من ${S.match[1]}</p>${numBar(id)}</div>`};
+V.fast=()=>pair('fast','هذا لو هذا',FAST,'var(--gold)','var(--sky)',5);
+V.hwyr=()=>S.adult?pair('hwyr','هل تفضّل الحار',HWYR,'var(--rose)','var(--peach)',0):gate();
+V.hfast=()=>S.adult?pair('hfast','سريع وحار',HFAST,'var(--fire)','var(--rose)',3):gate();
+V.never=()=>S.adult?simple('never','ما عمري…',NEVER,'var(--plum)',1,()=>'اللي سواها يرفع إيده ويحجي القصة!'):gate();
+V.finish=()=>S.adult?simple('finish','كمّل الجملة',FINISH,'var(--sky)',0,n=>`${who(n)} يكمّل`):gate();
+V.rate=()=>{if(!S.adult)return gate();const n=S.n.rate||0;return `${top('قيّمني من 10')}<div class="stack"><div class="card" style="background:var(--gold)"><p style="margin:0">${who(n)} يسأل · الثاني يقيّم</p><div class="q">${esc(card('rate',RATE,n))}</div>${S.rt?`<div class="q" style="font-size:64px">${S.rt}/10</div>`:''}</div>
+<div class="nums">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<button class="btn ghost sm ${S.rt===i?'on':''}" data-a="rt" data-v="${i}">${i}</button>`).join('')}</div><button class="btn w p" data-a="next" data-v="rate">اللي بعده</button>${numBar('rate')}</div>`};
+V.wheel=()=>{if(!S.adult)return gate();return `${top('دولاب الحب')}<div class="stack"><div class="card dk" style="background:var(--fire)"><p style="margin:0;opacity:.85">${S.wTurn!=null?`الدور على ${who(S.wTurn)}`:'منو يدوّر أول؟'}</p><div class="q" id="wq">${esc(S.wv||'دوّر الدولاب!')}</div></div><button class="btn w p" data-a="spin" id="spinb">دوّر</button><p class="mut note" style="text-align:center">${linked()?"اللي يطلع عندك يطلع عند الثاني هم":"الدولاب عشوائي — كل واحد يدوّر من جواله بدوره"}</p></div>`};
+/* ========== Linking two phones ==========
+   Messages are encrypted with a key made from the shared password, then relayed by public MQTT brokers.
+   claude.ai pages can't open sockets, so there the players swap a two-digit code instead. */
+const BROKERS=window.EHNA_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const CAN_LINK=!/claude/.test(location.hostname)&&!!(window.crypto&&crypto.subtle);
+const ID=Math.random().toString(36).slice(2,12);
+let peer=null,seen=0,net=null,wasLinked=false;
+const linked=()=>!!peer&&Date.now()-seen<12000&&peer.me!==S.me;
+const clash=()=>!!peer&&Date.now()-seen<12000&&peer.me===S.me;
+const pn=()=>S.me?S.a:S.b;
+const gid=()=>S.g==='hot'?'hot'+(S.ht||'t'):S.g;
+const key=()=>gid()+':'+(S.n[gid()]||0);
+const peerDid=()=>linked()&&peer.ans.key===key()&&peer.ans.ch!=null;
+const other=()=>peerDid()?peer.ans.ch:S.pc;
+const cc=(who,ch)=>{const h=hash(S.code.trim().toLowerCase()+'|'+key()+'|'+who),x=h%90;return 10+(ch?(x+1+(h>>>8)%89)%90:x)};
+const bar=()=>S.me==null?'':clash()?`<div class="warn">ثنينكم مختارين نفس الشخص. اكتبوا الأسماء بنفس الترتيب، وكل واحد يختار اسمه. <button class="btn ghost sm" data-a="edit">صلّحها</button></div>`:!CAN_LINK?'':`<div class="link ${linked()?'on':''}"><i></i>${linked()?`مربوطين إنت و ${esc(pn())}`:`ننتظر ${esc(pn())} يفتح الصفحة…`}</div>`;
+const clear=()=>{S.kr=false;S.ka='';S.ch=null;S.rt=0;S.pc=null;S.bad=false};
+function settle(){if(S.s!=='game'||S.ch==null||other()==null||S.cnt===key())return;S.cnt=key();S.match[1]++;if(other()===S.ch)S.match[0]++;save()}
+async function send(){if(!net||S.me==null||!['home','game'].includes(S.s))return;
+ const m={id:ID,me:S.me,nav:{v:S.nv||0,by:S.nb||'',s:S.s,g:S.g||null,ht:S.ht||'t',n:S.g?S.n[gid()]||0:0,sc:S.sc,match:S.match,wv:S.wv||'',wt:S.wTurn??null,rt:S.rt||0},ans:S.g?{key:key(),ch:S.ch??null,ka:S.kr?S.ka||'':null}:{}};
+ const mine=net,iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},mine.key,new TextEncoder().encode(JSON.stringify(m)))),out=new Uint8Array(12+ct.length);
+ out.set(iv);out.set(ct,12);mine.cs.forEach(c=>c.connected&&c.publish(mine.topic,out))}
+const bump=()=>{S.nv=(S.nv||0)+1;S.nb=ID;send()};
+const okPair=x=>Array.isArray(x)&&x.length===2&&x.every(Number.isFinite);
+async function hear(buf,mine){let m;try{buf=new Uint8Array(buf);m=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},mine.key,buf.slice(12))))}catch(e){return}
+ if(mine!==net||!m||m.id===ID||(m.me!==0&&m.me!==1)||!m.nav)return;
+ const before=JSON.stringify([peer&&peer.ans,linked(),clash()]),fresh=!linked(),v=m.nav,a=m.ans||{};
+ peer={me:m.me,ans:{key:a.key,ch:a.ch===0||a.ch===1?a.ch:null,ka:typeof a.ka==='string'?a.ka.slice(0,400):null}};seen=Date.now();
+ let nav=false;
+ if(linked()&&['home','game'].includes(S.s)&&(v.v>(S.nv||0)||(v.v===(S.nv||0)&&v.by>(S.nb||'')))&&(v.s==='home'||(v.s==='game'&&[...G,...HG].some(x=>x.id===v.g)))){
+  const k=S.g?key():'';S.nv=v.v;S.nb=v.by;S.s=v.s;S.g=v.g;S.ht=v.ht==='d'?'d':'t';if(S.g)S.n[gid()]=Math.max(0,v.n|0);
+  if((S.g?key():'')!==k)clear();
+  if(okPair(v.sc))S.sc=v.sc;if(okPair(v.match))S.match=v.match;S.wv=String(v.wv||'').slice(0,100);S.wTurn=v.wt===0||v.wt===1?v.wt:null;S.rt=v.rt|0;save();nav=true}
+ settle();if(fresh)send();
+ if(nav||before!==JSON.stringify([peer.ans,linked(),clash()])){wasLinked=linked();render()}}
+async function connect(){if(net){net.cs.forEach(c=>c.end(true));net=null}peer=null;if(!CAN_LINK||S.me==null||!S.code)return;
+ try{if(!window.mqtt)await new Promise((ok,no)=>{const t=document.createElement('script');t.src=window.EHNA_MQTT||'mqtt.min.js';t.onload=ok;t.onerror=no;document.head.append(t)});
+ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(S.code.trim().toLowerCase()),'PBKDF2',false,['deriveBits']),bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode('ana-w-hiya-w-hna'),iterations:200000},base,384));
+ const mine=net={key:await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['encrypt','decrypt']),topic:'awh/'+[...bits.slice(32)].map(x=>x.toString(16).padStart(2,'0')).join(''),cs:[]};
+ mine.cs=BROKERS.map(u=>{const c=mqtt.connect(u,{reconnectPeriod:3000,connectTimeout:8000,keepalive:30});c.on('connect',()=>c.subscribe(mine.topic,()=>send()));c.on('message',(t,b)=>hear(b,mine));c.on('error',()=>{});return c})}catch(e){}}
+setInterval(()=>{send();if(S&&wasLinked!==linked()){wasLinked=linked();render()}},3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)send()});
+
+function render(){const f=document.activeElement?.id;app.innerHTML=(S.s==='game'?V[S.g]:V[S.s])();
+ if(['ka','pc'].includes(f)){const e=document.getElementById(f);if(e){e.focus();e.setSelectionRange?.(e.value.length,e.value.length)}}}
+
+const A={
+home(){S.s='home';render();scrollTo(0,0);bump()},
+edit(){S.s='setup';render();scrollTo(0,0)},
+me(v){S.me=+v;save();S.s='home';render();connect()},
+open(id){S.s='game';S.g=id;clear();S.spinning=false;render();scrollTo(0,0);bump()},
+next(id){S.n[id]=(S.n[id]||0)+1;clear();render();bump()},
+prev(id){S.n[id]=Math.max(0,(S.n[id]||0)-1);clear();render();bump()},
+kRev(){S.ka=document.getElementById('ka').value.trim();S.kr=true;render();send()},
+kHit(){const n=S.n.know||0;S.sc[n%2?0:1]++;save();A.next('know')},
+pick(v){S.ch=+v;settle();render();send()},
+adult(){S.adult=true;save();render()},
+hTab(t){S.ht=t;clear();render();bump()},
+rt(v){S.rt=+v;render();bump()},
+spin(){if(S.spinning)return;S.spinning=true;const q=document.getElementById('wq');let k=0;const t=setInterval(()=>{q.textContent=WHEEL[Math.random()*WHEEL.length|0];if(++k>14){clearInterval(t);S.wv=q.textContent;S.wTurn=S.wTurn==null?0:1-S.wTurn;S.spinning=false;render();bump()}},90)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();A[b.dataset.a]?.(b.dataset.v)});
+document.addEventListener('change',e=>{
+ if(e.target.id==='jump'){const id=document.querySelector('[data-a=next]')?.dataset.v;if(id){S.n[id]=Math.max(0,(+e.target.value||1)-1);clear();render();bump()}}
+ if(e.target.dataset.c){const d=today();S.done[d]=S.done[d]||{};S.done[d][e.target.dataset.c]=e.target.checked;save();render()}});
+document.addEventListener('input',e=>{if(e.target.id==='ka')S.ka=e.target.value});
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='cf'){const x=+document.getElementById('pc').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),o=1-S.me;S.pc=x===cc(o,0)?0:x===cc(o,1)?1:null;S.bad=S.pc==null;settle();return render()}
+ if(e.target.id!=='sf')return;
+ const v=i=>document.getElementById(i).value.trim();S.a=v('a');S.b=v('b');S.code=v('code');if(!S.a||!S.b||!S.code)return;S.me=null;save();S.s='who';render();scrollTo(0,0)});
+
+const start=d=>{const L=load();S=d&&d.s?d:{s:L.a&&L.code?(L.me==null?'who':'home'):'setup',me:L.me??null,a:L.a||'',b:L.b||'',code:L.code||'',adult:!!L.adult,sc:L.sc||[0,0],match:L.match||[0,0],done:L.done||{},n:{}};S.n=S.n||{};if(S.me==null&&S.s!=='setup')S.s=S.a?'who':'setup';render();connect()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
