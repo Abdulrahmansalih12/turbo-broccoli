@@ -88,8 +88,10 @@ const koepfe=r=>{for(const c of r.querySelectorAll("canvas[data-pc]")){const z=P
 const vnMalen=r=>{const z=PRE[vnK];for(const c of r.querySelectorAll("canvas[data-vn]"))head(c,c.dataset.vn==="1"?z:lang0(z))};
 const passen=()=>{namen();for(const s of $("kp").querySelectorAll(".satz select")){const o=s.options[s.selectedIndex];if(!o)continue;const x=document.createElement("span");x.textContent=o.text;x.style.cssText="position:absolute;visibility:hidden;white-space:pre";s.parentNode.append(x);s.style.width=Math.ceil(x.getBoundingClientRect().width)+14+"px";x.remove()}
   for(const e of $("kp").querySelectorAll(".fwm span")){e.style.fontSize="100px";const w=e.offsetWidth,p=e.parentElement.clientWidth;if(w)e.style.fontSize=Math.min(100*p/w,p*.42)+"px"}};
+/* Schrift des Designs kommt oft erst nach dem Zeichnen an: dann den Namen neu einpassen */
+const nachSchrift=()=>{const e=$("kp").querySelector("[data-name]"),m=S.m;if(!e||!document.fonts?.load)return;const c=getComputedStyle(e);document.fonts.load(`${c.fontWeight} 40px ${c.fontFamily}`,e.dataset.name).then(()=>{if(S.demo&&S.m===m&&S.side!=="b"){passen();Szenen.frisch()}},()=>{})};
 let neu=0,ruhe=0;
-const K=()=>{const p=$("kp"),y=neu?0:p.scrollTop;neu=0;Szenen.weg();p.innerHTML=site(S.m);p.scrollTo({top:y,behavior:"instant"});koepfe(p);passen();Szenen.an(p,S.m)};
+const K=()=>{const p=$("kp"),y=neu?0:p.scrollTop;neu=0;Szenen.weg();p.innerHTML=site(S.m);p.scrollTo({top:y,behavior:"instant"});koepfe(p);passen();Szenen.an(p,S.m);nachSchrift()};
 const KB=()=>{const p=$("kp"),b=$("bkIn");if(!b)return;const sx=b.querySelector(".days")?.scrollLeft;b.classList.toggle("ruhe",!!ruhe);ruhe=0;b.innerHTML=booking();const d=b.querySelector(".days");if(d&&sx)d.scrollLeft=sx;passen();window.DREI?.scan(b);Szenen.frisch()};
 const KV=k=>{const e=$("kp").querySelector("#"+k);if(!e)return;const x=document.createElement("div");x.innerHTML={q:warte,vip:stempel}[k]();x.querySelectorAll("[data-rv]").forEach(y=>y.classList.add("da"));e.replaceWith(x.firstChild)};
 const geh=c=>{const p=$("kp"),e=p.querySelector("#"+c);if(!e)return;$("kp").querySelector(".site")?.classList.remove("menuauf");const y=c==="film"?0:e.getBoundingClientRect().top-p.getBoundingClientRect().top+p.scrollTop-(S.m===2?40:60);p.scrollTo({top:y,behavior:calm?"instant":"smooth"})};
