@@ -39,7 +39,7 @@ saeule(){const o=base(),{g}=o,c=chrome();o.w=1.9;o.h=5.5;o.cy=.16;
   add(g,new T.SphereGeometry(.17,30,20),c,0,-2.5);
   for(const y of[1.75,-1.75]){add(g,tube([[0,y,-.7],[0,y,-1.1],[0,y+.04,-1.35]],.075),c);add(g,cyl(.24,.24,.07),c,0,y+.04,-1.37,PI/2)}
   o.v=2.2;poke.saeule=()=>o.v=24;o.tick=(t,dt)=>{const z=open?2.2+kick*9:0;o.v+=(z-o.v)*Math.min(1,dt*1.5);o.rot.rotation.y+=(o.v+o.spin*6)*dt;o.lamp.material.emissiveIntensity=open?.95:.12;g.rotation.set(.05,-.35+Math.sin(t*.4)*.1,.035*(1-(o.fp||0)))};
-  o.film=(C,p,a)=>{const h=a<.8;setzC(C,fahrt([[0,.16,h?1.02:.98,h?.25:.23,.02],[.12,.16,h?1:.95,h?.25:.23,.02],[.36,.1,h?.17:.11,0,0],[.6,-.5,h?.17:.11,0,0],[.8,2.35,h?.6:.5,h?0:.2,h?-.14:0],[1,2.35,h?.6:.5,h?0:.2,h?-.14:0]],p))};return o},
+  o.film=(C,p,a)=>{const h=a<.8;setzC(C,fahrt([[0,.16,h?.93:.98,h?0:.23,h?-.1:.02],[.12,.16,h?.9:.95,h?0:.23,h?-.1:.02],[.36,.1,h?.17:.11,0,0],[.6,-.5,h?.17:.11,0,0],[.8,2.35,h?.6:.5,h?0:.2,h?-.14:0],[1,2.35,h?.6:.5,h?0:.2,h?-.14:0]],p))};return o},
 
 /* 2  Haarschneidemaschine */
 block(){const o=base(),{g}=o,bk=mat("#17181b",.38,.25,{envMapIntensity:1.4}),or=mat("#ff6a0a",.34,0),c=chrome(),dk=mat("#08080a",.6,0);o.w=3.6;o.h=4.5;o.cy=.1;
@@ -60,7 +60,7 @@ block(){const o=base(),{g}=o,bk=mat("#17181b",.38,.25,{envMapIntensity:1.4}),or=
   for(let i=0;i<N;i++){const p={};P.push(p);p.age=-i*.03;p.x=p.z=0;p.y=-99;p.vx=p.vy=p.vz=0;p.r=[0,0,0];p.l=0}
   o.spitze=v=>hd.localToWorld(v.set(0,.6,.1));g.rotation.set(.1,-.5,-.42);poke.block=()=>{for(const p of P){born(p);p.vx*=1.9;p.vy*=1.7;p.vz*=1.6;p.l+=.5}};o.tick=(t,dt)=>{t2.position.x=Math.sin(t*75)*.03;b.position.x=Math.sin(t*60)*.004;b.position.y=Math.sin(t*1.3)*.07;o.ry+=o.spin*dt*3;g.rotation.y=-.5+Math.sin(t*.55)*.45+o.ry;g.rotation.z=-.42+Math.sin(t*.8)*.05;g.updateMatrixWorld(true);
     for(let i=0;i<N;i++){const p=P[i];p.age+=dt;if(p.age>p.l&&p.age>0){born(p)}if(p.age>0){p.vy-=5.2*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.r[0]+=dt*7;p.r[2]+=dt*5}E.set(...p.r);Q.setFromEuler(E);V.set(p.x,p.y,p.z);M.compose(V,Q,one);H.setMatrixAt(i,M)}H.instanceMatrix.needsUpdate=true};
-  o.film=(C,p,a)=>{const h=a<.8,q=e3(fe(p,.06,.8));C.z=h?1.55:1.5;C.y=.1;const z=e3(fe(p,.84,.98));C.fx=((h?-.46:-.4)+q*(h?.98:.86))*(1-z)+(h?0:.24)*z;C.fy=h?.1:.03};return o},
+  o.film=(C,p,a)=>{const h=a<.8,q=e3(fe(p,.06,.8));C.z=h?1.95:1.5;C.y=.1;const z=e3(fe(p,.84,.98));C.fx=((h?-.46:-.4)+q*(h?.98:.86))*(1-z)+(h?0:.24)*z;C.fy=h?.2:.03};return o},
 
 /* 3  Barberstuhl */
 stuhl(){const o=base(),{s,g}=o,c=chrome(),br=brass(),dk=mat("#15100e",.55,.2),po=mat("#f4eee4",.2,0,{envMapIntensity:1.2});o.w=3.2;o.h=4.5;o.cy=1.72;o.fov=24;
@@ -76,7 +76,7 @@ stuhl(){const o=base(),{s,g}=o,c=chrome(),br=brass(),dk=mat("#15100e",.55,.2),po
   add(g,rb(1.15,.5,.09,.04),c,0,.4,1.32,-1.05);add(g,rb(.95,.32,.06,.028),dk,0,.45,1.35,-1.05);add(g,cyl(.035,.035,1.1,20),c,.62,.86,.1,0,0,1.25);add(g,new T.SphereGeometry(.085,24,16),po,1.14,1.03,.1);
   const sp=new T.PointLight(col("#ffb36b"),1.5,14,1.4);sp.position.set(2.6,4.6,2.6);s.add(sp);const r2=new T.PointLight(col("#ff5a2a"),1.1,12,1.4);r2.position.set(-3,2,-2.4);s.add(r2);
   o.p=0;let tw=0;poke.stuhl=()=>tw=PI*2;o.tick=(t,dt)=>{const w=tw*Math.min(1,dt*2.4);tw-=w;o.ry+=w;o.p=o.fp||0;{const l=.18+.82*e3(fe(o.p,.02,.2));sp.intensity=1.6*l;r2.intensity=1.2*l};o.ry+=(o.spin*3)*dt;{const A=[-.62,PI*2-.3,PI*2+.95,PI*4-.62],q=o.p*3,i=Math.min(2,q|0),f=q-i,e=f*f*(3-2*f);g.rotation.y=A[i]+(A[i+1]-A[i])*e+Math.sin(t*.35)*.12+o.ry}};
-  o.film=(C,pp,asp)=>{const p=pp*3,K=[[0,1.72,1,.1],[0,2.75,.52,.1],[.35,1.85,.55,.12],[0,.75,.62,.2]],i=Math.min(2,p|0),f=p-i,e=f*f*(3-2*f),a=K[i],b=K[i+1];C.y=a[1]+(b[1]-a[1])*e;C.z=a[2]+(b[2]-a[2])*e;C.up=a[3]+(b[3]-a[3])*e;C.z*=asp<.8?.98:1.02;C.fy=asp<.8?-.075:0;C.fx=asp<.8?0:.2};return o},
+  o.film=(C,pp,asp)=>{const p=pp*3,K=[[0,1.72,1,.1],[0,2.75,.52,.1],[.35,1.85,.55,.12],[0,.75,.62,.2]],i=Math.min(2,p|0),f=p-i,e=f*f*(3-2*f),a=K[i],b=K[i+1];C.y=a[1]+(b[1]-a[1])*e;C.z=a[2]+(b[2]-a[2])*e;C.up=a[3]+(b[3]-a[3])*e;C.z*=asp<.8?.86:1.02;C.fy=0;C.fx=asp<.8?0:.2};return o},
 
 /* 4  Klappzahlenuhr */
 uhr(){const o=base(),{g}=o,hs=mat("#131313",.35,.1,{envMapIntensity:1.3}),DW=1.04,DH=1.62;o.w=6.1;o.h=2.9;o.cy=-.02;o.fov=22;
@@ -91,7 +91,7 @@ uhr(){const o=base(),{g}=o,hs=mat("#131313",.35,.1,{envMapIntensity:1.3}),DW=1.0
   const setM=w=>{const n=w.cur===w.to?w.cur:(w.cur+1)%10;w.a.material.map=D[n];w.d.material.map=D[n];w.b.material.map=D[w.cur];w.c.material.map=D[w.cur]};
   clock=(s,now)=>{const v=s.replace(":","").padStart(4,"0");W.forEach((w,i)=>{w.to=+v[i];if(now||calm)w.cur=w.to;w.wait=i*.1;setM(w)})};clock("0000",1);
   o.tick=(t,dt)=>{for(const w of W){if(w.cur!==w.to){if(w.wait>0){w.wait-=dt;continue}w.p+=dt*8.5;if(w.p>=1){w.p=0;w.cur=(w.cur+1)%10;setM(w)}}else w.p=0;const e=w.p*w.p;w.f.rotation.x=e*PI;w.f.visible=w.p>0}o.ry=(o.ry+o.spin*dt*2)*(1-dt*.8);g.rotation.set(.13+Math.sin(t*.7)*.015,-.3+Math.sin(t*.45)*.16+o.ry+(o.fp||0)*.5,0)};
-  o.film=(C,p,a)=>{C.z=a<.8?.98:Math.max(1.75,1.2*a);C.fx=a<.8?0:-.22;C.fy=a<.8?-.17:0};return o},
+  o.film=(C,p,a)=>{C.z=a<.8?1.16:Math.max(1.75,1.2*a);C.fx=a<.8?0:-.22;C.fy=a<.8?-.105:.14};return o},
 
 /* 5  Rasierpinsel im Seifentopf */
 pinsel(){const o=base(),{g}=o,em=new T.MeshPhysicalMaterial({color:col("#0d6b50"),roughness:.22,clearcoat:1,clearcoatRoughness:.05}),wh=mat("#fbfdfc",.25),br=brass(),gl=(p,n=40)=>new T.SplineCurve(p.map(a=>new T.Vector2(...a))).getPoints(n).map(v=>[Math.max(0,v.x),v.y]);o.w=3.3;o.h=4.5;o.cy=1.72;o.fov=24;o.up=.2;
@@ -108,7 +108,7 @@ pinsel(){const o=base(),{g}=o,em=new T.MeshPhysicalMaterial({color:col("#0d6b50"
     for(const b of fl){const k=b.r*(1+.05*Math.sin(t*1.2+b.q)+gr*.3);b.scale.setScalar(k);b.position.y=b.y0+gr*.12}
     for(const b of bu){b.u+=dt*(.09+gr*.3);if(b.u>1){b.u=0;b.a=Math.random()*6.3}const u=b.u;b.position.set(Math.cos(b.a+u*2)*(.7+u*.75),1.25+u*2.6,Math.sin(b.a+u*2)*(.6+u*.4));b.scale.setScalar(b.r*Math.min(1,u*7)*(u>.93?(1-u)/.07:1)+.0001)}
     o.ry=(o.ry+o.spin*dt*3)*(1-dt*.5);g.rotation.y=-.35+Math.sin(t*.35)*.2+o.ry+(o.fp||0)*2.2;P0.position.y+=(o.fp||0)*(o.fp||0)*1.1};
-  o.film=(C,p,a)=>{const h=a<.8;C.z=(h?1.42:1.08)-p*.24;C.fx=h?0:.22*(1-e3(fe(p,.3,.8)));C.fy=h?-.17:.0};return o}
+  o.film=(C,p,a)=>{const h=a<.8;C.z=(h?.92:1.08)-p*(h?.08:.24);C.fx=h?0:.22*(1-e3(fe(p,.3,.8)));C.fy=h?.02:.0};return o}
 };
 
 /* ---------- Bühnen ---------- */
@@ -121,7 +121,7 @@ schere(){const o=base(),{g}=o,c=chrome(),hell=mat("#f1f4fa",.3,.5,{envMapIntensi
     if(q<0)add(h,tube([[x(-.76),-1.92,0],[x(-.98),-2.12,.02],[x(-1.08),-2.34,.12]],.05),c);g.add(h);return h};
   const A=halb(1),B=halb(-1);add(g,cyl(.15,.15,.2,40),c,0,0,-.01,PI/2);add(g,cyl(.115,.115,.05,40),rot,0,0,.105,PI/2);add(g,rb(.18,.03,.03,.01),mat("#1a2bd0",.5),0,0,.135,0,0,.6);
   o.spitze=v=>g.localToWorld(v.set(0,1.1,0));let ph=0,fast=0;poke.schere=()=>fast=1.6;o.tick=(t,dt)=>{fast=Math.max(0,fast-dt);ph+=dt*(fast?3.4:.85)+kick*dt*4;const u=ph%2,w=u<1?Math.abs(Math.sin(u*PI*2)):Math.abs(Math.sin((u-1)*PI)),a=.05+w*.34;const fi=o.filmt,aa=fi?.04+.36*Math.abs(Math.sin(o.fp*PI*7)):a;A.rotation.z=-aa;B.rotation.z=aa;o.ry+=o.spin*dt*3;g.rotation.set(.12+Math.sin(t*.6)*.05,-.45+Math.sin(t*.5)*.5+o.ry,-.32+Math.sin(t*.7)*.06);g.position.y=Math.sin(t*1.1)*.05;if(fi)g.rotation.set(.16,-.28+Math.sin(t*.5)*.12+o.ry,-PI/2+Math.sin(t*.7)*.02)};
-  o.film=(C,p,a)=>{const h=a<.8,q=fe(p,.08,.78);C.z=h?1.5:1.75;C.y=0;C.fx=(h?-.5:-.3)+q*(h?1.45:1.1);C.fy=0};return o},
+  o.film=(C,p,a)=>{const h=a<.8,q=fe(p,.08,.78);C.z=h?1.5:1.75;C.y=0;C.fx=(h?-.93:-.6)+q*(h?1.88:1.4);C.fy=0};return o},
 
 /* 7  Rasiermesser */
 messer(){const o=base(),{g}=o,c=mat("#eef2f8",.26,.55,{envMapIntensity:1.15}),lack=new T.MeshPhysicalMaterial({color:col("#141416"),roughness:.3,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.1}),br=brass();o.w=3.3;o.h=4.5;o.cy=0;
@@ -132,7 +132,7 @@ messer(){const o=base(),{g}=o,c=mat("#eef2f8",.26,.55,{envMapIntensity:1.15}),la
   const bl=new T.Group();k.add(bl);const b=new T.Shape();b.moveTo(-.62,.02);b.quadraticCurveTo(-.5,.13,-.2,.1);b.lineTo(.5,.1);b.quadraticCurveTo(.62,.27,.72,.28);b.lineTo(2.3,.28);b.quadraticCurveTo(2.46,.26,2.46,.1);b.lineTo(2.46,-.26);b.lineTo(.74,-.26);b.quadraticCurveTo(.66,-.12,.5,-.1);b.lineTo(-.2,-.1);b.quadraticCurveTo(-.45,-.12,-.62,.02);
   add(bl,new T.ExtrudeGeometry(b,{depth:.02,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:3,curveSegments:26}),c,0,0,-.01);add(bl,rb(1.72,.09,.135,.035),c,1.56,.27,0);add(bl,rb(1.6,.012,.092,.004),br,1.56,.16,0);
   o.spitze=v=>bl.localToWorld(v.set(1.5,-.2,0));let u=0,fast=0;poke.messer=()=>{fast=2.4};o.tick=(t,dt)=>{fast=Math.max(0,fast-dt);u=(u+dt*(fast?.85:.13)+kick*dt*.6)%1;const e=x=>x*x*(3-2*x),v=u<.18?e(u/.18):u<.78?1:u<.94?1-e((u-.78)/.16):0;const fi=o.filmt,V=fi?e3(fe(o.fp,.02,.3)):v;bl.rotation.z=-.03+V*(PI*.985);k.rotation.z=fi?.98+(PI/2-.98)*e3(fe(o.fp,.2,.36)):.98;bl.position.z=0;o.ry+=o.spin*dt*3;g.rotation.set(.1,-.3+Math.sin(t*.45)*.45+o.ry,Math.sin(t*.6)*.05);g.position.y=Math.sin(t*.9)*.06;if(fi){const w=1-e3(fe(o.fp,.2,.36));g.rotation.y=(-.3+Math.sin(t*.45)*.45)*w+.32*(1-w)+o.ry;g.rotation.z*=w}};
-  o.film=(C,p,a)=>{const h=a<.8;setzC(C,fahrt([[0,0,h?1.15:1.1,h?.04:.2,h?-.12:0],[.3,0,h?1.2:1.15,h?-.42:-.4,0],[.82,0,h?1.2:1.15,h?.62:.6,0],[1,0,h?1.2:1.15,h?.62:.6,0]],p))};return o},
+  o.film=(C,p,a)=>{const h=a<.8;setzC(C,fahrt([[0,0,h?1.02:1.1,h?.04:.2,0],[.3,0,h?1.2:1.15,h?-.42:-.4,0],[.82,0,h?1.2:1.15,h?.62:.6,0],[1,0,h?1.2:1.15,h?.62:.6,0]],p))};return o},
 
 /* 8  Kamm aus Schildpatt */
 kamm(){const o=base(),{g}=o;o.w=4.9;o.h=2.7;o.cy=0;o.fov=24;
@@ -145,7 +145,7 @@ kamm(){const o=base(),{g}=o;o.w=4.9;o.h=2.7;o.cy=0;o.fov=24;
   o.spitze=v=>g.localToWorld(v.set(0,-.35,0));let p=-1,w=2;poke.kamm=()=>{p=-.15};o.tick=(t,dt)=>{w-=dt;if(p<0&&p>-.5||p>=0)p+=dt*.85;if(p>1.3){p=-1;w=3.5}if(w<0&&p<=-.5){p=-.15;w=9}
     for(let i=0;i<N;i++){const u=i/(N-1)-p,q=p>-.5?(u>0?Math.exp(-u*u*260)*-.2:Math.exp(u*7)*Math.sin(u*70)*.12):0;Z[i].rotation.z=q+Math.sin(t*22+i)*kick*.03}
     o.ry=(o.ry+o.spin*dt*3)*(1-dt*.4);g.rotation.set(.16+Math.sin(t*.7)*.1,-.3+Math.sin(t*.5)*.38+o.ry,-.13+Math.sin(t*.6)*.05);g.position.y=Math.sin(t*1.1)*.05;if(o.filmt){g.rotation.set(.1+Math.sin(t*.7)*.04,Math.sin(t*.5)*.1+o.ry,Math.sin(t*.6)*.015);g.position.y=0}};
-  o.film=(C,p,a)=>{const q=e3(fe(p,.05,.95));C.z=a<.8?1:1.3;C.fy=a<.8?-.16+q*.84:.1+q*.74};return o}});
+  o.film=(C,p,a)=>{const q=e3(fe(p,.05,.95));C.z=a<.8?1.12:1.3;C.fy=a<.8?.02+q*.66:.1+q*.74};return o}});
 const S={},L=new Set,cam=new T.PerspectiveCamera(26,1,.1,60);let bw=0,bh=0;
 const io=new IntersectionObserver(es=>{for(const e of es)e.target._vis=e.isIntersecting});
 const V3=new T.Vector3(),klein=matchMedia("(max-width:820px)").matches;

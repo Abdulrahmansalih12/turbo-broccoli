@@ -16,7 +16,7 @@ const Szenen=(()=>{
   /* 2 Block: die Maschine rasiert den Namen frei */
   const s1=(f,p0)=>{const c=f.querySelector(".haar"),font='"Dela Gothic One",Lalezar,sans-serif';let A,B,key="",last=-1;
     const bau=()=>{const[g,w,h]=flaeche(c,1.6),k=w+"x"+h+shopName(1)+document.fonts.status;if(k===key)return;key=k;last=-1;const name=shopName(1),W=name.split(/\s+/),mach=()=>{const x=document.createElement("canvas");x.width=c.width;x.height=c.height;const y=x.getContext("2d");y.scale(c.width/w,c.height/h);y.textAlign="center";y.textBaseline="middle";return[x,y]};
-      const mess=L=>{g.font=`100px ${font}`;const b=Math.max(...L.map(z=>g.measureText(z).width));return Math.min((w*.92)/b*100,h*.42/L.length/.95)};let L=[name];if(W.length>1&&mess(W)>mess([name]))L=W;const fs=mess(L),Y=h*.3;
+      const mess=L=>{g.font=`100px ${font}`;const b=Math.max(...L.map(z=>g.measureText(z).width));return Math.min((w*.92)/b*100,h*.42/L.length/.95)};const L=teile(name).reduce((a,b)=>mess(b)>mess(a)*1.04?b:a);const fs=mess(L),Y=h*.3;
       const text=(y,col)=>{y.fillStyle=col;y.font=`${fs}px ${font}`;L.forEach((z,i)=>y.fillText(z,w/2,Y+(i-(L.length-1)/2)*fs*.92))};
       let y;[A,y]=mach();text(y,"#fff");[B,y]=mach();text(y,"#17110d");
       const px=B.getContext("2d").getImageData(0,0,B.width,B.height).data,q=B.width/w,N=Math.round(w*h*.3/ (fs>150?26:15));let r=11;const R=()=>(r=(r*16807)%2147483647)/2147483647;y.strokeStyle="#17110d";y.lineCap="round";
@@ -45,8 +45,8 @@ const Szenen=(()=>{
     tick(()=>f._an&&mal());return()=>{}};
 
   /* 7 Klinge: zieht das Foto frei */
-  const s6=(f,p0)=>{const b=f.querySelector(".b"),F=f.querySelector(".foto"),S1=[...f.querySelectorAll("h1 span")];tick(()=>{if(!f._an)return;const p=p0(),k=window.DREI?.punkt("messer"),q=k?k[2]:p,x=q<.3?0:q>.8?100:klemm(k?k[0]:fenster(p,.3,.8))*100;F.style.clipPath=`inset(0 ${100-x}% 0 0)`;F.style.setProperty("--zo",1.12-.12*fenster(q,.3,1))});
-    return p=>S1.forEach((s,i)=>s.style.transform=`translate3d(${(1-fenster(p,0,.25))*0+Math.max(0,p-.3)*i*(ar()?-34:34)}px,0,0)`)};
+  const s6=(f,p0)=>{const b=f.querySelector(".b"),F=f.querySelector(".foto");tick(()=>{if(!f._an)return;const p=p0(),k=window.DREI?.punkt("messer"),q=k?k[2]:p,x=q<.3?0:q>.8?100:klemm(k?k[0]:fenster(p,.3,.8))*100;F.style.clipPath=`inset(0 ${100-x}% 0 0)`;F.style.setProperty("--zo",1.12-.12*fenster(q,.3,1))});
+    return p=>f.querySelectorAll("h1 span").forEach((s,i)=>s.style.transform=`translate3d(${(1-fenster(p,0,.25))*0+Math.max(0,p-.3)*i*(ar()?-34:34)}px,0,0)`)};
 
   /* 8 Kamm: wilde Strähnen oben glatt, unten wild */
   const FARB=["#5a1f14","#c9401f","#f07b2c","#f6b03c","#ffe7c4","#ffb1cd"];

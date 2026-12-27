@@ -19,7 +19,7 @@ const Daten=(()=>{
     termin:()=>{}};
 
   const leer=()=>({v:2,
-    marke:{name:"",slogan:"",logo:"",tel:"",wa:"",ig:"",strasse:"",ort:""},
+    marke:{name:"",sinn:"",slogan:"",logo:"",tel:"",wa:"",ig:"",strasse:"",ort:""},
     aus:[],                                            // ausgeblendete Abschnitte der Website
     sv:[{de:"Haare",ar:"شعر",min:30,eur:25,an:1},{de:"Bart",ar:"لحية",min:30,eur:15,an:1},{de:"Haare und Bart",ar:"شعر ولحية",min:60,eur:35,an:1},{de:"Nassrasur",ar:"حلاقة بالموس",min:30,eur:20,an:1},{de:"Pause",ar:"استراحة",min:30,eur:0,an:0,pause:1}],
     team:[
