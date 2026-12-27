@@ -1,5 +1,5 @@
 /* Texte, Karten und Pakete. Alles hier ist Beispielinhalt, das Restaurant ersetzt ihn. */
-const PLAN=["Standard","Prime","VIP"],PRICE=[349,599,899],EMPF=1;
+const PLAN=["Standard","Prime","VIP"],PRICE=["399","799","1.299"],EMPF=1;
 const SATZ={einmal:["Einmal zahlen. Keine monatlichen Abogebühren.","تدفع مرة وحدة. ماكو اشتراك شهري."],acht:["Alle 8 Designs frei wählbar.","تختار أي واحد من الـ8 تصاميم."],extern:["Domain, Hosting und kostenpflichtige externe Dienste werden bei Bedarf separat abgerechnet.","الدومين والاستضافة والخدمات الخارجية المدفوعة تنحسب وحدها إذا تحتاجها."]};
 const KONTAKT={wa:""}; // eigene WhatsApp-Nummer für Anfragen, zum Beispiel 49151…
 /* Funktion, ab Paket 0 Standard, 1 Prime, 2 VIP, Schlüssel */
