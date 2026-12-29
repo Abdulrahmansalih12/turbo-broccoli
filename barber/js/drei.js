@@ -21,7 +21,7 @@ const srgb=t=>(t.encoding=T.sRGBEncoding,t);
 const add=(p,g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);p.add(o);return o};
 const shade=(p,y,r,o=.55)=>add(p,new T.PlaneGeometry(r*2,r*2),new T.MeshBasicMaterial({map:tex(128,128,g=>{const q=g.createRadialGradient(64,64,4,64,64,62);q.addColorStop(0,`rgba(0,0,0,${o})`);q.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=q;g.fillRect(0,0,128,128)}),transparent:true,depthWrite:false}),0,y,0,-PI/2);
 const base=()=>{const s=new T.Scene();s.environment=env;const g=new T.Group();s.add(g);const d=new T.DirectionalLight(0xffffff,.75);d.position.set(-4,6,6);s.add(d);return{s,g,spin:0,ry:0,w:2,h:4,cy:0,fov:26,px:0}};
-let open=true,clock=null,kick=0,poke={};const P={};
+let open=true,wahl=()=>{},kick=0,poke={};const P={};
 const e3=t=>t*t*(3-2*t),kl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),fe=(v,a,b)=>kl((v-a)/(b-a));
 /* Kamerafahrt: Liste [Fortschritt, y, Zoom, fx, fy], dazwischen weich */
 const fahrt=(K,p)=>{let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const a=K[i],b=K[i+1],e=e3(kl((p-a[0])/(b[0]-a[0])));return a.map((v,j)=>v+(b[j]-v)*e)};
@@ -78,20 +78,14 @@ stuhl(){const o=base(),{s,g}=o,c=chrome(),br=brass(),dk=mat("#15100e",.55,.2),po
   o.p=0;let tw=0;poke.stuhl=()=>tw=PI*2;o.tick=(t,dt)=>{const w=tw*Math.min(1,dt*2.4);tw-=w;o.ry+=w;o.p=o.fp||0;{const l=.18+.82*e3(fe(o.p,.02,.2));sp.intensity=1.6*l;r2.intensity=1.2*l};o.ry+=(o.spin*3)*dt;{const A=[-.62,PI*2-.3,PI*2+.95,PI*4-.62],q=o.p*3,i=Math.min(2,q|0),f=q-i,e=f*f*(3-2*f);g.rotation.y=A[i]+(A[i+1]-A[i])*e+Math.sin(t*.35)*.12+o.ry}};
   o.film=(C,pp,asp)=>{const p=pp*3,K=[[0,1.72,1,.1],[0,2.75,.52,.1],[.35,1.85,.55,.12],[0,.75,.62,.2]],i=Math.min(2,p|0),f=p-i,e=f*f*(3-2*f),a=K[i],b=K[i+1];C.y=a[1]+(b[1]-a[1])*e;C.z=a[2]+(b[2]-a[2])*e;C.up=a[3]+(b[3]-a[3])*e;C.z*=asp<.8?.86:1.02;C.fy=0;C.fx=asp<.8?0:.2};return o},
 
-/* 4  Klappzahlenuhr */
-uhr(){const o=base(),{g}=o,hs=mat("#131313",.35,.1,{envMapIntensity:1.3}),DW=1.04,DH=1.62;o.w=6.1;o.h=2.9;o.cy=-.02;o.fov=22;
-  const D=[...Array(10).keys()].map(n=>srgb(tex(256,400,()=>{}))),paint=()=>D.forEach((t,n)=>{const c=t.image,x=c.getContext("2d"),q=x.createLinearGradient(0,0,0,400);q.addColorStop(0,"#34342f");q.addColorStop(.49,"#1e1e1b");q.addColorStop(.5,"#2b2b27");q.addColorStop(1,"#191917");x.fillStyle=q;x.fillRect(0,0,256,400);x.fillStyle="#fffdf2";x.font='700 372px "Familjen Grotesk",Arial,sans-serif';x.textAlign="center";x.textBaseline="alphabetic";x.fillText(n,128,330);t.needsUpdate=true});
-  paint();document.fonts?.load('700 100px "Familjen Grotesk"').then(paint,()=>{});
-  add(g,rb(5.35,2.24,.95,.2),hs,0,0,-.12);add(g,rb(5.05,1.94,.1,.04),mat("#050505",.8,0),0,0,.33);for(const x of[-1.7,1.7])add(g,cyl(.16,.2,.2,30),chrome(),x,-1.2,-.1);shade(g,-1.31,3.2,.38);
-  add(g,cyl(.16,.16,.3,30),chrome(),2.82,0,-.12,0,0,PI/2);
-  const half=(top)=>{const q=new T.PlaneGeometry(DW,DH/2-.012),u=q.attributes.uv;for(let i=0;i<u.count;i++)u.setY(i,top?.5+u.getY(i)/2:u.getY(i)/2);q.translate(0,(top?1:-1)*(DH/4+.006),0);return q};
-  const gT=half(1),gB=half(0),gBb=half(0).rotateX(PI),mt=()=>new T.MeshStandardMaterial({roughness:.45,map:D[0],envMapIntensity:.7});
-  const X=[-1.86,-.76,.76,1.86],W=X.map((x,i)=>{const w=new T.Group();w.position.set(x,0,.42);g.add(w);const a=add(w,gT,mt()),b=add(w,gB,mt()),f=new T.Group();f.position.z=.012;w.add(f);const c=add(f,gT,mt()),d=add(f,gBb,mt());for(const q of[-1,1])add(w,cyl(.035,.035,.1,16),chrome(),q*(DW/2+.02),0,.02,0,0,PI/2);return{a,b,c,d,f,cur:0,to:0,p:0,wait:i*.12}});
-  for(const y of[-.3,.3])add(g,rb(.17,.17,.08,.035),mat("#fffdf2",.4,0),0,y,.42);
-  const setM=w=>{const n=w.cur===w.to?w.cur:(w.cur+1)%10;w.a.material.map=D[n];w.d.material.map=D[n];w.b.material.map=D[w.cur];w.c.material.map=D[w.cur]};
-  clock=(s,now)=>{const v=s.replace(":","").padStart(4,"0");W.forEach((w,i)=>{w.to=+v[i];if(now||calm)w.cur=w.to;w.wait=i*.1;setM(w)})};clock("0000",1);
-  o.tick=(t,dt)=>{for(const w of W){if(w.cur!==w.to){if(w.wait>0){w.wait-=dt;continue}w.p+=dt*8.5;if(w.p>=1){w.p=0;w.cur=(w.cur+1)%10;setM(w)}}else w.p=0;const e=w.p*w.p;w.f.rotation.x=e*PI;w.f.visible=w.p>0}o.ry=(o.ry+o.spin*dt*2)*(1-dt*.8);g.rotation.set(.13+Math.sin(t*.7)*.015,-.3+Math.sin(t*.45)*.16+o.ry+(o.fp||0)*.5,0)};
-  o.film=(C,p,a)=>{C.z=a<.8?1.16:Math.max(1.75,1.2*a);C.fx=a<.8?0:-.22;C.fy=a<.8?-.105:.14};return o},
+/* 4  Stühle im Kreis: ein Stuhl je Barber, der gewählte steht vorn, die anderen verschwinden im Gelb */
+stuehle(){const o=base(),{s,g}=o,Q=make.stuhl(),M=new Map;o.w=4.6;o.h=4.75;o.cy=1.72;o.fov=24;s.fog=new T.Fog(0xffffff,7,20);s.fog.color.set(col("#ffdd00"));
+  Q.g.rotation.set(0,0,0);Q.g.traverse(m=>{if(!m.isMesh)return;let x=M.get(m.material);if(!x){x=m.material.clone();const h=x.color?.getHexString?.();if(x.metalness<.5&&!x.transparent&&x.color.r>x.color.b*2.2){x.color.set(col("#17171a"));x.envMapIntensity=.9}else if(x.metalness>.6&&x.color.r>x.color.b*1.6)x.color.set(col("#ffdd00"));M.set(m.material,x)}m.material=x});
+  const C=[...Array(5)].map((_,i)=>{const q=i?Q.g.clone():Q.g;q.v=0;g.add(q);return q});let n=3,ziel=0,win=0,dr=0;
+  wahl=(i,k)=>{n=Math.max(1,Math.min(5,k));let d=i-((ziel%n)+n)%n;if(d>n/2)d-=n;if(d<-n/2)d+=n;if(d)dr=PI*2*Math.sign(d);ziel+=d;if(calm)win=ziel};
+  poke.stuehle=()=>dr=PI*2;o.tick=(t,dt)=>{win+=(ziel-win)*Math.min(1,dt*4.5);const w=dr*Math.min(1,dt*2.6);dr-=w;o.ry+=w+o.spin*3*dt;s.fog.near=o.D+.7;s.fog.far=o.D+4.6;
+    C.forEach((q,i)=>{q.visible=i<n;const a=(i-win)*PI*2/n,v=Math.cos(a);q.position.set(Math.sin(a)*(n<3?2.4:2.15),0,n<2?0:(v-1)*1.75);const f=e3(kl(v*1.2-.2));q.rotation.y=-.5+Math.sin(t*.35)*.1*f+o.ry*f-a*.0;q.scale.setScalar(.74+.26*f)})};
+  o.film=(C,p,a)=>{C.up=.1;C.z=a<.8?1:1.08;C.fy=0;C.fx=0};o.D=14;return o},
 
 /* 5  Rasierpinsel im Seifentopf */
 pinsel(){const o=base(),{g}=o,em=new T.MeshPhysicalMaterial({color:col("#0d6b50"),roughness:.22,clearcoat:1,clearcoatRoughness:.05}),wh=mat("#fbfdfc",.25),br=brass(),gl=(p,n=40)=>new T.SplineCurve(p.map(a=>new T.Vector2(...a))).getPoints(n).map(v=>[Math.max(0,v.x),v.y]);o.w=3.3;o.h=4.5;o.cy=1.72;o.fov=24;o.up=.2;
@@ -154,11 +148,11 @@ function draw(cv,dt,t){const k=cv.dataset["3d"],o=S[k]||(S[k]=make[k]()),cw=cv.c
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}if(w>bw||h>bh){bw=Math.max(bw,w);bh=Math.max(bh,h);R.setPixelRatio(1);R.setSize(bw,bh,false)}
   if(o.t!==t){if(film){const z=P[k]||0;o.fp=o.fp===undefined||calm?z:o.fp+(z-o.fp)*Math.min(1,dt*9)}o.filmt=film;o.tick(t,dt);o.spin*=1-Math.min(1,dt*2.2);o.t=t}
   const C={y:o.cy,z:1,up:o.up||0,fx:0,fy:0},asp=w/h;if(film&&o.film)o.film(C,o.fp||0,cw<760?Math.min(asp,.79):asp);
-  cam.fov=o.fov;cam.aspect=asp;const f=Math.tan(o.fov*PI/360),d=Math.max(o.h/2/f,o.w/2/f/asp)*C.z+.6,vh=2*d*f,X=-C.fx*vh*asp,Y=C.y+C.fy*vh;cam.position.set(X,Y+d*C.up,d);cam.lookAt(X,Y,0);cam.updateProjectionMatrix();
+  cam.fov=o.fov;cam.aspect=asp;const f=Math.tan(o.fov*PI/360),d=Math.max(o.h/2/f,o.w/2/f/asp)*C.z+.6,vh=2*d*f,X=-C.fx*vh*asp,Y=C.y+C.fy*vh;o.D=d;cam.position.set(X,Y+d*C.up,d);cam.lookAt(X,Y,0);cam.updateProjectionMatrix();
   if(film&&o.spitze){o.s.updateMatrixWorld();const v=o.spitze(V3).project(cam);o.px=(v.x+1)/2;o.py=(1-v.y)/2}
   R.setViewport(0,0,w,h);R.setScissor(0,0,w,h);R.setClearColor(0,0);R.clear();R.render(o.s,cam);const x=cv.getContext("2d");x.clearRect(0,0,w,h);x.drawImage(R.domElement,0,bh-h,w,h,0,0,w,h)}
 let last=0,T0=0;function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000);last=n;kick*=1-Math.min(1,dt*3);if(document.hidden)return;T0+=dt;for(const c of L){if(!c.isConnected){L.delete(c);io.unobserve(c);continue}if(c._vis&&!(calm&&c._done&&!c._drag)){draw(c,dt,T0);c._done=1}}}
 function scan(r){for(const c of r.querySelectorAll("canvas[data-3d]"))if(!L.has(c)){L.add(c);c._vis=true;io.observe(c);draw(c,.016,T0+=.0001);let x=null;c.onpointerdown=e=>{x=e.clientX;c._drag=1;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(x===null)return;const k=S[c.dataset["3d"]];k.spin=Math.max(-3,Math.min(3,k.spin+(e.clientX-x)*.012));x=e.clientX};c.onpointerup=c.onpointercancel=()=>{x=null;setTimeout(()=>c._drag=0,1500)}}}
-window.DREI={scan,time:(s,now)=>{if(!S.uhr)S.uhr=make.uhr();clock(s,now)},open:v=>open=v,prog:(k,v)=>{P[k]=v;if(calm)for(const c of L)if(c.dataset["3d"]===k)c._done=0},punkt:k=>S[k]?.px===undefined?null:[S[k].px,S[k].py,S[k].fp||0],bild:(k,cv)=>draw(cv,.016,T0+=.001),kick:v=>kick=Math.min(1.6,kick+v),poke:k=>poke[k]?.()};
+window.DREI={scan,stuhl:(i,n)=>{if(!S.stuehle)S.stuehle=make.stuehle();wahl(i,n)},open:v=>open=v,prog:(k,v)=>{P[k]=v;if(calm)for(const c of L)if(c.dataset["3d"]===k)c._done=0},punkt:k=>S[k]?.px===undefined?null:[S[k].px,S[k].py,S[k].fp||0],bild:(k,cv)=>draw(cv,.016,T0+=.001),kick:v=>kick=Math.min(1.6,kick+v),poke:k=>poke[k]?.()};
 requestAnimationFrame(loop);
 })();

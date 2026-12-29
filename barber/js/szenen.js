@@ -27,9 +27,10 @@ const Szenen=(()=>{
   /* 3 Herrenzimmer: Licht geht an, vier ruhige Einstellungen */
   const s2=f=>{const K=[...f.querySelectorAll(".kap")],[o,u]=f.querySelectorAll(".lb");return p=>{const n=K.length;K.forEach((k,i)=>beat(k,p,i?i/n+.02:-1,i?i/n+.11:0,i<n-1?(i+1)/n-.08:2,i<n-1?(i+1)/n:3,26));const h=11-7*weich(fenster(p,.02,.3))+7*weich(fenster(p,.86,1));o.style.height=u.style.height=h+"%"}};
 
-  /* 4 Kante: Scrollen blättert die Uhr durch die nächsten freien Termine */
-  const s3=f=>{const k=f.querySelector("#clk"),bl=f.querySelector(".tagl i"),L=hat("buchung")?uhrL():[];let cur=0;
-    return p=>{bl.style.transform=`scaleX(${fenster(p,.04,.94)})`;if(!L.length)return;const i=Math.min(L.length-1,Math.floor(fenster(p,.04,.94)*L.length));if(i===cur)return;cur=i;k.innerHTML=clkHTML(i?L[i]:null);window.DREI?.time(hm(L[i].m))}};
+  /* 4 Kante: erst die Stühle, dann fällt der Zettel mit den Zeiten ins Bild */
+  const s3=f=>{const st=f.querySelector(".stage"),na=f.querySelector(".nam"),wa=f.querySelector(".wahl3"),ze=f.querySelector(".zet");ZE.teil=0;zNeu();
+    return p=>{if(!ze)return;const a=weich(fenster(p,.16,.46)),b=aus3(fenster(p,.32,.72));st.style.transform=`translate3d(0,${a*26}%,0) scale(${1-a*.12})`;st.style.opacity=1-a;for(const[e,k]of[[na,-60],[wa,40]]){e.style.opacity=1-a*1.3;e.style.transform=`translate3d(0,${a*k}px,0)`;e.style.visibility=a>.8?"hidden":""}
+      ze.style.transform=`translate3d(0,${(1-b)*-125}%,0) rotate(${(1-b)*-9}deg)`;ze.style.visibility=b>.01?"":"hidden";const T=p>.4?1:0;if(T!==ZE.teil){ZE.teil=T;zTafel()}}};
 
   /* 5 Schaum: der Pegel steigt, bis alles weiß ist */
   const s4=(f,p0)=>{const c=f.querySelector(".blasen"),[b,b2]=f.querySelectorAll(".b"),N=26,L=[...Array(46)].map((_,i)=>[wurf("a"+i),wurf("b"+i),wurf("c"+i)]);let P=0;
@@ -68,7 +69,7 @@ const Szenen=(()=>{
       const hd=kp.querySelector(".hd"),leiste=()=>hd.classList.toggle("fest1",kp.scrollTop>f.offsetHeight-kp.clientHeight+30);kp.addEventListener("scroll",leiste,{passive:true});ios.push({disconnect:()=>kp.removeEventListener("scroll",leiste)});leiste();
       if(!calm)for(const i of kp.querySelectorAll("[data-par] img"))T.push(gsap.fromTo(i,{yPercent:-5},{yPercent:5,ease:"none",scrollTrigger:{trigger:i.closest("[data-par]"),scroller:kp,start:"top bottom",end:"bottom top",scrub:true}}).scrollTrigger);
       const rv=new IntersectionObserver(e=>{for(const x of e)if(x.isIntersecting){x.target.classList.add("da");rv.unobserve(x.target)}},{root:kp,rootMargin:"0px 0px -8% 0px"});kp.querySelectorAll("[data-rv]").forEach(x=>rv.observe(x));ios.push(rv);
-      if(m===3)setClock();window.DREI?.open(jetztAuf());window.DREI?.scan(kp);
+      window.DREI?.open(jetztAuf());window.DREI?.scan(kp);if(m===3)zStuehle();
       kp.querySelectorAll("img").forEach(i=>i.complete||i.addEventListener("load",()=>this.frisch(),{once:true}))},
     weg(){T.forEach(x=>x.kill());ticks.forEach(f=>gsap.ticker.remove(f));ios.forEach(i=>i.disconnect());T=[];ticks=[];ios=[]},
     frisch(){clearTimeout(rt);rt=setTimeout(()=>{ScrollTrigger.refresh()},140)}}})();

@@ -6,7 +6,7 @@ function planNeu(){if(S.demo){bar();if(S.side!=="b")K();tafel()}else schau();sav
 $("bar").addEventListener("click",e=>{const d=e.target.closest("button")?.dataset;if(!d)return;if("home"in d){location.hash="";return}if("pick"in d)return pickDlg();if(d.zu)return void(location.hash="design-"+((S.m+ +d.zu+8)%8+1));if(d.plan){S.plan=+d.plan;planNeu();toast(`${PLAN[S.plan]}: ${PRICE[S.plan]} € ${t("einmalig","مرة وحدة")}`)}if(d.side)side(d.side)});
 $("bar").addEventListener("change",e=>{if(e.target.matches(".planw")){S.plan=+e.target.value;planNeu();toast(`${PLAN[S.plan]}: ${PRICE[S.plan]} € ${t("einmalig","مرة وحدة")}`)}});
 /* 3D erst laden, wenn eine Kundenseite offen ist */
-let l3=0;const lade3d=()=>{if(l3||calm&&0)return;l3=1;const ls=(u,f)=>{const x=document.createElement("script");x.src=u;x.onload=f;x.onerror=()=>document.documentElement.classList.add("no3");document.body.append(x)};ls("lib/three.min.js?v=20261229c",()=>ls("js/drei.js?v=20261229c",()=>{if(window.DREI&&S.demo&&S.side!=="b")K()}))};
+let l3=0;const lade3d=()=>{if(l3||calm&&0)return;l3=1;const ls=(u,f)=>{const x=document.createElement("script");x.src=u;x.onload=f;x.onerror=()=>document.documentElement.classList.add("no3");document.body.append(x)};ls("lib/three.min.js?v=20261229d",()=>ls("js/drei.js?v=20261229d",()=>{if(window.DREI&&S.demo&&S.side!=="b")K()}))};
 /* Wechsel zwischen den Designs: das neue schiebt sich als Farbfläche herein */
 const wechsel=f=>{if(calm||!document.startViewTransition)return f();document.startViewTransition(f)};
 function show(){const h=location.hash.match(/^#design-([1-8])$/);

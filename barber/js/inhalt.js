@@ -61,7 +61,7 @@ const M=[
   sl:["Bitte Platz zu nehmen.","تفضّل بالجلوس."],r:[5,6,7]},
  {n:"Kante",shop:"Scharfe Kante",sinn:["So nennt man die saubere Kontur an Stirn, Schläfe und Bart.","هيج يسمون التحديد النظيف عالجبين والصدغ واللحية."],farbe:"#ffdd00",schrift:"#111",
   de:"Alles für den schnellen Termin. Gelb, Schwarz, keine Umwege.",ar:"كل شي للموعد السريع. أصفر وأسود وبدون لف.",
-  xd:"Drei nummerierte Schritte, nur freie Zeiten.",xa:"ثلاث خطوات مرقمة، بس الأوقات الفارغة.",sd:"Die Klappuhr blättert durch die nächsten freien Termine.",sa:"من تنزل بالصفحة، الساعة تعرض المواعيد الفارغة الجاية.",
+  xd:"Stuhl antippen, Tag wählen, Uhrzeit vom Zettel reißen.",xa:"تضغط على الكرسي، تختار اليوم، وتشلع الوقت من الورقة.",sd:"Erst drehen sich die Stühle, dann fällt der Zettel mit den Uhrzeiten ins Bild.",sa:"أول شي تفتر الكراسي، وبعدها تنزل ورقة الأوقات.",
   ab:[["Pünktlich ist auch eine Leistung.","الالتزام بالوقت هم خدمة."],["Wir vergeben Zeiten, keine Wartenummern. Wer um 10:30 dran ist, sitzt um 10:30 im Stuhl und ist um elf wieder draußen. So bleibt der Tag, wie du ihn geplant hast.","إحنا ننطي أوقات، مو أرقام انتظار. اللي موعده 10:30 يگعد على الكرسي 10:30 ويطلع بالـ11. يومك يبقى مثل ما رتبته."]],
   sl:["Sitzt. Passt. Pünktlich.","مرتب. مضبوط. بوقته."],r:[8,1,4]},
  {n:"Schaum",shop:"Schaumwerk",sinn:["Schaum für die Rasur, Werk für das Handwerk.","Schaum رغوة الحلاقة، وWerk يعني صنعة."],farbe:"#bfe8dc",schrift:"#0b3d2e",

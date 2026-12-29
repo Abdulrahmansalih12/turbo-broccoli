@@ -1,5 +1,13 @@
 /* Englisch: deutscher Text → englischer Text. Fehlt etwas, bleibt der deutsche Text stehen. */
 const EN={
+"Barberstühle in 3D, einer je Barber": "Barber chairs in 3D, one for each barber",
+"Hat an dem Tag frei.": "Off on this day.",
+"Reiß deine Uhrzeit ab.": "Tear off your time.",
+"Alles schon abgerissen. Nimm einen anderen Tag.": "All torn off already. Choose another day.",
+"Welcher Tag?": "Which day?",
+"Uhrzeit aussuchen": "Choose a time",
+"Stuhl antippen, Tag wählen, Uhrzeit vom Zettel reißen.": "Tap a chair, choose a day, tear your time off the note.",
+"Erst drehen sich die Stühle, dann fällt der Zettel mit den Uhrzeiten ins Bild.": "First the chairs turn, then the note with the times drops in.",
 "Klappuhr mit den nächsten freien Terminen": "Flip clock with the next free appointments",
 "Auch noch frei": "Also free",
 "Nächster freier Termin": "Next free appointment",
