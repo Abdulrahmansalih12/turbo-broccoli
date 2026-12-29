@@ -6,8 +6,9 @@ const newB=()=>({s:0,b:-1,d:"",t:-1,name:"",tel:"",step:0,mon:0,alt:0,gut:35,gn:
 /* Ansicht: was gerade offen ist. Termine und Einstellungen liegen in Daten. */
 const S={lang:"de",demo:false,m:0,plan:1,side:"k",thema:"hell",B:newB(),D:{tab:"heute",day:"",art:0,bf:-1,wo:0,q:"",seg:0},my:null,hot:"",wnr:null,geraet:"handy"};
 const save=()=>{if(!NUR)Daten.leg(Daten.K.ui,S)};
-const ar=()=>S.lang==="ar",t=(d,a)=>ar()?a:d,sn=s=>s[ar()?"ar":"de"]||s.de,mk=()=>Daten.laden.marke,shopName=m=>mk().name.trim()||M[m].shop;
+const ar=()=>S.lang==="ar",en=()=>S.lang==="en",EW=s=>typeof s==="string"?EN[s]??s:Array.isArray(s)?s.map(EW):s,t=(d,a,e)=>ar()?a:en()?e??EW(d):d,sn=s=>ar()&&s.ar||(en()?EW(s.de):s.de),lk=()=>ar()?"ar-IQ-u-nu-latn":en()?"en-GB":"de-DE",mk=()=>Daten.laden.marke,shopName=m=>mk().name.trim()||M[m].shop;
 
+const SPR={de:"Deutsch",en:"English",ar:"Arabisch"},GLOB='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M2.400 10h15.200M10 2.400c5 5 5 10.200 0 15.200-5-5-5-10.200 0-15.200z"/></svg>';
 /* Aus den Einstellungen abgeleitet */
 let SV=[],TEAM=[],OPEN=600,CLOSE=1140;const PA=4;
 function ableiten(){const L=Daten.laden;SV=L.sv;TEAM=L.team;const z=Object.values(L.zeiten).filter(Boolean);OPEN=z.length?Math.floor(Math.min(...z.map(x=>x[0]))/60)*60:600;CLOSE=z.length?Math.ceil(Math.max(...z.map(x=>x[1]))/60)*60:1140}
@@ -21,8 +22,8 @@ const easter=y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b/4|0)-((b-((b+8)/25|
 const holi=d=>["01-01","01-06","05-01","10-03","11-01","12-25","12-26"].includes(d.slice(5))||[-2,1,39,50,60].some(n=>add(easter(+d.slice(0,4)),n)===d); // Bayern
 const zeitAm=d=>{const L=Daten.laden;if(L.feiertage&&holi(d)||L.zu.some(z=>d>=z[0]&&d<=z[1]))return null;return L.zeiten[wd(d)]||null},isOpen=d=>!!zeitAm(d);
 const jetztAuf=()=>{const n=now(),z=zeitAm(n.d);return!!z&&n.m>=z[0]&&n.m<z[1]};
-const WD0ar=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],WD=()=>t(["So","Mo","Di","Mi","Do","Fr","Sa"],WD0ar),WL=()=>t(["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],WD0ar),WK=()=>t(["So","Mo","Di","Mi","Do","Fr","Sa"],["أحد","اثن","ثلا","أرب","خمي","جمع","سبت"]);
-const dm=d=>`\u200e${+d.slice(8)}.${+d.slice(5,7)}${ar()?"":"."}\u200e`;
+const WD0ar=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],WD=()=>t(["So","Mo","Di","Mi","Do","Fr","Sa"],WD0ar,["Su","Mo","Tu","We","Th","Fr","Sa"]),WL=()=>t(["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],WD0ar,["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]),WK=()=>t(["So","Mo","Di","Mi","Do","Fr","Sa"],["أحد","اثن","ثلا","أرب","خمي","جمع","سبت"],["Su","Mo","Tu","We","Th","Fr","Sa"]);
+const dm=d=>en()?+d.slice(8)+" "+"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[+d.slice(5,7)-1]:`\u200e${+d.slice(8)}.${+d.slice(5,7)}${ar()?"":"."}\u200e`;
 const nice=d=>{const n=now().d;return d===n?t("heute","اليوم"):d===add(n,1)?t("morgen","بكرة"):d===add(n,-1)?t("gestern","البارحة"):WL()[wd(d)]+" "+dm(d)},gross=s=>s[0].toUpperCase()+s.slice(1);
 const days=n=>{const o=[],N=now();for(let i=0;o.length<n&&i<200;i++){const d=add(N.d,i),z=zeitAm(d);if(z&&(i||N.m<z[1]-60))o.push(d)}return o};
 const step=(d,k)=>{let i=0;do d=add(d,k);while(!isOpen(d)&&++i<60);return d},mo0=d=>add(d,-((wd(d)+6)%7));

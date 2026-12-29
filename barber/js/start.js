@@ -6,14 +6,15 @@ function planNeu(){if(S.demo){bar();if(S.side!=="b")K();tafel()}else schau();sav
 $("bar").addEventListener("click",e=>{const d=e.target.closest("button")?.dataset;if(!d)return;if("home"in d){location.hash="";return}if("pick"in d)return pickDlg();if(d.zu)return void(location.hash="design-"+((S.m+ +d.zu+8)%8+1));if(d.plan){S.plan=+d.plan;planNeu();toast(`${PLAN[S.plan]}: ${PRICE[S.plan]} € ${t("einmalig","مرة وحدة")}`)}if(d.side)side(d.side)});
 $("bar").addEventListener("change",e=>{if(e.target.matches(".planw")){S.plan=+e.target.value;planNeu();toast(`${PLAN[S.plan]}: ${PRICE[S.plan]} € ${t("einmalig","مرة وحدة")}`)}});
 /* 3D erst laden, wenn eine Kundenseite offen ist */
-let l3=0;const lade3d=()=>{if(l3||calm&&0)return;l3=1;const ls=(u,f)=>{const x=document.createElement("script");x.src=u;x.onload=f;x.onerror=()=>document.documentElement.classList.add("no3");document.body.append(x)};ls("lib/three.min.js?v=20261228a",()=>ls("js/drei.js?v=20261228a",()=>{if(window.DREI&&S.demo&&S.side!=="b")K()}))};
+let l3=0;const lade3d=()=>{if(l3||calm&&0)return;l3=1;const ls=(u,f)=>{const x=document.createElement("script");x.src=u;x.onload=f;x.onerror=()=>document.documentElement.classList.add("no3");document.body.append(x)};ls("lib/three.min.js?v=20261229c",()=>ls("js/drei.js?v=20261229c",()=>{if(window.DREI&&S.demo&&S.side!=="b")K()}))};
 /* Wechsel zwischen den Designs: das neue schiebt sich als Farbfläche herein */
 const wechsel=f=>{if(calm||!document.startViewTransition)return f();document.startViewTransition(f)};
 function show(){const h=location.hash.match(/^#design-([1-8])$/);
   if(h){const m=+h[1]-1,andr=m!==S.m,auf=!S.demo,los=()=>{if(andr||auf){neu=1;if(andr)Object.assign(S.B,{more:1,step:0,alt:0,t:-1,s:0,b:-1,d:"",mon:0,wunsch:""})}S.m=m;S.demo=true;$("home").hidden=true;$("home").innerHTML="";$("demo").hidden=false;document.body.classList.add("demo");side(S.side==="x"&&!wide()?"k":S.side);lade3d()};document.title=`${M[m].n} – Barber Websites`;(andr||auf)&&fertig&&!NUR?wechsel(los):los()}
   else{const raus=S.demo;S.demo=false;Szenen.weg();$("kp").innerHTML="";$("bp").innerHTML="";document.body.classList.remove("demo");$("demo").hidden=true;$("home").hidden=false;document.title="Barber Websites";homeP();if(raus)scrollTo({top:0,behavior:"instant"});save()}}
 const root=()=>{document.documentElement.lang=S.lang;document.documentElement.dir=ar()?"rtl":"ltr"};
-function setLang(){S.lang=ar()?"de":"ar";root();if(S.demo)side(S.side);else homeP();save()}
+/* Drei Sprachen. In den Demos steht die Wahl nur unten im Fuß, im Katalog in einem kleinen Menü. Arabisch heißt überall „Arabisch“. */
+function setLang(l){if(l===S.lang||!SPR[l])return;S.lang=l;root();if(S.demo)side(S.side);else homeP();save()}
 let fertig=false;
 (async()=>{
   if(NUR)document.documentElement.classList.add("nur");

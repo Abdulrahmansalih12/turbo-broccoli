@@ -27,9 +27,9 @@ const Szenen=(()=>{
   /* 3 Herrenzimmer: Licht geht an, vier ruhige Einstellungen */
   const s2=f=>{const K=[...f.querySelectorAll(".kap")],[o,u]=f.querySelectorAll(".lb");return p=>{const n=K.length;K.forEach((k,i)=>beat(k,p,i?i/n+.02:-1,i?i/n+.11:0,i<n-1?(i+1)/n-.08:2,i<n-1?(i+1)/n:3,26));const h=11-7*weich(fenster(p,.02,.3))+7*weich(fenster(p,.86,1));o.style.height=u.style.height=h+"%"}};
 
-  /* 4 Kante: Scrollen dreht die Uhr durch den Tag */
-  const s3=f=>{const k=f.querySelector("#clk"),bl=f.querySelector(".tagl i");let cur=-1;const tag=hat("buchung")?nxt()?.d:null,q=tag?zeitAm(tag):null,Z=[];if(q)for(let m=q[0];m<q[1];m+=30)if(m+30<=q[1])Z.push(m);
-    return p=>{bl.style.transform=`scaleX(${fenster(p,.08,.94)})`;if(!q)return;const i=p<.08?-2:Math.min(Z.length-1,Math.floor(fenster(p,.08,.94)*Z.length));if(i===cur)return;cur=i;const z=i<0?null:{d:tag,m:Z[i]};k.innerHTML=clkHTML(z);k.classList.toggle("lauf",!!z);if(p<.995)window.DREI?.time(hm(z?z.m:nxt()?.m??600));else setClock()}};
+  /* 4 Kante: Scrollen blättert die Uhr durch die nächsten freien Termine */
+  const s3=f=>{const k=f.querySelector("#clk"),bl=f.querySelector(".tagl i"),L=hat("buchung")?uhrL():[];let cur=0;
+    return p=>{bl.style.transform=`scaleX(${fenster(p,.04,.94)})`;if(!L.length)return;const i=Math.min(L.length-1,Math.floor(fenster(p,.04,.94)*L.length));if(i===cur)return;cur=i;k.innerHTML=clkHTML(i?L[i]:null);window.DREI?.time(hm(L[i].m))}};
 
   /* 5 Schaum: der Pegel steigt, bis alles weiß ist */
   const s4=(f,p0)=>{const c=f.querySelector(".blasen"),[b,b2]=f.querySelectorAll(".b"),N=26,L=[...Array(46)].map((_,i)=>[wurf("a"+i),wurf("b"+i),wurf("c"+i)]);let P=0;
