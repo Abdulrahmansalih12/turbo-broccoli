@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ألعاب الاستراحة</title>
+<meta name="claude:search" content="موقع ألعاب جماعية بالعربي والتركي (Türkçe) يلعبها الربع على جوال واحد يتناقلونه: المافيا، الجاسوس، برا السالفة، غمزة، ولا كلمة، جوالك على راسك، قول بس لا تقول، توب 10، سمّي 5، الموجة، حرف، خمّن من الإيموجي، الجرس، مين الأكثر، هل تفضّل، صراحة وجرأة، مين أنا، وارسم ومرّر. تصميم ملون ببطاقات بحواف سوداء عريضة على خلفية كريمية. يشبه ألعاب السهرات مثل Heads Up وTaboo وSpyfall وWavelength.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700;800&family=Baloo+2:wght@700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf1d8,#17151c);--card:light-dark(#fffaf0,#24212b);--ink:light-dark(#16141a,#f6efe2);--line:light-dark(#16141a,#0a090c);--mut:light-dark(#6b6470,#b5adbb);--dot:light-dark(#e9d9b6,#2a2731);
+--blue:#3f6df2;--orange:#ff8a3d;--purple:#7a5cff;--black:#1f1c25;--teal:#1fbf9c;--yellow:#ffc933;--pink:#ff5d8f;--red:#ef4135;--lime:#9fdc4f;--sky:#45c1f2;--coral:#ff6f59;--brown:#b5793c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/18px 18px;color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.disp{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border:3px solid var(--line);border-radius:16px;background:var(--yellow);color:#16141a;font-weight:800;box-shadow:3px 4px 0 var(--line);cursor:pointer;transition:transform .08s}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--line)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.w{width:100%}.btn.ghost{background:var(--card);color:var(--ink)}.btn.sm{min-height:44px;padding:4px 14px;font-size:15px}
+.btn.g{background:var(--teal)}.btn.r{background:var(--red);color:#fff}.btn.b{background:var(--blue);color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:22px;box-shadow:4px 5px 0 var(--line);padding:20px}
+.mut{color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.stack>*+*{margin-top:14px}
+input,select{width:100%;min-height:52px;font-size:16px;padding:10px 14px;border:3px solid var(--line);border-radius:14px;background:var(--card)}
+html[lang=tr] body{font-family:Nunito,system-ui,sans-serif}
+html[lang=tr] :is(h1,h2,h3,.disp,.gc b,.word,.timer,.score b,.slot i,.bz,.zone,.choice,.or,.letter,.chain .txt){font-family:"Baloo 2",Nunito,sans-serif;font-weight:800}
+html[lang=tr] .gc b{font-size:22px}html[lang=tr] .zone{font-size:19px;padding:4px}html[lang=tr] .word{font-size:clamp(28px,8.5vw,54px);overflow-wrap:anywhere}html[lang=tr] .role h2{font-size:40px}
+.langs{display:inline-flex;border:3px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card);margin-top:6px}.langs button{min-height:44px;padding:4px 22px;border:0;background:none;font-weight:800;cursor:pointer}.langs .on{background:var(--ink);color:var(--card)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.top h2{font-size:28px}
+.hero{text-align:center;padding:18px 0 8px}
+.badge{display:inline-block;background:var(--red);color:#fff;border:3px solid var(--line);border-radius:999px;padding:4px 16px;font-weight:800;font-size:15px;transform:rotate(-2deg);box-shadow:2px 3px 0 var(--line)}
+.hero h1{font-size:clamp(46px,13vw,84px);margin:14px 0 6px}
+.hl{background:var(--yellow);color:#16141a;padding:0 8px;border-radius:6px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 4px}
+.chip{border:2.5px solid var(--line);border-radius:999px;padding:3px 14px;font-weight:700;font-size:15px;background:var(--card)}
+.dots{display:flex;justify-content:center;gap:6px;margin-bottom:4px}.dots i{width:16px;height:16px;border:2.5px solid var(--line);border-radius:5px}
+.sec{font-size:30px;margin:34px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:16px}
+.gc{position:relative;aspect-ratio:3/4;border:3px solid var(--line);border-radius:20px;box-shadow:4px 6px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;cursor:pointer;color:#16141a;text-align:center;transition:transform .12s}
+.gc:nth-child(odd){transform:rotate(-1.5deg)}.gc:nth-child(even){transform:rotate(1.2deg)}
+.gc:hover{transform:rotate(0) translateY(-3px)}
+.gc svg{width:58px;height:58px}
+.gc b{font-family:Lalezar,sans-serif;font-weight:400;font-size:26px;line-height:1.1}
+.gc small{font-size:14px;font-weight:700;opacity:.85;line-height:1.35}
+.gc.dk{color:#fff}
+.gc .new{position:absolute;top:-10px;inset-inline-start:-6px;background:var(--red);color:#fff;border:2.5px solid var(--line);border-radius:999px;font-size:12px;font-weight:800;padding:0 10px}
+.how{margin-top:34px}
+.how ol{margin:8px 0 0;padding-inline-start:22px}
+.foot{text-align:center;margin-top:28px;font-size:14px}
+</style>
+<div id="app" class="wrap"><div class="hero"><span class="badge">انطلقنا! إطلاق تجريبي</span><h1>ألعاب الاستراحة</h1><p>جاري التحميل…</p></div></div>
+
+<style>
+.plist{display:flex;flex-wrap:wrap;gap:8px}
+.pp{display:inline-flex;align-items:center;gap:6px;border:2.5px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;background:var(--card);font-weight:700}
+.pp button{width:32px;height:32px;border-radius:50%;border:0;background:var(--dot);cursor:pointer;font-weight:800}
+.big{min-height:46vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.big h2{font-size:clamp(34px,9vw,56px)}
+.role{border:3px solid var(--line);border-radius:24px;box-shadow:5px 6px 0 var(--line);padding:28px 20px;color:#fff;width:100%;max-width:440px}
+.role h2{font-size:48px}
+.word{font-family:Lalezar,sans-serif;font-size:clamp(36px,11vw,68px);line-height:1.15}
+.timer{font-family:Lalezar,sans-serif;font-size:64px;line-height:1}
+.timer.low{color:var(--red)}
+.forb{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.forb span{background:var(--red);color:#fff;border:2.5px solid var(--line);border-radius:10px;padding:2px 12px;font-weight:800;text-decoration:line-through}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.score div{border:3px solid var(--line);border-radius:16px;padding:8px 12px;text-align:center;font-weight:800;background:var(--card)}
+.score div.on{background:var(--yellow);color:#16141a}
+.score b{display:block;font-family:Lalezar,sans-serif;font-weight:400;font-size:34px;line-height:1.1}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px dashed var(--dot);padding:10px 0}
+.mrow.dead .nm{text-decoration:line-through;opacity:.5}
+.tag{display:inline-block;border:2px solid var(--line);border-radius:8px;padding:0 8px;font-size:14px;font-weight:800;color:#fff;margin-inline-start:6px}
+.steps{margin:0;padding-inline-start:22px}.steps li{margin:6px 0}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slot{display:flex;align-items:center;gap:10px;min-height:54px;border:3px solid var(--line);border-radius:14px;padding:6px 12px;background:var(--black);color:#fff;font-weight:800}
+.slot i{font-style:normal;font-family:Lalezar,sans-serif;font-size:24px;width:30px;text-align:center}
+.slot.open{background:var(--teal);color:#16141a}.slot.t1{background:var(--pink)}
+@media(max-width:420px){.board{grid-template-columns:1fr}}
+details{border:3px dashed var(--line);border-radius:16px;padding:12px 14px}
+summary{cursor:pointer;font-weight:800}
+.buzz{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bz{min-height:120px;border:3px solid var(--line);border-radius:22px;box-shadow:4px 5px 0 var(--line);font-family:Lalezar,sans-serif;font-size:28px;color:#fff;cursor:pointer;touch-action:manipulation}
+.bz.hit{outline:6px solid var(--yellow);transform:scale(1.03)}.bz.out{opacity:.3}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:14px}
+.lat{font-weight:800;font-size:clamp(18px,5vw,26px);opacity:.85;letter-spacing:.3px;line-height:1.3;margin-top:4px}
+.en{font-weight:800;font-size:clamp(16px,4.5vw,22px);line-height:1.3;margin-top:2px}
+.en::before{content:'EN · ';opacity:.6;font-size:.75em}
+small.lat{display:block;font-size:13px;margin:0;opacity:.75}
+.hz{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;width:100%;min-height:58vh}
+.zone{border:3px solid var(--line);border-radius:22px;font-family:Lalezar,sans-serif;font-size:26px;cursor:pointer;color:#16141a;touch-action:manipulation}
+.zone.ok{background:var(--teal)}.zone.sk{background:var(--card);color:var(--ink)}
+.hz .role{max-width:none;display:flex;flex-direction:column;justify-content:center;color:#16141a}
+.spec{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.scale span{border:2.5px solid var(--line);border-radius:8px;text-align:center;font-weight:800;padding:8px 0;background:var(--card)}
+.scale span.t{background:var(--teal);color:#16141a}.scale span.g{background:var(--yellow);color:#16141a}.scale span.t.g{background:var(--lime)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--purple);min-height:44px}
+.choice{border:3px solid var(--line);border-radius:22px;box-shadow:4px 5px 0 var(--line);padding:26px 16px;font-family:Lalezar,sans-serif;font-size:clamp(24px,6.5vw,34px);line-height:1.2;cursor:pointer;width:100%;color:#16141a}
+.choice.on{outline:6px solid var(--ink);outline-offset:2px}
+.or{font-family:Lalezar,sans-serif;font-size:28px}
+.letter{font-family:Lalezar,sans-serif;font-size:120px;line-height:1;width:170px;height:170px;display:grid;place-items:center;border:3px solid var(--line);border-radius:28px;background:var(--yellow);color:#16141a;box-shadow:5px 6px 0 var(--line)}
+.emo{font-size:clamp(48px,14vw,84px);line-height:1.2;letter-spacing:4px}
+#cv{width:100%;aspect-ratio:4/3;border:3px solid var(--line);border-radius:16px;background:#fff;touch-action:none;display:block}
+.pens{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pen{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);cursor:pointer}
+.pen.on{outline:3px solid var(--blue);outline-offset:2px}
+.chain{display:grid;gap:12px}
+.chain img{width:100%;border:3px solid var(--line);border-radius:14px;background:#fff;display:block}
+.chain .txt{font-family:Lalezar,sans-serif;font-size:30px;border:3px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--yellow);color:#16141a}
+</style>
+
+<script>
+{
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+
+/* ================= Content ================= */
+let SALFA={
+'أكلات':['دولمة','برياني','بيتزا','شاورما','كبة','فلافل','باجة','همبركر','سوشي','مقلوبة','كباب','مسكوف','تشريب','قوزي','فسنجون','كليجة','منسف','كبسة','معكرونة','سمبوسة','لحم بعجين','شيش طاووق','فاهيتا','مندي'],
+'حيوانات':['أسد','فيل','زرافة','قطة','حصان','جمل','دلفين','نمر','قرد','بطريق','تمساح','أرنب','دب','ذئب','ثعلب','بومة','نسر','غزال','كنغر','حمار وحشي','أفعى','سلحفاة','قرش','ببغاء'],
+'أماكن':['مطار','مستشفى','مدرسة','سينما','جيم','سوق','بحر','مطعم','مكتبة','حديقة حيوانات','ملعب','محطة قطار','جامعة','صيدلية','بنك','فندق','مسبح','محل حلاقة','مخبز','سوبرماركت','محطة بنزين','مطبخ','حمام','مدينة ألعاب'],
+'مهن':['طبيب','طيار','شرطي','طباخ','محامي','مهندس','معلم','حلاق','ميكانيكي','مصور','صحفي','رائد فضاء','ممرض','نجار','كهربائي','سائق تكسي','مبرمج','محاسب','رسام','مغني','لاعب كرة','خياط','فلاح','إطفائي'],
+'أشياء بالبيت':['ثلاجة','تلفزيون','سرير','مكيف','غسالة','مراية','كنبة','مكنسة','فرن','ستارة','مخدة','ساعة حائط','مكواة','سجادة','مروحة','مايكرويف','خلاط','دوش','كنتور','لمبة','باب','شباك','ريموت','بطانية'],
+'دول':['العراق','ألمانيا','اليابان','مصر','تركيا','البرازيل','أمريكا','الهند','فرنسا','السعودية','إيطاليا','كندا','إسبانيا','بريطانيا','روسيا','الصين','المغرب','الأردن','لبنان','سوريا','إيران','الكويت','الإمارات','هولندا'],
+'رياضة':['كرة القدم','كرة السلة','السباحة','التنس','الملاكمة','الشطرنج','الجري','البولينغ','الغولف','ركوب الخيل','التزلج','الكاراتيه','كرة الطائرة','كرة اليد','الدراجات','الجودو','المصارعة','رفع الأثقال','الهوكي','البيسبول','تسلق الجبال','الغطس','البلياردو','تنس الطاولة'],
+'وسائل نقل':['سيارة','طيارة','قطار','باص','دراجة','سفينة','تكسي','مترو','هليكوبتر','دراجة نارية','تكتك','غواصة','سكوتر','شاحنة','سيارة إسعاف','سيارة شرطة','قارب','يخت','صاروخ','منطاد','تلفريك','عربانة','تراكتور','جت سكي'],
+'مشروبات':['شاي','قهوة','عصير برتقال','لبن','بيبسي','ماء','حليب','شاي كرك','عصير رمان','ميلك شيك','نومي بصرة','ليمونادة','شاي أخضر','هوت شوكليت','عصير مانجو','كابتشينو','موهيتو','آيس كوفي','دارسين','قمر الدين','سفن أب','شربت','عرق سوس','عصير تفاح'],
+'ملابس':['قميص','بنطرون','جاكيت','دشداشة','عباية','حذاء','نعال','قبعة','جواريب','بيجامة','كرافة','شال','بدلة','تراكسوت','نظارة','ساعة إيد'],
+'فواكه وخضار':['تفاح','موز','برتقال','عنب','رمان','بطيخ','فراولة','مانجو','طماطة','خيار','بصل','بتيتة','باذنجان','جزر','ليمون','تمر'],
+'ماركات':['أبل','سامسونج','نايكي','أديداس','مرسيدس','بي إم دبليو','تويوتا','ماكدونالدز','كوكاكولا','إيكيا','أمازون','بلايستيشن','زارا','رولكس','لاكوست','بوما'],
+'أشياء بالمدرسة':['سبورة','طباشير','دفتر','قلم','ممحاة','مسطرة','حقيبة','كتاب','رحلة مدرسية','جرس','مدير','امتحان','فرصة','ساحة','مقص','شهادة'],
+'هوايات':['رسم','طبخ','قراءة','صيد سمك','تصوير','سفر','ألعاب فيديو','كرة قدم','سباحة','غناء','رقص','خياطة','زراعة','جيم','شطرنج','كتابة']
+};
+let LOC=['مطار','مستشفى','مدرسة','سينما','جيم','سوق','شاطئ','مطعم','مكتبة','حديقة حيوانات','ملعب كرة','محطة قطار','سفينة','بنك','مركز شرطة','عرس','محل حلاقة','مسبح','فندق','محطة فضاء','مخبز','صيدلية','مدينة ألعاب','تخييم بالبر','سوبرماركت','محطة بنزين','جامعة','حديقة','سيرك','قطار','طيارة','غواصة'];
+let CHARADES=['ركوب دراجة','تنظيف الأسنان','لبس جواريب','غسل الهدوم','كوي الملابس','تصليح سيارة','سياقة دراجة نارية','رمي كرة سلة','ضرب بالمطرقة','قص الشعر','ربط القندرة','عزف بيانو','ضرب طبل','فتح علبة','صب شاي','غفوة بالصف','ركض ماراثون','سيلفي ويا أسد','عسكري','ضفدع','حصان','نسر','قطة زعلانة','بطة','مريض بالزكام','غواص','سباحة','طبخ','لعب كرة قدم','ملاكمة','تصوير سيلفي','سياقة سيارة','أسد','قرد','فيل','أرنب','دجاجة','طيارة','مكنسة','غسل صحون','حلاقة','طبيب أسنان','شرطي مرور','رسام','عازف جيتار','عروس','نوم','عطسة','بكاء','أكل بيتزا','شرب شاي حار','مطر','شمسية','صيد سمك','ركوب حصان','يوغا','دبكة','كرة سلة','تنس','بولينغ','تسلق جبل','ساحر','مهرج','روبوت','زومبي','نينجا','ملك','نجار','ميكانيكي','رائد فضاء','قرصان','طالب بالامتحان','زحمة سير','مصعد','حفلة عيد ميلاد','كاميرا','كمبيوتر','تكسي','عنكبوت','أفعى','بطريق','كنغر','فراشة','تمساح','قطار','غسالة','حارس مرمى','باب ما ينفتح','ضياع المفاتيح','تمارين بالجيم','نفخ بالونات','لعب بلايستيشن'];
+let PROVERBS=['الصبر مفتاح الفرج','عصفور باليد ولا عشرة على الشجرة','القرد بعين أمه غزال','الجار قبل الدار','اللي ما يعرف الصقر يشويه','السكوت علامة الرضا','الوقت كالسيف','إيد وحدة ما تصفّك','الطيور على أشكالها تقع','اللي بالجدر يطلعه الملاس','من حفر حفرة لأخيه وقع فيها','كل تأخيرة بيها خيرة','الباب اللي يجيك منه الريح سدّه واستريح','اللي يريد الحلو يصبر على مرّه','رب ضارة نافعة','لكل جواد كبوة','اللي فات مات','على قد لحافك مد رجليك','إذا كان الكلام من فضة فالسكوت من ذهب','العلم نور','درهم وقاية خير من قنطار علاج','اللي ما يشوف من الغربال أعمى'];
+let TABOO=[['شاي',['استكان','سكر','حار','شرب']],['كرة قدم',['لاعب','هدف','ملعب','كرة']],['طيارة',['سفر','مطار','تطير','سماء']],['مدرسة',['طالب','معلم','صف','دراسة']],['بحر',['ماء','سباحة','موج','شاطئ']],['تلفون',['اتصال','شاشة','موبايل','رسالة']],['مستشفى',['طبيب','مريض','علاج','ممرض']],['عرس',['عروس','عريس','زفة','حفلة']],['ثلاجة',['بارد','مطبخ','أكل','ثلج']],['أسد',['حيوان','ملك','غابة','يزأر']],['قلم',['كتابة','حبر','ورقة','رصاص']],['سيارة',['سياقة','عجلات','بنزين','طريق']],['شمس',['حر','نهار','ضوء','سماء']],['رمضان',['صيام','إفطار','شهر','سحور']],['عيد',['عيدية','ملابس','فرحة','أطفال']],['كتاب',['قراءة','صفحات','مكتبة','رواية']],['مطعم',['أكل','نادل','طاولة','منيو']],['ساعة',['وقت','عقارب','إيد','دقيقة']],['نوم',['سرير','ليل','تعبان','حلم']],['خبز',['فرن','طحين','صمون','أكل']],['مطر',['غيوم','ماء','شتاء','مظلة']],['حلاق',['شعر','مقص','لحية','كرسي']],['جيم',['رياضة','حديد','عضلات','تمرين']],['بنك',['فلوس','حساب','موظف','قرض']],['طبيب أسنان',['سن','وجع','عيادة','قلع']],['عطر',['ريحة','رش','بطل','حلو']],['قطة',['بزونة','مياو','حيوان','فار']],['كيك',['عيد ميلاد','شموع','حلو','فرن']],['مكيف',['برد','صيف','هواء','كهرباء']],['ثلج',['أبيض','بارد','شتاء','يذوب']],['قهوة',['فنجان','مر','كافيين','صباح']],['سوق',['شراء','بياع','فلوس','خضرة']],['كاميرا',['صورة','تصوير','فلاش','عدسة']],['دراجة',['بايسكل','عجلتين','بدال','ركوب']],['سينما',['فلم','شاشة','تذكرة','بوب كورن']],['امتحان',['أسئلة','درجة','مدرسة','نجاح']],['مكتبة',['كتب','قراءة','رفوف','هدوء']],['طبيب',['مستشفى','مريض','دواء','عيادة']],['بيتزا',['إيطاليا','جبن','عجين','فرن']],['شاورما',['لحم','صمون','صاج','دجاج']],['مطار',['طيارة','سفر','جواز','تذكرة']],['ملعب',['كرة','مباراة','جمهور','عشب']],['قطار',['سكة','محطة','عربات','سفر']],['تلفزيون',['شاشة','ريموت','قناة','مسلسل']],['فلوس',['دينار','يورو','بنك','راتب']],['جواز',['سفر','مطار','هوية','دولة']],['عيد ميلاد',['كيك','شموع','هدية','عمر']],['معلم',['مدرسة','طلاب','صف','درس']],['صحراء',['رمل','حر','جمل','بر']],['نظارة',['عيون','زجاج','شوف','شمس']],['مفتاح',['باب','قفل','سيارة','فتح']],['انترنت',['واي فاي','نت','موبايل','شبكة']],['شرطي',['مرور','حرامي','سيارة','مخالفة']],['دولمة',['ورق عنب','تمن','محشي','أكلة']],['سفينة',['بحر','ميناء','تايتانك','ماء']],['كرسي',['قعدة','طاولة','خشب','رجلين']],['حديقة',['ورد','شجر','عشب','زراعة']],['صيدلية',['دواء','حبوب','وصفة','طبيب']]];
+let TOP=[['أكلات عراقية',['دولمة','باجة','كبة','تشريب','قوزي','مسكوف','كباب','تمن ومرق','فسنجون','كليجة']],['عواصم عربية',['بغداد','القاهرة','الرياض','دمشق','عمّان','بيروت','الدوحة','الكويت','مسقط','الرباط']],['فواكه',['تفاح','موز','برتقال','عنب','رمان','بطيخ','مشمش','خوخ','تين','فراولة']],['ماركات سيارات',['تويوتا','مرسيدس','بي إم دبليو','كيا','هيونداي','فولكس فاكن','أودي','نيسان','فورد','هوندا']],['أشياء بالمطبخ',['ثلاجة','طباخ','صحون','ملاعق','قدر','سكاكين','فرن','كاسات','مايكرويف','مقلاة']],['مهن',['طبيب','مهندس','معلم','شرطي','طباخ','نجار','محامي','سائق','ممرض','حلاق']],['دول أوروبية',['ألمانيا','فرنسا','إيطاليا','إسبانيا','بريطانيا','هولندا','السويد','اليونان','النمسا','بلجيكا']],['حيوانات المزرعة',['بقرة','خروف','دجاجة','حصان','معزة','حمار','بطة','ديك','جاموس','أرنب']],['أشياء تاخذها للسفر',['جواز','ملابس','شاحن','فرشاة أسنان','تلفون','فلوس','نظارة شمسية','عطر','جنطة','تذكرة']],['رياضات',['كرة القدم','كرة السلة','الطائرة','التنس','السباحة','الملاكمة','الجري','كرة اليد','ركوب الخيل','الدراجات']],['أشياء بغرفة النوم',['سرير','مخدة','بطانية','كنتور','مراية','شباك','ستارة','أباجورة','سجادة','تسريحة']],['ألوان',['أحمر','أزرق','أخضر','أصفر','أسود','أبيض','برتقالي','بنفسجي','وردي','بني']],['أشياء بالحقيبة المدرسية',['دفتر','قلم','ممحاة','مسطرة','كتاب','مبراة','ألوان','مقص','لفّة','حاسبة']],['مدن عراقية',['بغداد','البصرة','الموصل','أربيل','النجف','كربلاء','السليمانية','كركوك','الحلة','الناصرية']]];
+let QUIZ=[['كم يوم بالسنة الكبيسة؟','366'],['شنو عاصمة اليابان؟','طوكيو'],['كم لاعب لكل فريق داخل ملعب كرة القدم؟','11'],['شنو أكبر كوكب بالمجموعة الشمسية؟','المشتري'],['شنو أقرب كوكب للشمس؟','عطارد'],['كم لون بقوس قزح؟','7'],['البرازيل بيا قارة؟','أمريكا الجنوبية'],['شنو عاصمة ألمانيا؟','برلين'],['كم رجل عند العنكبوت؟','8'],['شنو الحيوان الملقب بسفينة الصحراء؟','الجمل'],['شنو عاصمة كندا؟','أوتاوا'],['شنو أكبر محيط بالعالم؟','المحيط الهادئ'],['كم قارة بالعالم؟','7'],['شنو عملة اليابان؟','الين'],['شنو أسرع حيوان بري؟','الفهد'],['شنو الغاز اللي نتنفسه حتى نعيش؟','الأكسجين'],['كم ضلع للشكل السداسي؟','6'],['شنو عاصمة أستراليا؟','كانبرا'],['شنو أعلى جبل بالعالم؟','إيفرست'],['شنو النهرين اللي يمرّون بالعراق؟','دجلة والفرات'],['كم سن عند الإنسان البالغ؟','32'],['شنو أصغر دولة بالعالم؟','الفاتيكان'],['بيا درجة حرارة يغلي الماي؟','100 درجة مئوية'],['شنو عاصمة إسبانيا؟','مدريد'],['شنو العضو اللي يضخ الدم بالجسم؟','القلب'],['شنو عاصمة تركيا؟','أنقرة'],['كم لاعب لكل فريق داخل ملعب كرة السلة؟','5'],['كم سنة بالقرن؟','100'],['شنو أكبر قارة؟','آسيا'],['شنو عاصمة إيطاليا؟','روما'],['كم ساعة باليوم؟','24'],['شنو عاصمة مصر؟','القاهرة'],['شنو لون الزمرد؟','أخضر'],['كم شهر بالسنة عدده 31 يوم؟','7']];
+let MOST=['ينام يوم الجمعة لحد الظهر','ينسى تلفونه بكل مكان','يتأخر على كل موعد','يصير مشهور يوم من الأيام','يطبخ أطيب أكلة','يضحك بوقت غلط','يخلص راتبه بأول أسبوع','يصير مليونير','يضيع إذا راح لمدينة جديدة','يبدي دايت ويوكف بعد يوم','يحجي ساعة كاملة بالتلفون','يصير مدير شركة','يبجي بفلم','ينسى عيد ميلاد صديقه','يلبس أحلى لبس','يكعد أبكر واحد الصبح','ياخذ سيلفيات أكثر','يشتري شي ما يحتاجه','يسافر لأبعد دولة','يغير رأيه عشر مرات بالمطعم','ينام بالسيارة','يخسر باللعب ويعصب','يحفظ أغاني أكثر','يصير يوتيوبر','ياكل آخر قطعة بالصحن','يضحك على نكتته قبل لا يكملها','يرد على المسج بعد يومين','يصرف فلوسه على الأكل','يكدر يعيش بدون انترنت أسبوع','يتحمس لفكرة مشروع جديد كل أسبوع'];
+let NAME5=['أكلات بيها تمن','حيوانات تعيش بالماي','أشياء لونها أحمر','دول بأفريقيا','ماركات تلفونات','أشياء تلكاها بالحمام','فواكه صيفية','رياضات بيها كرة','أشياء داخل السيارة','مهن يلبسون بيها زي رسمي','أكلات سريعة','أشياء تطير','أدوات بالمطبخ','حيوانات أليفة','مدن ألمانية','عواصم أوروبية','أشياء باردة','أشياء تحتاجها بالمدرسة','ألعاب أطفال','خضروات','أشياء تشوفها بالعرس','حلويات','مشروبات حارة','أجهزة كهربائية بالبيت','حشرات','أشياء تاخذها للبحر','أسماء أولاد تبدي بحرف م','أسماء بنات تبدي بحرف ز','أشياء مدوّرة','أشياء تنباع بالصيدلية','أشياء تشتغل بالبطارية','طيور','أشياء لونها أخضر','دول تبدي بحرف أ','أشياء بالسوبرماركت','حيوانات عندها قرون','أشياء تلبسها بالشتاء','مدن عربية على البحر'];
+let SPECTRA=[['بارد','حار'],['رخيص','غالي'],['سهل','صعب'],['ممل','ممتع'],['صحي','مضر'],['صغير','كبير'],['بطيء','سريع'],['قديم','حديث'],['مخيف','لطيف'],['هادئ','مزعج'],['أكلة سيئة','أكلة ممتازة'],['شي ضروري','شي ما يحتاجه أحد'],['مهنة سهلة','مهنة صعبة'],['رياضة مملة','رياضة حماسية'],['مكان سيء للعطلة','مكان مثالي للعطلة'],['ريحة كريهة','ريحة حلوة'],['ناعم','خشن'],['شي للصغار','شي للكبار'],['خفيف','ثقيل'],['عادي','غريب'],['فلم ممل','فلم أسطوري'],['هدية سيئة','هدية رهيبة'],['حيوان ضعيف','حيوان قوي'],['شي يصير كل يوم','شي نادر'],['مزعج بالصيف','مزعج بالشتاء']];
+let WYR=[['تعيش بدون انترنت شهر','تعيش بدون حلويات سنة'],['تكدر تطير','تكدر تصير مخفي'],['تسافر للماضي','تسافر للمستقبل'],['تاكل بس دولمة طول عمرك','تاكل بس بيتزا طول عمرك'],['تكون غني وما عندك وقت','يكون عندك وقت وما عندك فلوس'],['تعيش بمدينة كبيرة','تعيش بقرية هادئة'],['تحجي كل لغات العالم','تعزف كل الآلات'],['صيف حار طول السنة','شتاء بارد طول السنة'],['تضيّع تلفونك','تضيّع جزدانك'],['تكعد الساعة 5 الصبح كل يوم','تنام الساعة 9 بالليل كل يوم'],['تكون أذكى واحد بالجمعة','تكون أضحك واحد بالجمعة'],['تشتغل من البيت','تشتغل بمكتب ويا ربعك'],['تاكل أكل بدون ملح','تشرب شاي بدون سكر'],['عندك سيارة فخمة','عندك بيت كبير'],['تقرا أفكار الناس','تعرف المستقبل'],['تسافر كل سنة لدولة جديدة','تشتري بيت أحلامك'],['ما تحجي يوم كامل','ما تستعمل تلفونك يوم كامل'],['تكون مشهور','تكون غني ومحد يعرفك'],['تعيش يم البحر','تعيش بالجبل'],['تاكل نفس الفطور كل يوم','ما تفطر أبداً'],['تكون عندك ذاكرة قوية','تكون صحتك حديد'],['تطبخ لكل الجمعة','تغسل كل الصحون'],['تلعب ويا فريق خسران','تكعد احتياط ويا فريق فايز'],['تفوز بمسابقة طبخ','تفوز بسباق جري'],['تسوق سيارة قديمة تعطل كل يوم','تركب باص كل يوم'],['تعرف شنو يحجون عليك الناس','ما تعرف أبداً'],['يكون عندك توأم','تكون الطفل الوحيد'],['تنام بخيمة بالبر','تنام بفندق عادي'],['تعيش بدون موسيقى','تعيش بدون أفلام'],['تخسر كل مباراة بالبلايستيشن','تخسر كل لعبة ورق']];
+let TRUTH=['شنو أكثر شي تخاف منه؟','شنو آخر كذبة كذبتها؟','منو أكثر واحد هنا يضحكك؟','شنو أغرب أكلة أكلتها؟','شنو الشي اللي تندم عليه هالسنة؟','شنو أسخف شي بجيت عليه؟','شنو الحلم اللي ما كلت لأحد عليه؟','شنو أكثر تطبيق تستعمله؟','إذا تكدر تغيّر شي بنفسك، شنو يكون؟','شنو أكثر موقف محرج صارلك؟','منو آخر واحد بعثتله مسج؟','شنو أول شي تسويه من تكعد من النوم؟','شنو أغلى شي اشتريته وما استفدت منه؟','إذا ربحت مليون، شنو أول شي تشتريه؟','منو قدوتك بالحياة؟','شنو أكثر عادة سيئة عندك؟','شنو أطول وقت قضيته بدون تلفون؟','شنو أكثر أكلة تكرهها؟','شنو الشي اللي يعصبك بسرعة؟','لو تكدر تعيش بأي دولة، وين تختار؟'];
+let DARE=['قلّد واحد من الجمعة لحد ما يعرفونه','احجي بلهجة ثانية لمدة دقيقة','غنّي مقطع من أغنية تحبها','سوّي 15 ضغط هسه','احجي بدون ما تحرك شفايفك 30 ثانية','قلّد صوت حيوان والكل يخمّن','سوّي إعلان تجاري لأقرب شي كدامك','امشِ مثل عارض أزياء من باب الغرفة لهنا','احجي مثل مذيع أخبار عن آخر شي صار بالجمعة','اضحك ضحكة شريرة 10 ثواني','حاول تلمس خشمك بلسانك','لا تحجي لحد دورك الجاي','ارقص 20 ثانية بدون موسيقى','اوصف نفسك بثلاث كلمات بصوت عالي','اكعد على الگاع لحد دورك الجاي','خلّي اللي على يمينك يختارلك لقب للعبة كلها','احجي بالفصحى لحد دورك الجاي','مثّل إنك بطل فلم أكشن 15 ثانية','اعد الأرقام من 20 للصفر بسرعة بدون غلط','اختار واحد وامدحه بثلاث جمل'];
+let WHO={'حيوان':['أسد','زرافة','بطريق','دلفين','نملة','حصان','قطة','تمساح','فيل','قرد','نحلة','بومة'],'شي':['طيارة','غواصة','ثلاجة','مكنسة','تلفون','ساعة','نظارة','مظلة','كرسي','جيتار','كاميرا','مفتاح','دراجة','تلفزيون','مكواة','مروحة'],'أكلة':['بيتزا','دولمة','شاي','آيس كريم','موز','كباب','شاورما','بطيخ','كيك'],'مهنة':['طبيب','طيار','شرطي','رائد فضاء','حلاق','طباخ','معلم','مهندس','إطفائي'],'مكان':['مطار','مستشفى','بحر','صحراء','سينما','مدرسة','سوق','فندق','مسبح'],'بالطبيعة':['قمر','شمس','ثلج','بركان','قوس قزح']};
+let WHOLIST=Object.entries(WHO).flatMap(([c,a])=>a.map(w=>[c,w]));
+let EMOJI=[['☕ + 🥛','قهوة بالحليب','مشروب'],['🏠🔑','مفتاح البيت','شي'],['🐪🏜️🚢','سفينة الصحراء','لقب'],['🦁👑🌳','ملك الغابة','لقب'],['⏳🔑😊','الصبر مفتاح الفرج','مثل'],['🐦✋ ≠ 🔟🐦🌳','عصفور باليد ولا عشرة على الشجرة','مثل'],['🐒👀👩 = 🦌','القرد بعين أمه غزال','مثل'],['🏘️👨 ⬅️ 🏠','الجار قبل الدار','مثل'],['🗣️🥈 🤐🥇','إذا كان الكلام من فضة فالسكوت من ذهب','مثل'],['🎂🕯️🎉','عيد ميلاد','مناسبة'],['👰🤵💍','عرس','مناسبة'],['✈️🧳🌍','سفر','شي'],['⚽🥅🏆🌍','كأس العالم','رياضة'],['🌙🍽️🕌','إفطار رمضان','مناسبة'],['🐧❄️','بطريق','حيوان'],['🦷👨‍⚕️','طبيب أسنان','مهنة'],['📚🎓🎉','حفلة تخرج','مناسبة'],['🍿🎬','سينما','مكان'],['🔥🚒👨‍🚒','إطفائي','مهنة'],['🌴🐫☀️','صحراء','مكان'],['🍳🥚','بيض مقلي','أكلة'],['🐟🔥🪵','مسكوف','أكلة'],['🐑🍚🥘','قوزي','أكلة'],['🍕🇮🇹','بيتزا','أكلة'],['👨‍🚀🚀🌕','رائد فضاء','مهنة'],['🧊🥤🍋','ليمونادة','مشروب'],['📱🔋0️⃣','الشحن خلص','موقف'],['😴⏰🏃','تأخر بالنوم','موقف'],['🌧️🌈','قوس قزح','بالطبيعة']];
+const TR=Object.fromEntries('دولمة=Dolma|برياني=Biryani|بيتزا=Pizza|شاورما=Shawarma|كبة=Kubba|فلافل=Falafel|باجة=Baga|همبركر=Hamburger|سوشي=Sushi|مقلوبة=Maqluba|كباب=Kebab|مسكوف=Masgouf|تشريب=Tashreeb|قوزي=Quzi|فسنجون=Fesenjoon|كليجة=Kleicha|منسف=Mansaf|كبسة=Kabsa|معكرونة=Ma\'karona|سمبوسة=Sambusa|لحم بعجين=Lahm b\'ajeen|شيش طاووق=Shish Tawook|فاهيتا=Fajita|مندي=Mandi|أسد=Asad|فيل=Feel|زرافة=Zarafa|قطة=Qitta|حصان=Hsan|جمل=Jamal|دلفين=Dolfeen|نمر=Nimir|قرد=Qird|بطريق=Batreeq|تمساح=Timsah|أرنب=Arnab|دب=Dibb|ذئب=Theeb|ثعلب=Tha\'lab|بومة=Booma|نسر=Nisir|غزال=Ghazal|كنغر=Kangar|حمار وحشي=Hmar wahshi|أفعى=Af\'a|سلحفاة=Salahfat|قرش=Qirsh|ببغاء=Babagha|مطار=Matar|مستشفى=Mustashfa|مدرسة=Madrasa|سينما=Cinema|جيم=Gym|سوق=Souq|بحر=Bahar|مطعم=Mat\'am|مكتبة=Maktaba|حديقة حيوانات=Hadeeqat Haywanat|ملعب=Mal\'ab|محطة قطار=Mahattat Qitar|جامعة=Jami\'a|صيدلية=Saydaliyya|بنك=Bank|فندق=Funduq|مسبح=Masbah|محل حلاقة=Mahal Hilaqa|مخبز=Makhbaz|سوبرماركت=Supermarket|محطة بنزين=Mahattat Banzeen|مطبخ=Matbakh|حمام=Hammam|مدينة ألعاب=Madinat Al\'ab|طبيب=Tabeeb|طيار=Tayyar|شرطي=Shurti|طباخ=Tabbakh|محامي=Muhami|مهندس=Muhandis|معلم=Mu\'allim|حلاق=Hallaq|ميكانيكي=Mekaniki|مصور=Musawwir|صحفي=Sahafi|رائد فضاء=Ra\'id Fada\'|ممرض=Mumarridh|نجار=Najjar|كهربائي=Kahraba\'i|سائق تكسي=Sayiq Taxi|مبرمج=Mubarmij|محاسب=Muhasib|رسام=Rassam|مغني=Mughanni|لاعب كرة=La\'ib Kura|خياط=Khayyat|فلاح=Fallah|إطفائي=Itfa\'i|ثلاجة=Thallaja|تلفزيون=Tilifizyon|سرير=Sareer|مكيف=Mukayyif|غسالة=Ghassala|مراية=Mrayya|كنبة=Kanaba|مكنسة=Miknasa|فرن=Furun|ستارة=Sitara|مخدة=Mkhadda|ساعة حائط=Sa\'at Ha\'it|مكواة=Mikwa|سجادة=Sijjada|مروحة=Marwaha|مايكرويف=Microwave|خلاط=Khallat|دوش=Doosh|كنتور=Kantor|لمبة=Lampa|باب=Bab|شباك=Shibbak|ريموت=Remote|بطانية=Battaniyya|العراق=Al-Iraq|ألمانيا=Almanya|اليابان=Al-Yaban|مصر=Masr|تركيا=Turkiya|البرازيل=Al-Brazeel|أمريكا=Amreeka|الهند=Al-Hind|فرنسا=Faransa|السعودية=As-Sa\'udiyya|إيطاليا=Italya|كندا=Kanada|إسبانيا=Isbanya|بريطانيا=Britanya|روسيا=Rusya|الصين=As-Seen|المغرب=Al-Maghrib|الأردن=Al-Urdun|لبنان=Lubnan|سوريا=Surya|إيران=Iran|الكويت=Al-Kuwait|الإمارات=Al-Imarat|هولندا=Holanda|كرة القدم=Kurat al-Qadam|كرة السلة=Kurat as-Salla|السباحة=As-Sibaha|التنس=At-Tennis|الملاكمة=Al-Mulakama|الشطرنج=Ash-Shatranj|الجري=Al-Jary|البولينغ=Al-Bowling|الغولف=Al-Golf|ركوب الخيل=Rukoob al-Khayl|التزلج=At-Tazalluj|الكاراتيه=Al-Karate|كرة الطائرة=Kurat at-Ta\'ira|كرة اليد=Kurat al-Yad|الدراجات=Ad-Darrajat|الجودو=Al-Judo|المصارعة=Al-Musara\'a|رفع الأثقال=Raf\' al-Athqal|الهوكي=Al-Hockey|البيسبول=Al-Baseball|تسلق الجبال=Tasalluq al-Jibal|الغطس=Al-Ghats|البلياردو=Al-Billiardo|تنس الطاولة=Tennis at-Tawla|سيارة=Sayyara|طيارة=Tayyara|قطار=Qitar|باص=Pas|دراجة=Darraja|سفينة=Safeena|تكسي=Taxi|مترو=Metro|هليكوبتر=Helicopter|دراجة نارية=Darraja Nariyya|تكتك=Tuk-tuk|غواصة=Ghawwasa|سكوتر=Scooter|شاحنة=Shahina|سيارة إسعاف=Sayyarat Is\'af|سيارة شرطة=Sayyarat Shurta|قارب=Qarib|يخت=Yakht|صاروخ=Sarookh|منطاد=Mintad|تلفريك=Teleferik|عربانة=Arabana|تراكتور=Tractor|جت سكي=Jet Ski|شاي=Chai|قهوة=Gahwa|عصير برتقال=Aseer Burtuqal|لبن=Laban|بيبسي=Pepsi|ماء=Mai|حليب=Haleeb|شاي كرك=Chai Karak|عصير رمان=Aseer Rumman|ميلك شيك=Milkshake|نومي بصرة=Noomi Basra|ليمونادة=Limonada|شاي أخضر=Chai Akhdhar|هوت شوكليت=Hot Chocolate|عصير مانجو=Aseer Mango|كابتشينو=Cappuccino|موهيتو=Mojito|آيس كوفي=Iced Coffee|دارسين=Darseen|قمر الدين=Qamar ad-Deen|سفن أب=Seven Up|شربت=Sharbat|عرق سوس=Irq Soos|عصير تفاح=Aseer Tiffah|قميص=Qamees|بنطرون=Pantaroon|جاكيت=Jacket|دشداشة=Dishdasha|عباية=Abaya|حذاء=Hitha\'|نعال=Na\'al|قبعة=Qubba\'a|جواريب=Jwareeb|بيجامة=Pijama|كرافة=Kravat|شال=Shal|بدلة=Badla|تراكسوت=Tracksuit|نظارة=Nadhara|ساعة إيد=Sa\'at Eed|تفاح=Tiffah|موز=Mooz|برتقال=Burtuqal|عنب=Inab|رمان=Rumman|بطيخ=Batteekh|فراولة=Farawla|مانجو=Mango|طماطة=Tamata|خيار=Khiyar|بصل=Basal|بتيتة=Puteita|باذنجان=Bathinjan|جزر=Jizar|ليمون=Leemoon|تمر=Tamur|أبل=Apple|سامسونج=Samsung|نايكي=Nike|أديداس=Adidas|مرسيدس=Mercedes|بي إم دبليو=BMW|تويوتا=Toyota|ماكدونالدز=McDonald\'s|كوكاكولا=Coca-Cola|إيكيا=IKEA|أمازون=Amazon|بلايستيشن=PlayStation|زارا=Zara|رولكس=Rolex|لاكوست=Lacoste|بوما=Puma|سبورة=Sabboora|طباشير=Tabasheer|دفتر=Daftar|قلم=Qalam|ممحاة=Mimhat|مسطرة=Mistara|حقيبة=Haqeeba|كتاب=Kitab|رحلة مدرسية=Rihla Madrasiyya|جرس=Jaras|مدير=Mudeer|امتحان=Imtihan|فرصة=Fursa|ساحة=Saha|مقص=Miqass|شهادة=Shahada|رسم=Rasim|طبخ=Tabukh|قراءة=Qira\'a|صيد سمك=Sayd Simach|تصوير=Taswir|سفر=Safar|ألعاب فيديو=Al\'ab Video|كرة قدم=Kurat Qadam|سباحة=Sibaha|غناء=Ghina\'|رقص=Raqis|خياطة=Khiyata|زراعة=Zira\'a|شطرنج=Shatranj|كتابة=Kitaba|شاطئ=Shati\'|ملعب كرة=Mal\'ab Kura|مركز شرطة=Markaz Shurta|عرس=Irs|محطة فضاء=Mahattat Fada\'|تخييم بالبر=Takhyeem bil-Barr|حديقة=Hadeeqa|سيرك=Circus|ركوب دراجة=Rukoob Darraja|تنظيف الأسنان=Tantheef al-Asnan|لبس جواريب=Libs Jwareeb|غسل الهدوم=Ghasl al-Hdoom|كوي الملابس=Kawi al-Malabis|تصليح سيارة=Tasleeh Sayyara|سياقة دراجة نارية=Siyaqat Darraja Nariyya|رمي كرة سلة=Rami Kurat Salla|ضرب بالمطرقة=Dharb bil-Mitraqa|قص الشعر=Qass ash-Sha\'ar|ربط القندرة=Rabut al-Qundara|عزف بيانو=Azf Piano|ضرب طبل=Dharb Tabil|فتح علبة=Fatih Ilba|صب شاي=Subb Chai|غفوة بالصف=Ghafwa bis-Saff|ركض ماراثون=Rakudh Marathon|سيلفي ويا أسد=Selfie wiyya Asad|عسكري=Askari|ضفدع=Dhifda\'|قطة زعلانة=Qitta Za\'lana|بطة=Batta|مريض بالزكام=Mareedh biz-Zukam|غواص=Ghawwas|لعب كرة قدم=Li\'ib Kurat Qadam|ملاكمة=Mulakama|تصوير سيلفي=Taswir Selfie|سياقة سيارة=Siyaqat Sayyara|دجاجة=Dijaja|غسل صحون=Ghasl Shoon|حلاقة=Hilaqa|طبيب أسنان=Tabeeb Asnan|شرطي مرور=Shurti Muroor|عازف جيتار=Azif Guitar|عروس=Aroos|نوم=Noom|عطسة=Atsa|بكاء=Bacha|أكل بيتزا=Akil Pizza|شرب شاي حار=Shurub Chai Har|مطر=Mutar|شمسية=Shamsiyya|ركوب حصان=Rukoob Hsan|يوغا=Yoga|دبكة=Dabka|كرة سلة=Kurat Salla|تنس=Tennis|بولينغ=Bowling|تسلق جبل=Tasalluq Jabal|ساحر=Sahir|مهرج=Muharrij|روبوت=Robot|زومبي=Zombie|نينجا=Ninja|ملك=Malik|قرصان=Qursan|طالب بالامتحان=Talib bil-Imtihan|زحمة سير=Zahmat Sayr|مصعد=Mas\'ad|حفلة عيد ميلاد=Haflat Eed Milad|كاميرا=Kamera|كمبيوتر=Computer|عنكبوت=Ankaboot|فراشة=Farasha|حارس مرمى=Haris Marma|باب ما ينفتح=Bab ma yinfitih|ضياع المفاتيح=Dhaya\' al-Mafateeh|تمارين بالجيم=Tamareen bil-Gym|نفخ بالونات=Nafukh Baloonat|لعب بلايستيشن=Li\'ib PlayStation|الصبر مفتاح الفرج=As-sabr miftah al-faraj|عصفور باليد ولا عشرة على الشجرة=Asfoor bil-eed wala ashra \'ala ash-shajara|القرد بعين أمه غزال=Al-qird b\'ayn ummah ghazal|الجار قبل الدار=Al-jar qabl ad-dar|اللي ما يعرف الصقر يشويه=Illi ma yu\'ruf as-saqar yishweeh|السكوت علامة الرضا=As-sukoot alamat ar-ridha|الوقت كالسيف=Al-waqt kas-sayf|إيد وحدة ما تصفّك=Eed wahda ma tsaffiq|الطيور على أشكالها تقع=At-tuyoor ala ashkaliha taqa\'|اللي بالجدر يطلعه الملاس=Illi bil-jidir ytal\'a al-millas|من حفر حفرة لأخيه وقع فيها=Man hafara hufra li-akheeh waqa\'a feeha|كل تأخيرة بيها خيرة=Kul ta\'kheera beeha kheera|الباب اللي يجيك منه الريح سدّه واستريح=Al-bab illi yjeek minna ar-reeh siddah w-istreeh|اللي يريد الحلو يصبر على مرّه=Illi yreed al-hilu yusbur ala murrah|رب ضارة نافعة=Rubba dharra nafi\'a|لكل جواد كبوة=Li-kull jawad kabwa|اللي فات مات=Illi fat mat|على قد لحافك مد رجليك=Ala gadd lhafak midd rijleek|إذا كان الكلام من فضة فالسكوت من ذهب=Itha kan al-kalam min fidhdha fas-sukoot min thahab|العلم نور=Al-ilm noor|درهم وقاية خير من قنطار علاج=Dirham wiqaya khayr min qintar ilaj|اللي ما يشوف من الغربال أعمى=Illi ma yshoof min al-ghirbal a\'ma|استكان=Istikan|سكر=Shakar|حار=Har|شرب=Shurub|لاعب=La\'ib|هدف=Hadaf|كرة=Kura|تطير=Ttir|سماء=Sama\'|طالب=Talib|صف=Saff|دراسة=Dirasa|موج=Mooj|تلفون=Telefon|اتصال=Ittisal|شاشة=Shasha|موبايل=Mobile|رسالة=Risala|مريض=Mareedh|علاج=Ilaj|عريس=Arees|زفة=Zaffa|حفلة=Hafla|بارد=Barid|أكل=Akil|ثلج=Thalij|حيوان=Haywan|غابة=Ghaba|يزأر=Yiz\'ar|حبر=Hibir|ورقة=Waraqa|رصاص=Rasas|سياقة=Siyaqa|عجلات=Ajalat|بنزين=Banzeen|طريق=Tareeq|شمس=Shams|حر=Harr|نهار=Nahar|ضوء=Dhaw|رمضان=Ramadhan|صيام=Siyam|إفطار=Iftar|شهر=Shahar|سحور=Suhoor|عيد=Eed|عيدية=Eidiyya|ملابس=Malabis|فرحة=Farha|أطفال=Atfal|صفحات=Safhat|رواية=Riwaya|نادل=Nadil|طاولة=Tawla|منيو=Menu|ساعة=Sa\'a|وقت=Waqit|عقارب=Aqarib|إيد=Eed|دقيقة=Daqeeqa|ليل=Layl|تعبان=Ta\'ban|حلم=Hilim|خبز=Khubuz|طحين=Taheen|صمون=Sammoon|غيوم=Ghyoom|شتاء=Shita\'|مظلة=Mathalla|شعر=Sha\'ar|لحية=Lihya|كرسي=Kursi|رياضة=Riyadha|حديد=Hadeed|عضلات=Adhalat|تمرين=Tamreen|فلوس=Floos|حساب=Hisab|موظف=Muwadhaf|قرض=Qardh|سن=Sinn|وجع=Waja\'|عيادة=Iyada|قلع=Qali\'|عطر=Itir|ريحة=Reeha|رش=Rashsh|بطل=Butil|حلو=Hilu|بزونة=Bazzoona|مياو=Miyaw|فار=Far|كيك=Cake|عيد ميلاد=Eed Milad|شموع=Shmoo\'|برد=Bard|صيف=Sayf|هواء=Hawa|كهرباء=Kahraba|أبيض=Abyadh|يذوب=Ythoob|فنجان=Finjan|مر=Murr|كافيين=Caffeine|صباح=Sabah|شراء=Shira\'|بياع=Bayya\'|خضرة=Khudhra|صورة=Soora|فلاش=Flash|عدسة=Adasa|بايسكل=Bicycle|عجلتين=Ajaltayn|بدال=Pedal|ركوب=Rukoob|فلم=Film|تذكرة=Tathkara|بوب كورن=Popcorn|أسئلة=As\'ila|درجة=Daraja|نجاح=Najah|كتب=Kutub|رفوف=Rfoof|هدوء=Hudoo\'|دواء=Dawa|جبن=Jibin|عجين=Ajeen|لحم=Laham|صاج=Saj|دجاج=Dijaj|جواز=Jawaz|مباراة=Mubarat|جمهور=Jumhoor|عشب=Ushub|سكة=Sikka|محطة=Mahatta|عربات=Arabat|قناة=Qanat|مسلسل=Musalsal|دينار=Dinar|يورو=Euro|راتب=Ratib|هوية=Hawiyya|دولة=Dawla|هدية=Hadiyya|عمر=Umur|طلاب=Tullab|درس=Daris|صحراء=Sahra\'|رمل=Ramul|بر=Barr|عيون=Uyoon|زجاج=Zujaj|شوف=Shoof|مفتاح=Miftah|قفل=Qifil|فتح=Fatih|انترنت=Internet|واي فاي=WiFi|نت=Net|شبكة=Shabaka|مرور=Muroor|حرامي=Harami|مخالفة=Mukhalafa|ورق عنب=Waraq Inab|تمن=Timman|محشي=Mahshi|أكلة=Akla|ميناء=Meena\'|تايتانك=Titanic|قعدة=Ga\'da|خشب=Khashab|رجلين=Rijlayn|ورد=Ward|شجر=Shajar|حبوب=Huboob|وصفة=Wasfa|تمن ومرق=Timman w-Marag|بغداد=Baghdad|القاهرة=Al-Qahira|الرياض=Ar-Riyadh|دمشق=Dimashq|عمّان=Amman|بيروت=Beirut|الدوحة=Ad-Doha|مسقط=Masqat|الرباط=Ar-Rabat|مشمش=Mishmish|خوخ=Khookh|تين=Teen|كيا=Kia|هيونداي=Hyundai|فولكس فاكن=Volkswagen|أودي=Audi|نيسان=Nissan|فورد=Ford|هوندا=Honda|صحون=Shoon|ملاعق=Mala\'iq|قدر=Jidir|سكاكين=Sakakeen|كاسات=Kasat|مقلاة=Miqlat|سائق=Sayiq|السويد=As-Suwayd|اليونان=Al-Yunan|النمسا=An-Nimsa|بلجيكا=Beljika|بقرة=Baqara|خروف=Kharoof|معزة=Mi\'za|حمار=Hmar|ديك=Deech|جاموس=Jamoos|شاحن=Shahin|فرشاة أسنان=Furshat Asnan|نظارة شمسية=Nadhara Shamsiyya|جنطة=Jantta|الطائرة=At-Ta\'ira|أباجورة=Abajora|تسريحة=Tasreeha|أحمر=Ahmar|أزرق=Azraq|أخضر=Akhdhar|أصفر=Asfar|أسود=Aswad|برتقالي=Burtuqali|بنفسجي=Banafsaji|وردي=Wardi|بني=Bunni|مبراة=Mibrat|ألوان=Alwan|لفّة=Laffa|حاسبة=Hasiba|البصرة=Al-Basra|الموصل=Al-Mosul|أربيل=Erbil|النجف=An-Najaf|كربلاء=Karbala|السليمانية=As-Sulaymaniyya|كركوك=Kirkuk|الحلة=Al-Hilla|الناصرية=An-Nasiriyya|نملة=Namla|نحلة=Nahla|جيتار=Guitar|آيس كريم=Ice Cream|قمر=Qamar|بركان=Burkan|قوس قزح=Qaws Quzah|قهوة بالحليب=Gahwa bil-Haleeb|مفتاح البيت=Miftah al-Bayt|سفينة الصحراء=Safeenat as-Sahra\'|ملك الغابة=Malik al-Ghaba|كأس العالم=Ka\'s al-Alam|إفطار رمضان=Iftar Ramadhan|حفلة تخرج=Haflat Takharruj|بيض مقلي=Baydh Maqli|الشحن خلص=Ash-shahin khilas|تأخر بالنوم=Ta\'akhkhar bin-Noom|شجرة=Shajara|بيت=Bayt|قلب=Qalb|سمكة=Simcha|نخلة=Nakhla|قلعة=Qal\'a|ديناصور=Dinasaur|وحش=Wahish'.split('|').map(x=>x.split('=')));
+const EN=Object.fromEntries('أكلات=Food|حيوانات=Animals|أماكن=Places|مهن=Jobs|أشياء بالبيت=Things at home|دول=Countries|رياضة=Sports|وسائل نقل=Transport|مشروبات=Drinks|ملابس=Clothes|فواكه وخضار=Fruit & veg|ماركات=Brands|أشياء بالمدرسة=School things|هوايات=Hobbies|دولمة=Stuffed vine leaves|برياني=Biryani|بيتزا=Pizza|شاورما=Shawarma|كبة=Kibbeh|فلافل=Falafel|باجة=Sheep\'s head soup|همبركر=Hamburger|سوشي=Sushi|مقلوبة=Upside-down rice|كباب=Kebab|مسكوف=Grilled carp|تشريب=Bread & stew|قوزي=Lamb on rice|فسنجون=Walnut-pomegranate stew|كليجة=Date cookies|منسف=Lamb with yogurt rice|كبسة=Spiced chicken rice|معكرونة=Pasta|سمبوسة=Samosa|لحم بعجين=Meat flatbread|شيش طاووق=Chicken skewers|فاهيتا=Fajita|مندي=Mandi rice|أسد=Lion|فيل=Elephant|زرافة=Giraffe|قطة=Cat|حصان=Horse|جمل=Camel|دلفين=Dolphin|نمر=Tiger|قرد=Monkey|بطريق=Penguin|تمساح=Crocodile|أرنب=Rabbit|دب=Bear|ذئب=Wolf|ثعلب=Fox|بومة=Owl|نسر=Eagle|غزال=Gazelle|كنغر=Kangaroo|حمار وحشي=Zebra|أفعى=Snake|سلحفاة=Turtle|قرش=Shark|ببغاء=Parrot|مطار=Airport|مستشفى=Hospital|مدرسة=School|سينما=Cinema|جيم=Gym|سوق=Market|بحر=Sea|مطعم=Restaurant|مكتبة=Library|حديقة حيوانات=Zoo|ملعب=Stadium|محطة قطار=Train station|جامعة=University|صيدلية=Pharmacy|بنك=Bank|فندق=Hotel|مسبح=Swimming pool|محل حلاقة=Barbershop|مخبز=Bakery|سوبرماركت=Supermarket|محطة بنزين=Gas station|مطبخ=Kitchen|حمام=Bathroom|مدينة ألعاب=Amusement park|طبيب=Doctor|طيار=Pilot|شرطي=Police officer|طباخ=Chef|محامي=Lawyer|مهندس=Engineer|معلم=Teacher|حلاق=Barber|ميكانيكي=Mechanic|مصور=Photographer|صحفي=Journalist|رائد فضاء=Astronaut|ممرض=Nurse|نجار=Carpenter|كهربائي=Electrician|سائق تكسي=Taxi driver|مبرمج=Programmer|محاسب=Accountant|رسام=Painter|مغني=Singer|لاعب كرة=Football player|خياط=Tailor|فلاح=Farmer|إطفائي=Firefighter|ثلاجة=Fridge|تلفزيون=TV|سرير=Bed|مكيف=Air conditioner|غسالة=Washing machine|مراية=Mirror|كنبة=Sofa|مكنسة=Vacuum cleaner|فرن=Oven|ستارة=Curtain|مخدة=Pillow|ساعة حائط=Wall clock|مكواة=Iron|سجادة=Carpet|مروحة=Fan|مايكرويف=Microwave|خلاط=Blender|دوش=Shower|كنتور=Wardrobe|لمبة=Light bulb|باب=Door|شباك=Window|ريموت=Remote control|بطانية=Blanket|العراق=Iraq|ألمانيا=Germany|اليابان=Japan|مصر=Egypt|تركيا=Turkey|البرازيل=Brazil|أمريكا=USA|الهند=India|فرنسا=France|السعودية=Saudi Arabia|إيطاليا=Italy|كندا=Canada|إسبانيا=Spain|بريطانيا=UK|روسيا=Russia|الصين=China|المغرب=Morocco|الأردن=Jordan|لبنان=Lebanon|سوريا=Syria|إيران=Iran|الكويت=Kuwait|الإمارات=UAE|هولندا=Netherlands|كرة القدم=Football|كرة السلة=Basketball|السباحة=Swimming|التنس=Tennis|الملاكمة=Boxing|الشطرنج=Chess|الجري=Running|البولينغ=Bowling|الغولف=Golf|ركوب الخيل=Horse riding|التزلج=Skiing|الكاراتيه=Karate|كرة الطائرة=Volleyball|كرة اليد=Handball|الدراجات=Cycling|الجودو=Judo|المصارعة=Wrestling|رفع الأثقال=Weightlifting|الهوكي=Hockey|البيسبول=Baseball|تسلق الجبال=Mountain climbing|الغطس=Diving|البلياردو=Billiards|تنس الطاولة=Table tennis|سيارة=Car|طيارة=Airplane|قطار=Train|باص=Bus|دراجة=Bicycle|سفينة=Ship|تكسي=Taxi|مترو=Subway|هليكوبتر=Helicopter|دراجة نارية=Motorcycle|تكتك=Tuk-tuk|غواصة=Submarine|سكوتر=Scooter|شاحنة=Truck|سيارة إسعاف=Ambulance|سيارة شرطة=Police car|قارب=Boat|يخت=Yacht|صاروخ=Rocket|منطاد=Hot-air balloon|تلفريك=Cable car|عربانة=Cart|تراكتور=Tractor|جت سكي=Jet ski|شاي=Tea|قهوة=Coffee|عصير برتقال=Orange juice|لبن=Yogurt drink|بيبسي=Pepsi|ماء=Water|حليب=Milk|شاي كرك=Karak tea|عصير رمان=Pomegranate juice|ميلك شيك=Milkshake|نومي بصرة=Dried lime tea|ليمونادة=Lemonade|شاي أخضر=Green tea|هوت شوكليت=Hot chocolate|عصير مانجو=Mango juice|كابتشينو=Cappuccino|موهيتو=Mojito|آيس كوفي=Iced coffee|دارسين=Cinnamon tea|قمر الدين=Apricot drink|سفن أب=7Up|شربت=Sherbet|عرق سوس=Licorice drink|عصير تفاح=Apple juice|قميص=Shirt|بنطرون=Trousers|جاكيت=Jacket|دشداشة=Dishdasha|عباية=Abaya|حذاء=Shoes|نعال=Slippers|قبعة=Hat|جواريب=Socks|بيجامة=Pajamas|كرافة=Tie|شال=Scarf|بدلة=Suit|تراكسوت=Tracksuit|نظارة=Glasses|ساعة إيد=Wristwatch|تفاح=Apple|موز=Banana|برتقال=Orange|عنب=Grapes|رمان=Pomegranate|بطيخ=Watermelon|فراولة=Strawberry|مانجو=Mango|طماطة=Tomato|خيار=Cucumber|بصل=Onion|بتيتة=Potato|باذنجان=Eggplant|جزر=Carrot|ليمون=Lemon|تمر=Dates|أبل=Apple (brand)|سامسونج=Samsung|نايكي=Nike|أديداس=Adidas|مرسيدس=Mercedes|بي إم دبليو=BMW|تويوتا=Toyota|ماكدونالدز=McDonald\'s|كوكاكولا=Coca-Cola|إيكيا=IKEA|أمازون=Amazon|بلايستيشن=PlayStation|زارا=Zara|رولكس=Rolex|لاكوست=Lacoste|بوما=Puma|سبورة=Blackboard|طباشير=Chalk|دفتر=Notebook|قلم=Pen|ممحاة=Eraser|مسطرة=Ruler|حقيبة=Schoolbag|كتاب=Book|رحلة مدرسية=School trip|جرس=Bell|مدير=Headmaster|امتحان=Exam|فرصة=Break time|ساحة=Schoolyard|مقص=Scissors|شهادة=Certificate|رسم=Drawing|طبخ=Cooking|قراءة=Reading|صيد سمك=Fishing|تصوير=Photography|سفر=Travel|ألعاب فيديو=Video games|كرة قدم=Football|سباحة=Swimming|غناء=Singing|رقص=Dancing|خياطة=Sewing|زراعة=Gardening|شطرنج=Chess|كتابة=Writing'.split('|').map(x=>x.split('=')));
+const enL=w=>EN[w]&&EN[w]!==TR[w]&&EN[w]!==w?`<div class="en" dir="ltr">${esc(EN[w])}</div>`:'';
+const enI=w=>EN[w]&&EN[w]!==TR[w]&&EN[w]!==w?`<small class="lat" dir="ltr">${esc(EN[w])}</small>`:'';
+const lat=w=>TR[w]?`<div class="lat" dir="ltr">${esc(TR[w])}</div>`:'';
+const latI=w=>TR[w]?`<small class="lat" dir="ltr">${esc(TR[w])}</small>`:'';
+let LETTERS='أ ب ت ج ح خ د ر ز س ش ص ط ع ف ق ك ل م ن ه و ي'.split(' ');
+let DRAWWORDS=[...Object.values(SALFA.حيوانات),...WHOLIST.map(x=>x[1]),'شجرة','بيت','قلب','سمكة','نخلة','قلعة','صاروخ','كيك','نظارة شمسية','شمسية','ديناصور','وحش','عنكبوت','ملك','حرامي','ساحر'];
+
+/* ================= Turkish ================= */
+const C_AR={SALFA,LOC,CHARADES,PROVERBS,TABOO,TOP,QUIZ,MOST,NAME5,SPECTRA,WYR,TRUTH,DARE,WHO,WHOLIST,EMOJI,LETTERS,DRAWWORDS};
+const sp=s=>s.split('|'),pr=s=>sp(s).map(x=>x.split('/'));
+const C_TR={
+SALFA:{
+'Yemekler':sp('Dolma|Pilav|Pizza|Döner|İçli köfte|Falafel|Kelle paça|Hamburger|Suşi|Maklube|Kebap|Balık ızgara|Karnıyarık|Kuzu tandır|Mantı|Lahmacun|Menemen|İskender|Makarna|Börek|Pide|Tavuk şiş|Çiğ köfte|Kuru fasulye'),
+'Hayvanlar':sp('Aslan|Fil|Zürafa|Kedi|At|Deve|Yunus|Kaplan|Maymun|Penguen|Timsah|Tavşan|Ayı|Kurt|Tilki|Baykuş|Kartal|Ceylan|Kanguru|Zebra|Yılan|Kaplumbağa|Köpek balığı|Papağan'),
+'Yerler':sp('Havalimanı|Hastane|Okul|Sinema|Spor salonu|Pazar|Deniz|Restoran|Kütüphane|Hayvanat bahçesi|Stadyum|Tren garı|Üniversite|Eczane|Banka|Otel|Yüzme havuzu|Berber dükkânı|Fırın|Süpermarket|Benzin istasyonu|Mutfak|Banyo|Lunapark'),
+'Meslekler':sp('Doktor|Pilot|Polis|Aşçı|Avukat|Mühendis|Öğretmen|Berber|Tamirci|Fotoğrafçı|Gazeteci|Astronot|Hemşire|Marangoz|Elektrikçi|Taksi şoförü|Yazılımcı|Muhasebeci|Ressam|Şarkıcı|Futbolcu|Terzi|Çiftçi|İtfaiyeci'),
+'Evdeki eşyalar':sp('Buzdolabı|Televizyon|Yatak|Klima|Çamaşır makinesi|Ayna|Koltuk|Elektrikli süpürge|Ocak|Perde|Yastık|Duvar saati|Ütü|Halı|Vantilatör|Mikrodalga|Blender|Duş|Gardırop|Ampul|Kapı|Pencere|Kumanda|Battaniye'),
+'Ülkeler':sp('Irak|Almanya|Japonya|Mısır|Türkiye|Brezilya|Amerika|Hindistan|Fransa|Suudi Arabistan|İtalya|Kanada|İspanya|İngiltere|Rusya|Çin|Fas|Ürdün|Lübnan|Suriye|İran|Kuveyt|Birleşik Arap Emirlikleri|Hollanda'),
+'Sporlar':sp('Futbol|Basketbol|Yüzme|Tenis|Boks|Satranç|Koşu|Bowling|Golf|Binicilik|Kayak|Karate|Voleybol|Hentbol|Bisiklet sporu|Judo|Güreş|Halter|Hokey|Beyzbol|Dağcılık|Dalış|Bilardo|Masa tenisi'),
+'Ulaşım araçları':sp('Araba|Uçak|Tren|Otobüs|Bisiklet|Gemi|Taksi|Metro|Helikopter|Motosiklet|Tuk tuk|Denizaltı|Scooter|Kamyon|Ambulans|Polis arabası|Kayık|Yat|Roket|Sıcak hava balonu|Teleferik|At arabası|Traktör|Jet ski'),
+'İçecekler':sp('Çay|Türk kahvesi|Portakal suyu|Ayran|Pepsi|Su|Süt|Salep|Nar suyu|Milkshake|Boza|Limonata|Yeşil çay|Sıcak çikolata|Mango suyu|Cappuccino|Mojito|Soğuk kahve|Şalgam suyu|Kayısı suyu|7Up|Şerbet|Maden suyu|Elma suyu'),
+'Giysiler':sp('Gömlek|Pantolon|Ceket|Entari|Ferace|Ayakkabı|Terlik|Şapka|Çorap|Pijama|Kravat|Atkı|Takım elbise|Eşofman|Gözlük|Kol saati'),
+'Meyve ve sebze':sp('Elma|Muz|Portakal|Üzüm|Nar|Karpuz|Çilek|Mango|Domates|Salatalık|Soğan|Patates|Patlıcan|Havuç|Limon|Hurma'),
+'Markalar':sp('Apple|Samsung|Nike|Adidas|Mercedes|BMW|Toyota|McDonald’s|Coca-Cola|IKEA|Amazon|PlayStation|Zara|Rolex|Lacoste|Puma'),
+'Okuldaki şeyler':sp('Kara tahta|Tebeşir|Defter|Kalem|Silgi|Cetvel|Okul çantası|Kitap|Okul gezisi|Zil|Müdür|Sınav|Teneffüs|Okul bahçesi|Makas|Karne'),
+'Hobiler':sp('Resim yapmak|Yemek yapmak|Kitap okumak|Balık tutmak|Fotoğraf çekmek|Seyahat etmek|Video oyunları|Futbol oynamak|Yüzmek|Şarkı söylemek|Dans etmek|Dikiş dikmek|Bahçe işleri|Spor yapmak|Satranç oynamak|Yazı yazmak')
+},
+LOC:sp('Havalimanı|Hastane|Okul|Sinema|Spor salonu|Pazar|Plaj|Restoran|Kütüphane|Hayvanat bahçesi|Futbol stadı|Tren garı|Gemi|Banka|Karakol|Düğün|Berber dükkânı|Yüzme havuzu|Otel|Uzay istasyonu|Fırın|Eczane|Lunapark|Kamp alanı|Süpermarket|Benzin istasyonu|Üniversite|Park|Sirk|Tren|Uçak|Denizaltı'),
+CHARADES:sp('Bisiklete binmek|Diş fırçalamak|Çorap giymek|Çamaşır yıkamak|Ütü yapmak|Araba tamir etmek|Motosiklet sürmek|Basket atmak|Çekiçle vurmak|Saç kesmek|Ayakkabı bağlamak|Piyano çalmak|Davul çalmak|Konserve açmak|Çay doldurmak|Derste uyuklamak|Maraton koşmak|Aslanla selfie çekmek|Asker|Kurbağa|At|Kartal|Küsmüş kedi|Ördek|Nezle olmuş biri|Dalgıç|Yüzmek|Yemek yapmak|Futbol oynamak|Boks yapmak|Selfie çekmek|Araba kullanmak|Aslan|Maymun|Fil|Tavşan|Tavuk|Uçak|Elektrikli süpürge|Bulaşık yıkamak|Tıraş olmak|Diş hekimi|Trafik polisi|Ressam|Gitarist|Gelin|Uyumak|Hapşırmak|Ağlamak|Pizza yemek|Sıcak çay içmek|Yağmur|Şemsiye|Balık tutmak|Ata binmek|Yoga|Halay çekmek|Basketbol|Tenis|Bowling|Dağa tırmanmak|Sihirbaz|Palyaço|Robot|Zombi|Ninja|Kral|Marangoz|Tamirci|Astronot|Korsan|Sınavdaki öğrenci|Trafik sıkışıklığı|Asansör|Doğum günü partisi|Kamera|Bilgisayar|Taksi|Örümcek|Yılan|Penguen|Kanguru|Kelebek|Timsah|Tren|Çamaşır makinesi|Kaleci|Açılmayan kapı|Anahtarını kaybetmek|Ağırlık kaldırmak|Balon şişirmek|PlayStation oynamak'),
+PROVERBS:sp('Sabrın sonu selamettir|Damlaya damlaya göl olur|Bir elin nesi var, iki elin sesi var|Ev alma, komşu al|Sükût ikrardan gelir|Vakit nakittir|Üzüm üzüme baka baka kararır|Başkasının kuyusunu kazan, içine kendi düşer|Her işte bir hayır vardır|Gülü seven dikenine katlanır|Ayağını yorganına göre uzat|Söz gümüşse sükût altındır|Ağaç yaşken eğilir|Sakla samanı, gelir zamanı|Armut dibine düşer|Besle kargayı, oysun gözünü|Bugünün işini yarına bırakma|Dost kara günde belli olur|Güneş balçıkla sıvanmaz|Mum dibine ışık vermez|Komşunun tavuğu komşuya kaz görünür|Ateş olmayan yerden duman çıkmaz'),
+TABOO:sp('Çay:demlik,şeker,sıcak,bardak|Futbol:top,gol,saha,oyuncu|Uçak:uçmak,havalimanı,pilot,gökyüzü|Okul:öğrenci,öğretmen,sınıf,ders|Deniz:su,yüzmek,dalga,plaj|Telefon:aramak,ekran,mesaj,numara|Hastane:doktor,hasta,hemşire,ilaç|Düğün:gelin,damat,evlenmek,takı|Buzdolabı:soğuk,mutfak,yemek,buz|Aslan:kral,orman,hayvan,kükremek|Kalem:yazmak,mürekkep,kâğıt,kurşun|Araba:sürmek,tekerlek,benzin,yol|Güneş:sıcak,gündüz,ışık,gökyüzü|Ramazan:oruç,iftar,sahur,ay|Bayram:şeker,harçlık,el öpmek,tatil|Kitap:okumak,sayfa,yazar,roman|Restoran:yemek,garson,masa,menü|Saat:zaman,akrep,kol,dakika|Uyku:yatak,gece,yorgun,rüya|Ekmek:fırın,un,hamur,dilim|Yağmur:bulut,su,ıslak,şemsiye|Berber:saç,makas,sakal,tıraş|Spor salonu:kas,ağırlık,antrenman,koşu bandı|Banka:para,hesap,kredi,kart|Diş hekimi:diş,ağrı,dolgu,çekmek|Parfüm:koku,sıkmak,şişe,güzel|Kedi:miyav,fare,tüy,hayvan|Pasta:doğum günü,mum,tatlı,krema|Klima:soğuk,yaz,serin,kumanda|Kar:beyaz,soğuk,kış,erimek|Kahve:fincan,fal,köpük,telve|Pazar:tezgâh,sebze,satıcı,ucuz|Kamera:fotoğraf,çekmek,flaş,lens|Bisiklet:pedal,iki teker,sürmek,zincir|Sinema:film,bilet,perde,patlamış mısır|Sınav:soru,not,çalışmak,okul|Kütüphane:kitap,okumak,raf,sessiz|Doktor:hastane,hasta,reçete,muayene|Pizza:İtalya,peynir,hamur,dilim|Döner:et,ekmek,şiş,dürüm|Havalimanı:uçak,bavul,pasaport,bilet|Stadyum:maç,taraftar,futbol,tribün|Tren:ray,istasyon,vagon,bilet|Televizyon:kumanda,kanal,dizi,ekran|Para:lira,euro,banka,maaş|Pasaport:seyahat,vize,sınır,kimlik|Doğum günü:pasta,mum,hediye,yaş|Öğretmen:okul,öğrenci,ders,tahta|Çöl:kum,sıcak,deve,susuz|Gözlük:göz,cam,görmek,güneş|Anahtar:kapı,kilit,açmak,ev|İnternet:wifi,bağlantı,site,modem|Polis:hırsız,ceza,suç,araba|Dolma:biber,pirinç,yaprak,sarma|Gemi:deniz,kaptan,liman,Titanik|Sandalye:oturmak,masa,ahşap,bacak|Bahçe:çiçek,ağaç,çim,sulamak|Eczane:ilaç,reçete,hap,hasta').map(x=>{const[w,f]=x.split(':');return[w,f.split(',')]}),
+TOP:sp('Türk yemekleri:Döner,Kebap,Lahmacun,Mantı,Dolma,Köfte,Pide,Menemen,Karnıyarık,Kuru fasulye;Avrupa başkentleri:Berlin,Paris,Londra,Roma,Madrid,Viyana,Atina,Brüksel,Amsterdam,Lizbon;Meyveler:Elma,Muz,Portakal,Üzüm,Karpuz,Çilek,Kiraz,Şeftali,Armut,Nar;Araba markaları:Toyota,Mercedes,BMW,Renault,Fiat,Volkswagen,Audi,Ford,Hyundai,Honda;Mutfaktaki şeyler:Buzdolabı,Ocak,Tabak,Kaşık,Tencere,Bıçak,Fırın,Bardak,Çaydanlık,Tava;Meslekler:Doktor,Mühendis,Öğretmen,Polis,Aşçı,Avukat,Şoför,Hemşire,Berber,Marangoz;Avrupa ülkeleri:Almanya,Fransa,İtalya,İspanya,İngiltere,Hollanda,İsveç,Yunanistan,Avusturya,Belçika;Çiftlik hayvanları:İnek,Koyun,Tavuk,At,Keçi,Eşek,Ördek,Horoz,Kaz,Hindi;Tatile götürülen şeyler:Pasaport,Kıyafet,Şarj aleti,Diş fırçası,Telefon,Para,Güneş gözlüğü,Parfüm,Mayo,Bilet;Sporlar:Futbol,Basketbol,Voleybol,Tenis,Yüzme,Boks,Koşu,Hentbol,Güreş,Bisiklet;Yatak odasındaki şeyler:Yatak,Yastık,Yorgan,Gardırop,Ayna,Perde,Halı,Gece lambası,Komodin,Çarşaf;Renkler:Kırmızı,Mavi,Yeşil,Sarı,Siyah,Beyaz,Turuncu,Mor,Pembe,Kahverengi;Okul çantasındaki şeyler:Defter,Kalem,Silgi,Cetvel,Kitap,Kalemtıraş,Boya kalemi,Makas,Beslenme,Hesap makinesi;Türkiye’nin şehirleri:İstanbul,Ankara,İzmir,Antalya,Bursa,Adana,Gaziantep,Konya,Trabzon,Diyarbakır'.replace(/;/g,'|')).map(x=>{const[w,f]=x.split(':');return[w,f.split(',')]}),
+QUIZ:pr('Artık yılda kaç gün vardır?/366|Japonya’nın başkenti neresidir?/Tokyo|Bir futbol takımı sahada kaç oyuncuyla oynar?/11|Güneş sisteminin en büyük gezegeni hangisidir?/Jüpiter|Güneş’e en yakın gezegen hangisidir?/Merkür|Gökkuşağında kaç renk vardır?/7|Brezilya hangi kıtadadır?/Güney Amerika|Almanya’nın başkenti neresidir?/Berlin|Örümceğin kaç bacağı vardır?/8|“Çöl gemisi” denen hayvan hangisidir?/Deve|Kanada’nın başkenti neresidir?/Ottawa|Dünyanın en büyük okyanusu hangisidir?/Pasifik (Büyük) Okyanus|Dünyada kaç kıta vardır?/7|Japonya’nın para birimi nedir?/Yen|En hızlı kara hayvanı hangisidir?/Çita|Yaşamak için soluduğumuz gaz hangisidir?/Oksijen|Altıgenin kaç kenarı vardır?/6|Avustralya’nın başkenti neresidir?/Canberra|Dünyanın en yüksek dağı hangisidir?/Everest|Irak’tan geçen iki büyük nehir hangileridir?/Dicle ve Fırat|Yetişkin bir insanın kaç dişi vardır?/32|Dünyanın en küçük ülkesi hangisidir?/Vatikan|Su kaç derecede kaynar?/100 °C|İspanya’nın başkenti neresidir?/Madrid|Vücutta kanı pompalayan organ hangisidir?/Kalp|Türkiye’nin başkenti neresidir?/Ankara|Bir basketbol takımı sahada kaç oyuncuyla oynar?/5|Bir yüzyıl kaç yıldır?/100|En büyük kıta hangisidir?/Asya|İtalya’nın başkenti neresidir?/Roma|Bir günde kaç saat vardır?/24|Mısır’ın başkenti neresidir?/Kahire|Zümrüt ne renktir?/Yeşil|Yılda kaç ay 31 gün çeker?/7'),
+MOST:sp('tatil günü öğlene kadar uyur|telefonunu her yerde unutur|her buluşmaya geç kalır|bir gün ünlü olur|en lezzetli yemeği yapar|yanlış zamanda güler|maaşını ilk haftada bitirir|milyoner olur|yeni bir şehirde kaybolur|diyete başlayıp ertesi gün bırakır|telefonda bir saat konuşur|şirket müdürü olur|film izlerken ağlar|arkadaşının doğum gününü unutur|en güzel giyinir|sabah en erken kalkar|selfie çeker|ihtiyacı olmayan şeyler alır|en uzak ülkeye gider|restoranda on kere fikir değiştirir|arabada uyuyakalır|oyunda kaybedince sinirlenir|şarkı sözü ezberler|YouTuber olur|tabaktaki son parçayı yer|kendi şakasına bitirmeden güler|mesaja iki gün sonra cevap verir|parasını yemeğe harcar|bir hafta internetsiz yaşayabilir|her hafta yeni bir iş fikrine heveslenir'),
+NAME5:sp('Pirinçli yemekler|Suda yaşayan hayvanlar|Kırmızı şeyler|Afrika ülkeleri|Telefon markaları|Banyoda bulunan şeyler|Yaz meyveleri|Topla oynanan sporlar|Arabanın içindeki şeyler|Üniforma giyilen meslekler|Fast food yemekleri|Uçan şeyler|Mutfak aletleri|Evcil hayvanlar|Almanya’daki şehirler|Avrupa başkentleri|Soğuk şeyler|Okulda lazım olan şeyler|Çocuk oyunları|Sebzeler|Düğünde görülen şeyler|Tatlılar|Sıcak içecekler|Evdeki elektrikli aletler|Böcekler|Plaja götürülen şeyler|M ile başlayan erkek isimleri|Z ile başlayan kız isimleri|Yuvarlak şeyler|Eczanede satılan şeyler|Pille çalışan şeyler|Kuşlar|Yeşil şeyler|A ile başlayan ülkeler|Süpermarketteki şeyler|Boynuzlu hayvanlar|Kışın giyilen şeyler|Türkiye’de deniz kenarındaki şehirler'),
+SPECTRA:pr('Soğuk/Sıcak|Ucuz/Pahalı|Kolay/Zor|Sıkıcı/Eğlenceli|Sağlıklı/Zararlı|Küçük/Büyük|Yavaş/Hızlı|Eski/Modern|Korkunç/Sevimli|Sessiz/Gürültülü|Kötü yemek/Harika yemek|Çok gerekli/Kimseye lazım değil|Kolay meslek/Zor meslek|Sıkıcı spor/Heyecanlı spor|Kötü tatil yeri/Mükemmel tatil yeri|Kötü koku/Güzel koku|Yumuşak/Sert|Çocuklar için/Büyükler için|Hafif/Ağır|Normal/Tuhaf|Sıkıcı film/Efsane film|Kötü hediye/Süper hediye|Zayıf hayvan/Güçlü hayvan|Her gün olan/Çok nadir olan|Yazın sinir bozucu/Kışın sinir bozucu'),
+WYR:pr('Bir ay internetsiz yaşamak/Bir yıl tatlısız yaşamak|Uçabilmek/Görünmez olabilmek|Geçmişe gitmek/Geleceğe gitmek|Ömür boyu sadece dolma yemek/Ömür boyu sadece pizza yemek|Zengin olup hiç vaktin olmaması/Bol vaktin olup hiç paran olmaması|Büyük şehirde yaşamak/Sakin bir köyde yaşamak|Dünyadaki bütün dilleri konuşmak/Bütün enstrümanları çalmak|Bütün yıl sıcak yaz/Bütün yıl soğuk kış|Telefonunu kaybetmek/Cüzdanını kaybetmek|Her gün sabah 5’te kalkmak/Her gece 9’da yatmak|Ortamın en zekisi olmak/Ortamın en komiği olmak|Evden çalışmak/Arkadaşlarınla ofiste çalışmak|Tuzsuz yemek yemek/Şekersiz çay içmek|Lüks bir araba/Büyük bir ev|İnsanların düşüncelerini okumak/Geleceği bilmek|Her yıl yeni bir ülkeye gitmek/Hayalindeki evi almak|Bütün gün konuşmamak/Bütün gün telefona dokunmamak|Ünlü olmak/Zengin ama tanınmayan biri olmak|Deniz kenarında yaşamak/Dağda yaşamak|Her gün aynı kahvaltı/Hiç kahvaltı yapmamak|Çok güçlü hafıza/Demir gibi sağlık|Herkese yemek yapmak/Bütün bulaşıkları yıkamak|Kaybeden takımda oynamak/Kazanan takımda yedek kalmak|Yemek yarışmasını kazanmak/Koşu yarışını kazanmak|Her gün bozulan eski bir araba/Her gün otobüs|Arkandan ne konuşulduğunu bilmek/Hiç bilmemek|İkizinin olması/Tek çocuk olmak|Çadırda uyumak/Sıradan bir otelde uyumak|Müziksiz yaşamak/Filmsiz yaşamak|Bütün PlayStation maçlarını kaybetmek/Bütün kart oyunlarını kaybetmek'),
+TRUTH:sp('En çok neden korkarsın?|Söylediğin son yalan neydi?|Burada seni en çok kim güldürüyor?|Yediğin en garip yemek neydi?|Bu yıl en çok neye pişman oldun?|En saçma ne için ağladın?|Kimseye söylemediğin hayalin ne?|En çok hangi uygulamayı kullanıyorsun?|Kendinde bir şeyi değiştirebilsen ne olurdu?|Başına gelen en utanç verici olay neydi?|En son kime mesaj attın?|Uyanınca ilk ne yaparsın?|Alıp da hiç kullanmadığın en pahalı şey ne?|Bir milyon kazansan ilk ne alırsın?|Hayatta kimi örnek alıyorsun?|En kötü alışkanlığın ne?|En uzun ne kadar telefonsuz kaldın?|En nefret ettiğin yemek hangisi?|Seni en çabuk ne sinirlendirir?|İstediğin ülkede yaşayabilsen nereyi seçerdin?'),
+DARE:sp('Ortamdan birini, kim olduğu anlaşılana kadar taklit et|Bir dakika başka bir şiveyle konuş|Sevdiğin bir şarkıdan bir bölüm söyle|Şimdi 15 şınav çek|30 saniye dudaklarını oynatmadan konuş|Bir hayvan sesi çıkar, herkes tahmin etsin|Önündeki en yakın eşya için reklam yap|Kapıdan buraya kadar manken gibi yürü|Burada olan son olayı haber spikeri gibi anlat|10 saniye kötü adam kahkahası at|Dilinle burnuna dokunmaya çalış|Sıra sana gelene kadar konuşma|20 saniye müziksiz dans et|Kendini yüksek sesle üç kelimeyle anlat|Sıra sana gelene kadar yerde otur|Sağındaki kişi sana oyun boyunca geçerli bir lakap taksın|Sıra sana gelene kadar çok resmî konuş|15 saniye aksiyon filmi kahramanı gibi davran|20’den 0’a hızlıca ve hatasız say|Birini seç ve onu üç cümleyle öv'),
+WHO:{'Hayvan':sp('Aslan|Zürafa|Penguen|Yunus|Karınca|At|Kedi|Timsah|Fil|Maymun|Arı|Baykuş'),'Eşya':sp('Uçak|Denizaltı|Buzdolabı|Elektrikli süpürge|Telefon|Saat|Gözlük|Şemsiye|Sandalye|Gitar|Kamera|Anahtar|Bisiklet|Televizyon|Ütü|Vantilatör'),'Yiyecek ve içecek':sp('Pizza|Dolma|Çay|Dondurma|Muz|Kebap|Döner|Karpuz|Pasta'),'Meslek':sp('Doktor|Pilot|Polis|Astronot|Berber|Aşçı|Öğretmen|Mühendis|İtfaiyeci'),'Yer':sp('Havalimanı|Hastane|Deniz|Çöl|Sinema|Okul|Pazar|Otel|Yüzme havuzu'),'Doğa':sp('Ay|Güneş|Kar|Yanardağ|Gökkuşağı')},
+EMOJI:pr('☕ + 🥛/Sütlü kahve/İçecek|🏠🔑/Ev anahtarı/Eşya|🐪🏜️🚢/Çöl gemisi/Lakap|🦁👑🌳/Ormanlar kralı/Lakap|💧💧💧 = 🏞️/Damlaya damlaya göl olur/Atasözü|🍇👀🍇 = ⚫/Üzüm üzüme baka baka kararır/Atasözü|🦶📏🛏️/Ayağını yorganına göre uzat/Atasözü|🏠❌ 👨‍👩‍👧✅/Ev alma, komşu al/Atasözü|🗣️🥈 🤐🥇/Söz gümüşse sükût altındır/Atasözü|🔥❌ 💨❌/Ateş olmayan yerden duman çıkmaz/Atasözü|🎂🕯️🎉/Doğum günü/Özel gün|👰🤵💍/Düğün/Özel gün|✈️🧳🌍/Seyahat/Etkinlik|⚽🥅🏆🌍/Dünya Kupası/Spor|🌙🍽️🕌/İftar/Özel gün|🐧❄️/Penguen/Hayvan|🦷👨‍⚕️/Diş hekimi/Meslek|📚🎓🎉/Mezuniyet/Özel gün|🍿🎬/Sinema/Yer|🔥🚒👨‍🚒/İtfaiyeci/Meslek|🌴🐫☀️/Çöl/Yer|🍳🥚🍅/Menemen/Yemek|🥩🔥🫓/Kebap/Yemek|🍚🍃/Yaprak sarma/Yemek|🍕🇮🇹/Pizza/Yemek|👨‍🚀🚀🌕/Astronot/Meslek|🧊🥤🍋/Limonata/İçecek|📱🔋0️⃣/Şarjı bitti/Durum|😴⏰🏃/Uyuyakalıp geç kalmak/Durum|🌧️🌈/Gökkuşağı/Doğa'),
+LETTERS:'A B C Ç D E F G H İ K L M N O P R S Ş T U V Y Z'.split(' ')
+};
+C_TR.WHOLIST=Object.entries(C_TR.WHO).flatMap(([c,a])=>a.map(w=>[c,w]));
+C_TR.DRAWWORDS=[...C_TR.SALFA.Hayvanlar,...C_TR.WHOLIST.map(x=>x[1]),...sp('Ağaç|Ev|Kalp|Balık|Palmiye|Kale|Roket|Doğum günü pastası|Güneş gözlüğü|Dinozor|Canavar|Örümcek|Kral|Hırsız|Sihirbaz')];
+/* English lines under Turkish words: same position in the Arabic list, except where the word is a Turkish one */
+const EN_OWN=Object.fromEntries(pr("Pilav/Rice|Döner/Doner kebab|İçli köfte/Stuffed bulgur balls|Kelle paça/Head & trotter soup|Maklube/Upside-down rice|Kebap/Kebab|Balık ızgara/Grilled fish|Karnıyarık/Stuffed eggplant|Kuzu tandır/Slow-roasted lamb|Mantı/Turkish dumplings|Lahmacun/Thin meat flatbread|Menemen/Eggs with tomato & pepper|İskender/Doner with yogurt & tomato sauce|Makarna/Pasta|Börek/Filled pastry|Pide/Turkish flatbread|Tavuk şiş/Chicken skewers|Çiğ köfte/Spicy bulgur patties|Kuru fasulye/Bean stew|Türk kahvesi/Turkish coffee|Salep/Hot orchid-root milk|Boza/Fermented millet drink|Şalgam suyu/Turnip juice|Maden suyu/Mineral water|Entari/Long robe|Ferace/Long coat-dress|Ocak/Stove|Karne/School report|Cappuccino/Cappuccino|7Up/7Up|Apple/Apple|McDonald’s/McDonald’s"));
+
+for(const c of ['SALFA'])Object.entries(C_AR[c]).forEach(([k,l],i)=>{const [k2,l2]=Object.entries(C_TR[c])[i];EN[k2]=EN[k];l2.forEach((w,j)=>{EN[w]=EN_OWN[w]||EN[l[j]]})});
+/* Interface texts, keyed by the Arabic text used in the code */
+const UI_TR={
+'المافيا':'Mafya',
+'أدوار سرية: مافيا، طبيب، محقق ومواطنين':'Gizli roller: mafya, doktor, dedektif ve vatandaşlar',
+'الجاسوس':'Casus',
+'الكل يعرف المكان إلا الجاسوس':'Herkes mekânı biliyor, casus hariç',
+'برا السالفة':'Köstebek',
+'الكل يعرف الكلمة إلا واحد… اكتشفوه':'Birinizin kelimesi farklı… Bulun onu',
+'غمزة':'Göz Kırpma',
+'القاتل يطلّعكم بغمزة… والمحقق يدوّره':'Katil göz kırparak eler… Dedektif onu arar',
+'جوالك على راسك':'Alnındaki Kelime',
+'الجوال على جبهتك وربعك يساعدوك':'Telefon alnında, ekibin anlatıyor',
+'ولا كلمة':'Sessiz Sinema',
+'مثّل الكلمة أو المثل بدون حجي':'Kelimeyi ya da atasözünü konuşmadan canlandır',
+'قول بس لا تقول':'Yasak Kelime',
+'وصّف الكلمة بدون الكلمات الممنوعة':'Yasak kelimeleri kullanmadan anlat',
+'توب ١٠':'İlk 10',
+'خمّنوا العشر أجوبة قبل الفريق الثاني':'On cevabı diğer takımdan önce bulun',
+'سمّي ٥':'5 Tane Say',
+'خمس أشياء من الموضوع… بعشر ثواني':'Konudan beş şey… on saniyede',
+'الموجة':'Dalga',
+'تلميح واحد… وفريقك يحزر الرقم':'Tek ipucu… takımın sayıyı bulsun',
+'حرف':'İsim Şehir',
+'اسم، حيوان، نبات، جماد، بلد':'İsim, hayvan, bitki, eşya, şehir',
+'خمّن الإيموجي':'Emoji Bulmaca',
+'أمثال وأكلات مكتوبة بالإيموجي':'Emojiyle yazılmış atasözleri ve yemekler',
+'الجرس':'Zil',
+'سؤال… وأسرع واحد يضغط الجرس':'Soru gelir… En hızlı basan cevaplar',
+'مين الأكثر؟':'En Çok Kim?',
+'على العدّ الكل يأشّر على واحد':'Sayınca herkes birini gösterir',
+'هل تفضّل؟':'Hangisini Seçersin?',
+'خيارين صعبين… وكل واحد يدافع عن اختياره':'İki zor seçenek… Herkes seçimini savunur',
+'صراحة وجرأة':'Doğruluk mu Cesaret mi?',
+'سؤال صريح لو تحدي مضحك':'Açık bir soru ya da komik bir görev',
+'مين أنا؟':'Ben Kimim?',
+'٢٠ سؤال نعم أو لا وتعرف السر':'20 evet-hayır sorusuyla sırrı çöz',
+'ارسم ومرّر':'Çiz ve Ver',
+'رسمة تصير تخمين وتخمين يصير رسمة':'Çizim tahmine, tahmin çizime dönüşür',
+'ألعاب فرق':'Takım oyunları',
+'ألعاب خداع وأدوار سرية':'Blöf ve gizli roller',
+'ضحك وسوالف':'Kahkaha ve sohbet',
+'الرئيسية':'Ana sayfa',
+'لاعب':'Oyuncu',
+'من':'/',
+'سلّم الجوال إلى':'Telefonu ver:',
+'لا تخلّي أحد يشوف الشاشة':'Ekranı kimseye gösterme',
+'انطلقنا! إطلاق تجريبي':'Başladık! Deneme sürümü',
+'ألعاب الاستراحة':'Mola Oyunları',
+'لعبة لجمعتكم،':'oyun, arkadaş ortamı için.',
+'وجوال واحد يندار بينكم':'Tek telefon elden ele dolaşır',
+'مجاناً':'Ücretsiz',
+'بدون تحميل':'İndirme yok',
+'بدون تسجيل':'Kayıt yok',
+'جديد':'Yeni',
+'شلون تلعبون؟':'Nasıl oynanır?',
+'اختاروا لعبة واكتبوا أسماءكم أو أسماء الفرق.':'Bir oyun seçin, isimlerinizi ya da takım adlarını yazın.',
+'الجوال يندار — كل واحد يشوف دوره أو كلمته بسرّية.':'Telefon elden ele dolaşır, herkes rolüne ya da kelimesine gizlice bakar.',
+'اضحكوا، اتهموا بعض، وشوفوا منو يفوز.':'Gülün, birbirinizi suçlayın, kimin kazandığını görün.',
+'النسخة التجريبية · الأسماء تنحفظ على هذا الجوال بس':'Deneme sürümü · İsimler yalnızca bu telefonda saklanır',
+'منو يلعب؟':'Kimler oynuyor?',
+'اكتب اسم اللاعب':'Oyuncunun adını yaz',
+'ضيف':'Ekle',
+'احذف':'Sil:',
+'بعد ماكو أحد':'Henüz kimse yok',
+'لازم':'En az',
+'لاعبين على الأقل · هسه':'oyuncu gerekli · şu an',
+'يلا نبدي':'Hadi başlayalım',
+'تمثيل عام':'Genel',
+'أمثال':'Atasözleri',
+'مختلط':'Karışık',
+'الفريق الأحمر':'Kırmızı Takım',
+'الفريق الأزرق':'Mavi Takım',
+'قسّموا نفسكم فريقين':'İki takıma ayrılın',
+'اسم الفريق الأول':'Birinci takımın adı',
+'اسم الفريق الثاني':'İkinci takımın adı',
+'الفئة':'Kategori',
+'وقت كل دور':'Tur süresi',
+'ثانية':'saniye',
+'مافيا':'Mafya',
+'كل ليلة تتفق ويا جماعتك على واحد تطلّعونه. بالنهار مثّل إنك بريء.':'Her gece ekibinle anlaşıp birini elersiniz. Gündüz masum numarası yap.',
+'الطبيب':'Doktor',
+'كل ليلة تأشّر على واحد تحميه من المافيا — تكدر تحمي نفسك.':'Her gece mafyadan koruyacağın birini gösterirsin. Kendini de koruyabilirsin.',
+'المحقق':'Dedektif',
+'كل ليلة تأشّر على واحد، والراوي يكلك إذا مافيا لو لا.':'Her gece birini gösterirsin, anlatıcı mafya olup olmadığını söyler.',
+'مواطن':'Vatandaş',
+'ما عندك قدرة خاصة. ركّز بالنقاش واكشف المافيا بالتصويت.':'Özel bir gücün yok. Tartışmayı iyi dinle, mafyayı oylamayla bul.',
+'القاتل':'Katil',
+'تطلّع الناس بغمزة — اغمز بسرعة وبدون ما يلاحظك المحقق.':'Göz kırparak insanları elersin. Hızlı ol, dedektife yakalanma.',
+'اكشف نفسك للكل هسه! راقب العيون وعندك اتهامين بس.':'Kendini şimdi herkese göster! Gözleri izle, yalnızca iki suçlama hakkın var.',
+'إذا أحد غمزلك: عدّ لـ 5 بقلبك وبعدين موت بطريقة درامية.':'Biri sana göz kırparsa içinden 5\'e kadar say, sonra dramatik bir şekilde öl.',
+'اكشف دوري':'Rolümü göster',
+'، إنت':', rolün:',
+'جماعتك:':'Ekibin:',
+'، ':', ',
+'حفظت دوري — خبّي':'Ezberledim, gizle',
+'الكل شاف دوره':'Herkes rolünü gördü',
+'هسه سلّموا الجوال للراوي — هو يدير اللعبة ويشوف كل الأدوار.':'Şimdi telefonu anlatıcıya verin. Oyunu o yönetir ve bütün rolleri görür.',
+'أنا الراوي':'Anlatıcı benim',
+'المواطنين فازوا! المافيا كلها طلعت':'Vatandaşlar kazandı! Mafyanın hepsi elendi',
+'المافيا فازت!':'Mafya kazandı!',
+'المافيا — الراوي':'Mafya: Anlatıcı',
+'الليلة':'Gece',
+'الكل يغمّض عيونه.':'Herkes gözlerini kapatır.',
+'المافيا يفتحون ويتفقون بالإشارة على ضحية، وبعدين يغمّضون.':'Mafya gözlerini açar, işaretle bir kurban seçer, sonra kapatır.',
+'الطبيب يفتح ويأشّر على واحد يحميه، ويغمّض.':'Doktor gözlerini açar, koruyacağı kişiyi gösterir ve kapatır.',
+'المحقق يفتح ويأشّر على واحد — إذا مافيا أشّر له إبهام فوك، وإذا لا إبهام جوّه.':'Dedektif gözlerini açar ve birini gösterir. Mafyaysa başparmak yukarı, değilse aşağı.',
+'الكل يفتح — أعلن منو طلع (إلا إذا الطبيب حماه).':'Herkes gözlerini açar. Kimin elendiğini açıkla (doktor koruduysa kimse elenmez).',
+'النهار: نقاش وتصويت، واللي ياخذ أكثر أصوات يطلع.':'Gündüz: tartışma ve oylama. En çok oyu alan elenir.',
+'اللاعبين':'Oyuncular',
+'· باقي':'· kalan:',
+'مافيا و':'mafya,',
+'غيرهم':'diğer',
+'طلّعه':'Ele',
+'رجّعه':'Geri al',
+'الليلة الجاية':'Sonraki gece',
+'لعبة جديدة':'Yeni oyun',
+'القاتل طلّع الكل!':'Katil herkesi eledi!',
+'القوانين':'Kurallar',
+'المحقق (':'Dedektif (',
+') يكعد بالنص ويراقب.':') ortada oturur ve izler.',
+'القاتل يغمز لأي واحد بسرّية.':'Katil istediği kişiye gizlice göz kırpar.',
+'اللي ينغمزله يعدّ لـ 5 بقلبه، وبعدين يموت بطريقة درامية ويطلع.':'Göz kırpılan kişi içinden 5\'e kadar sayar, dramatik bir şekilde ölür ve çıkar.',
+'المحقق عنده اتهامين بس — إذا لكاه فاز، وإذا القاتل طلّع الكل فاز القاتل.':'Dedektifin iki suçlama hakkı var. Katili bulursa kazanır, katil herkesi elerse katil kazanır.',
+'منو باقي؟':'Kim kaldı?',
+'مات':'Öldü',
+'القاتل كان':'Katil:',
+'اكشف القاتل':'Katili göster',
+'اختاروا الفئة':'Kategori seçin',
+'عشوائي':'Rastgele',
+'النقاط':'Puanlar',
+'شوف المكان':'Mekânı gör',
+'شوف السالفة · See word':'Kelimeyi gör · See word',
+' · الفئة: ':' · Kategori: ',
+'إنت الجاسوس!':'Casus sensin!',
+'ما تعرف المكان. اسمع أسئلتهم وحاول تعرفه — وإذا انكشفت عندك فرصة تخمّن.':'Mekânı bilmiyorsun. Soruları dinle ve bulmaya çalış. Yakalanırsan tahmin hakkın var.',
+'إنت برا السالفة!':'Köstebek sensin!',
+'ما تعرف الكلمة. اسمع زين، جاوب بذكاء، وحاول تعرفها قبل لا يكشفوك.':'Kelimeyi bilmiyorsun. İyi dinle, akıllıca cevapla ve yakalanmadan bul.',
+'المكان هو':'Mekân',
+'السالفة هي ·':'Kelimen ·',
+'جاوب بشي يثبت إنك تعرف المكان — بس لا تفضحه للجاسوس.':'Mekânı bildiğini belli et, ama casusa ele verme.',
+'واحد منكم عنده كلمة ثانية وما يدري! لا تكون واضح هواية حتى ما يكشف الكلمة.':'Birinizin kelimesi farklı ve bunu bilmiyor! Kelimeni çok belli etme.',
+'خبّي وسلّم':'Gizle ve ver',
+'خبّي وسلّم · Hide & pass':'Gizle ve ver · Hide & pass',
+'جولة الأسئلة':'Soru turu',
+'كل واحد يسأل اللي جنبه سؤال':'Herkes yanındakine',
+'عن المكان':'mekân hakkında',
+'عن السالفة':'kelime hakkında',
+'بدون ما يفضحها:':'bir soru sorsun, ama ele vermesin:',
+'يسأل':'sorar',
+'يسأل · asks':'sorar · asks',
+'أسئلة جديدة':'Yeni sıralama',
+'كل الأماكن الممكنة':'Olası bütün mekânlar',
+'خلصنا — نصوّت':'Bitti, oylayalım',
+'خلصنا — نصوّت · Vote':'Bitti, oylayalım · Vote',
+'منو':'Kim',
+'؟':'?',
+'صوّتوا بالإشارة، واللي ياخذ أكثر أصوات اختاروه:':'Parmakla oylayın, en çok oyu alanı seçin:',
+'كشفتوه!':'Yakaladınız!',
+'كان':':',
+'كلمته كانت':'Onun kelimesi:',
+'— بس الكلمة الصح غيرها!':'. Ama asıl kelime başka!',
+'بس عنده فرصة أخيرة:':'Ama son bir şansı var.',
+'،':',',
+'شنو المكان':'mekân neresi',
+'شنو السالفة':'asıl kelime ne',
+'المكان':'Mekân',
+'السالفة':'Kelime',
+'اللي برا':'Köstebek',
+'(كلمته:':'(kelimesi:',
+'جولة جديدة':'Yeni tur',
+'جولة جديدة · New round':'Yeni tur · New round',
+'واحد منكم ياخذ الجوال ويمثّل بدون ولا كلمة':'Biriniz telefonu alır ve hiç konuşmadan canlandırır',
+'واحد منكم ياخذ الجوال ويوصّف الكلمة بدون الكلمات الممنوعة':'Biriniz telefonu alır ve yasak kelimeleri kullanmadan anlatır',
+'واحد منكم يحط الجوال على جبهته والشاشة لربعه — هم يوصفون وهو يخمّن. إذا عرفها يضغط يمين الشاشة، وللتخطي يسارها':'Biriniz telefonu ekranı takımına bakacak şekilde alnına koyar. Takım anlatır, o tahmin eder. Bilirse soldaki yeşil tarafa, geçmek için sağ tarafa basar',
+'دور':'Sıra:',
+'— عندكم':'. Süreniz',
+'ثانية.':'saniye.',
+'ابدأ الوقت':'Süreyi başlat',
+'انهي اللعبة':'Oyunu bitir',
+'صح':'Doğru',
+'تخطّي':'Geç',
+'هالدور:':'Bu tur:',
+'ممنوع تكول:':'Bunları söylemek yasak:',
+'تعادل!':'Berabere!',
+'فاز':'Kazanan:',
+'نلعب مرة ثانية':'Tekrar oyna',
+'خلص الوقت!':'Süre doldu!',
+'جاب':':',
+'صح.':'doğru.',
+'دور الفريق الثاني':'Sıra diğer takımda',
+'الموضوع':'Konu',
+'الدور على':'Sıra:',
+'· الغلطات:':'· Hata:',
+'ماكو':'yok',
+'(3 غلطات وينتقل الدور)':'(3 hatada sıra geçer)',
+'جواب غلط':'Yanlış cevap',
+'بدّل الدور':'Sırayı değiştir',
+'للمقدّم بس — اضغط على الجواب إذا أحد كاله':'Yalnızca sunucu için: söylenen cevaba bas',
+'اكشف الباقي':'Kalanları göster',
+'موضوع جديد':'Yeni konu',
+'من تضغط يطلع الموضوع ويبدي الوقت (':'Basınca konu çıkar ve süre başlar (',
+'ثواني). لازم تكولون 5 أشياء منه قبل ما يخلص!':'saniye). Süre bitmeden konudan 5 şey söyleyin!',
+'طلّع الموضوع':'Konuyu göster',
+'سمّي 5…':'5 tane say…',
+'جابوا الخمسة!':'Beşini de saydılar!',
+'جابوا 5 أشياء صح؟':'5 doğru şey saydı mı?',
+'إي (+1)':'Evet (+1)',
+'لا':'Hayır',
+'واحد من الفريق ياخذ الجوال ويشوف الرقم السري بسرّية، وبعدين يعطي تلميح واحد بس (كلمة أو شي) يوصل لهالرقم على المقياس.':'Takımdan biri telefonu alır, gizli sayıya bakar ve ölçekte o sayıya denk gelen tek bir ipucu verir (bir kelime ya da bir şey).',
+'أنا اللي ألمّح — شوف الرقم':'İpucunu ben vereceğim, sayıyı göster',
+'الرقم السري':'Gizli sayı',
+'مثال: إذا المقياس «بارد ← حار» والرقم 9، تكدر تكول «شاي بالصيف»':'Örnek: ölçek “soğuk → sıcak” ve sayı 9 ise “yeni demlenmiş çay” diyebilirsin',
+'حفظته — خبّي وسلّم لفريقي':'Ezberledim, gizle ve takımıma ver',
+': سمعتوا التلميح؟ اختاروا الرقم':': ipucunu duydunuz mu? Sayıyı seçin',
+'تخمين الرقم':'Sayı tahmini',
+'تخمينكم:':'Tahmininiz:',
+'ثبّت الجواب':'Cevabı onayla',
+'لـ':'·',
+'بعيدين هواية!':'Çok uzak!',
+'الرقم كان':'Sayı:',
+'وخمّنتوا':'· Tahmininiz:',
+'· بالضبط = 3، فرق 1 = 2، فرق 2 = 1':'· Tam isabet = 3, 1 fark = 2, 2 fark = 1',
+'الدور الجاي':'Sonraki tur',
+'اسم':'İsim',
+'حيوان':'Hayvan',
+'نبات':'Bitki',
+'جماد':'Eşya',
+'بلد':'Şehir',
+'كل فريق يكتب على ورقة كلمة لكل خانة تبدي بهالحرف!':'Her takım kâğıda her kategori için bu harfle başlayan bir kelime yazsın!',
+'ستوب!':'Dur!',
+'جهّزوا ورقة وقلم لكل فريق، واكتبوا: اسم، حيوان، نبات، جماد، بلد.':'Her takım kâğıt kalem hazırlasın ve yazsın: isim, hayvan, bitki, eşya, şehir.',
+'صححوا الأوراق':'Kâğıtları kontrol edin',
+'كل جواب صح = 10، وإذا الفريقين نفس الجواب = 5 لكل واحد.':'Her doğru cevap = 10. İki takım aynı cevabı yazdıysa = 5\'er puan.',
+'حرف جديد':'Yeni harf',
+'طلّع الحرف':'Harfi göster',
+'لغز':'Bulmaca',
+'· الفئة:':'· Kategori:',
+'الجواب:':'Cevap:',
+'اظهر الجواب':'Cevabı göster',
+'أول فريق يكول الجواب الصح ياخذ النقطة:':'Doğru cevabı ilk söyleyen takım puanı alır:',
+'منو يتنافس؟':'Kimler yarışıyor?',
+'2 إلى 4 لاعبين أو فرق، وواحد يكون المقدّم ويقرا الأسئلة.':'2 ile 4 arası oyuncu ya da takım. Biri sunucu olur ve soruları okur.',
+'لاعب ':'Oyuncu ',
+' (اختياري)':' (isteğe bağlı)',
+'سؤال':'Soru',
+'· المقدّم يقرا':'· Sunucu okur',
+'اظهر الجواب للمقدّم':'Cevabı sunucuya göster',
+'ضغط أول!':'ilk bastı!',
+'غلط':'Yanlış',
+'سؤال جديد':'Yeni soru',
+'مين أكثر واحد بينكم…':'Aranızda en çok kim…',
+'عدّ 3، 2، 1':'Say: 3, 2, 1',
+'اللي بعده':'Sıradaki',
+'على العدّ الكل يأشّر على واحد مرة وحدة — واللي تتجمع عليه الأصابع يشرح ليش!':'Sayım bitince herkes aynı anda birini gösterir. En çok parmak kime dönerse o açıklasın!',
+'هل تفضّل…':'Hangisini seçersin…',
+'لو':'yoksa',
+'كل واحد يرفع إيده على اختياره — والأقلية تدافع عن نفسها!':'Herkes seçtiği için elini kaldırır, azınlık kendini savunur!',
+'منو عليه الدور؟':'Sıra kimde?',
+'دوّر':'Çevir',
+'صراحة':'Doğruluk',
+'جرأة':'Cesaret',
+'بطاقة ثانية':'Başka kart',
+'اللي يخمّن لا يشوف الشاشة!':'Tahmin eden ekrana bakmasın!',
+'سلّموا الجوال لواحد ثاني يمسك السر. اللي يخمّن يسأل أسئلة جوابها نعم أو لا بس — عنده 20 سؤال.':'Telefonu sırrı saklayacak başka birine verin. Tahmin eden yalnızca evet-hayır soruları sorar, 20 hakkı var.',
+'شوف السر':'Sırrı gör',
+'الفئة (تكدرون تكولوها):':'Kategori (söyleyebilirsiniz):',
+'+ سؤال':'+ Soru',
+'عرفها!':'Bildi!',
+'استسلم':'Pes etti',
+'عرفها بـ':'Bildi:',
+'سؤال!':'soruda!',
+'ما عرفها!':'Bilemedi!',
+'السر كان':'Sır:',
+'شوفوا شلون تغيّرت!':'Bakın nasıl değişti!',
+' رسم:':' çizdi:',
+' خمّن:':' tahmin etti:',
+'الكلمة الأصلية:':'Asıl kelime:',
+'رسمة':'Çizim:',
+'جاهز أرسم':'Çizmeye hazırım',
+'جاهز أخمّن':'Tahmine hazırım',
+'دورك ترسم':'Çizme sırası sende',
+'دورك تخمّن الرسمة':'Çizimi tahmin et',
+'، ارسم:':', çiz:',
+'(بدون كتابة!)':'(yazı yazmak yok!)',
+'لون':'Renk',
+'ممحاة':'Silgi',
+'امسح الكل':'Hepsini sil',
+'خلصت الرسمة':'Çizim bitti',
+'، شنو هاي الرسمة؟':', bu çizim ne?',
+'الرسمة':'Çizim',
+'اكتب تخمينك':'Tahminini yaz',
+'ثبّت التخمين':'Tahmini onayla',
+'الفريق الأول':'Birinci takım',
+'الفريق الثاني':'İkinci takım',
+'غلط!':'Yanlış!',
+'فلت منكم (+2)':'elinizden kaçtı (+2)',
+'عرفها! (+1)':'bildi! (+1)',
+'انكشف وما عرفها — الباقين +1':'Yakalandı ve bilemedi. Diğerleri +1',
+'أشّروا!':'Gösterin!',
+'ما عرفت!':'Bilemedim!'
+};
+let LANG='ar';
+const tt=k=>LANG==='tr'?UI_TR[k]??k:k;
+function setLang(l){LANG=l==='tr'?'tr':'ar';
+ ({SALFA,LOC,CHARADES,PROVERBS,TABOO,TOP,QUIZ,MOST,NAME5,SPECTRA,WYR,TRUTH,DARE,WHO,WHOLIST,EMOJI,LETTERS,DRAWWORDS}=LANG==='tr'?C_TR:C_AR);
+ const r=document.documentElement;r.lang=LANG;r.dir=LANG==='tr'?'ltr':'rtl';document.title=tt('ألعاب الاستراحة')}
+
+/* ================= Games meta ================= */
+const I={
+mafia:'<path d="M3 15c3 2 15 2 18 0"/><path d="M6 14l1.5-7c.2-1 1.2-1.3 2-.7L12 8l2.5-1.7c.8-.6 1.8-.3 2 .7L18 14"/><path d="M6.5 12.5h11" stroke-width="3"/>',
+salfa:'<path d="M3 5h11v7H8l-3 3v-3H3z"/><path d="M14 9h7v7h-2v3l-3-3h-2"/><path d="M17.5 11v2m0 1.6v.1"/>',
+spy:'<circle cx="7.5" cy="15" r="3.5"/><circle cx="16.5" cy="15" r="3.5"/><path d="M11 15h2M3 11l3-6h12l3 6"/>',
+wink:'<circle cx="12" cy="12" r="9"/><path d="M7.5 10h3M15 10h.01M9 15c1.5 1.2 4.5 1.2 6 0"/>',
+wala:'<circle cx="11" cy="12" r="8"/><path d="M8 10h.01M14 10h.01M8 15h6"/><path d="M17 3l4 4m0-4l-4 4"/>',
+heads:'<rect x="7" y="2" width="10" height="8" rx="1.5"/><circle cx="12" cy="16.5" r="5"/><path d="M10 16h.01M14 16h.01"/>',
+qool:'<path d="M3 4h13v8H8l-3 3v-3H3z"/><circle cx="17" cy="16" r="4.5"/><path d="M15 16h4"/>',
+top10:'<rect x="9" y="4" width="6" height="16" rx="1"/><rect x="3" y="10" width="6" height="10" rx="1"/><rect x="15" y="8" width="6" height="12" rx="1"/>',
+name5:'<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5a1.5 1.5 0 0 1 3 0v8c0 4-2.5 7-6 7-3 0-4.5-2-6-4.5l-1-2a1.5 1.5 0 0 1 2.6-1.5L8 13"/>',
+wave:'<path d="M3 18a9 9 0 0 1 18 0"/><path d="M12 18l4-7"/><circle cx="12" cy="18" r="1.3"/>',
+harf:'<path d="M5 20L12 4l7 16M8.2 13h7.6"/>',
+emoji:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c2 2 5 2 7 0M9 9.5h.01M15 9.5h.01"/>',
+jaras:'<path d="M5 17h14l-2-3V10a5 5 0 0 0-10 0v4z"/><path d="M10 20h4"/><path d="M3 7l2 1M21 7l-2 1"/>',
+akthar:'<circle cx="6" cy="8" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M8 10l2.5 4.5M16 10l-2.5 4.5"/>',
+wyr:'<path d="M8 4L4 8l4 4M4 8h9M16 12l4 4-4 4M20 16h-9"/>',
+tod:'<path d="M12 3l2.5 6H21l-5 4 2 7-6-4-6 4 2-7-5-4h6.5z"/>',
+whoami:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+draw:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>'
+};
+const G=[
+{id:'mafia',sec:2,get n(){return tt('المافيا')},c:'var(--black)',dk:1,get d(){return tt('أدوار سرية: مافيا، طبيب، محقق ومواطنين')},min:5,pl:1},
+{id:'spy',sec:2,nw:1,get n(){return tt('الجاسوس')},c:'var(--sky)',get d(){return tt('الكل يعرف المكان إلا الجاسوس')},min:3,pl:1},
+{id:'salfa',sec:2,get n(){return tt('برا السالفة')},c:'var(--yellow)',get d(){return tt('الكل يعرف الكلمة إلا واحد… اكتشفوه')},min:3,pl:1},
+{id:'wink',sec:2,nw:1,get n(){return tt('غمزة')},c:'var(--coral)',get d(){return tt('القاتل يطلّعكم بغمزة… والمحقق يدوّره')},min:5,pl:1},
+{id:'heads',sec:1,nw:1,get n(){return tt('جوالك على راسك')},c:'var(--lime)',get d(){return tt('الجوال على جبهتك وربعك يساعدوك')},min:2,teams:1,times:[60,45,90]},
+{id:'wala',sec:1,get n(){return tt('ولا كلمة')},c:'var(--orange)',get d(){return tt('مثّل الكلمة أو المثل بدون حجي')},min:4,teams:1,times:[60,45,90]},
+{id:'qool',sec:1,get n(){return tt('قول بس لا تقول')},c:'var(--purple)',dk:1,get d(){return tt('وصّف الكلمة بدون الكلمات الممنوعة')},min:4,teams:1,times:[60,45,90]},
+{id:'top10',sec:1,get n(){return tt('توب ١٠')},c:'var(--teal)',get d(){return tt('خمّنوا العشر أجوبة قبل الفريق الثاني')},min:2,teams:1},
+{id:'name5',sec:1,nw:1,get n(){return tt('سمّي ٥')},c:'var(--pink)',get d(){return tt('خمس أشياء من الموضوع… بعشر ثواني')},min:2,teams:1,times:[10,15,20]},
+{id:'wave',sec:1,nw:1,get n(){return tt('الموجة')},c:'var(--blue)',dk:1,get d(){return tt('تلميح واحد… وفريقك يحزر الرقم')},min:4,teams:1},
+{id:'harf',sec:1,nw:1,get n(){return tt('حرف')},c:'var(--yellow)',get d(){return tt('اسم، حيوان، نبات، جماد، بلد')},min:2,teams:1,times:[90,60,120]},
+{id:'emoji',sec:1,nw:1,get n(){return tt('خمّن الإيموجي')},c:'var(--sky)',get d(){return tt('أمثال وأكلات مكتوبة بالإيموجي')},min:2,teams:1},
+{id:'jaras',sec:1,get n(){return tt('الجرس')},c:'var(--red)',dk:1,get d(){return tt('سؤال… وأسرع واحد يضغط الجرس')},min:2},
+{id:'akthar',sec:3,get n(){return tt('مين الأكثر؟')},c:'var(--pink)',get d(){return tt('على العدّ الكل يأشّر على واحد')},min:3},
+{id:'wyr',sec:3,nw:1,get n(){return tt('هل تفضّل؟')},c:'var(--teal)',get d(){return tt('خيارين صعبين… وكل واحد يدافع عن اختياره')},min:2},
+{id:'tod',sec:3,nw:1,get n(){return tt('صراحة وجرأة')},c:'var(--purple)',dk:1,get d(){return tt('سؤال صريح لو تحدي مضحك')},min:2,pl:1},
+{id:'whoami',sec:3,nw:1,get n(){return tt('مين أنا؟')},c:'var(--orange)',get d(){return tt('٢٠ سؤال نعم أو لا وتعرف السر')},min:2},
+{id:'draw',sec:3,nw:1,get n(){return tt('ارسم ومرّر')},c:'var(--brown)',dk:1,get d(){return tt('رسمة تصير تخمين وتخمين يصير رسمة')},min:3,pl:1}
+];
+const SECS={get 1(){return tt('ألعاب فرق')},get 2(){return tt('ألعاب خداع وأدوار سرية')},get 3(){return tt('ضحك وسوالف')}};
+const gm=id=>G.find(g=>g.id===id);
+const icon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[id]}</svg>`;
+
+let S,lastS='',pen='#16141a';
+function savePlayers(){try{localStorage.setItem('estraha-players',JSON.stringify(S.players))}catch(e){}}
+function loadPlayers(){try{return JSON.parse(localStorage.getItem('estraha-players'))||[]}catch(e){return []}}
+
+let ac;
+function beep(f=880,d=.18){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='square';g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+
+/* ================= Shared views ================= */
+const top=t=>`<div class="top"><h2>${esc(t)}</h2><button class="btn ghost sm" data-a="home">${tt('الرئيسية')}</button></div>`;
+const scoreBoard=(arr,on)=>`<div class="score">${arr.map((x,i)=>`<div class="${i===on?'on':''}">${esc(x.n)}<b>${x.sc}</b></div>`).join('')}</div>`;
+const passView=(title,i,n,name,btn,act,extra='',en=false)=>`${top(title)}<div class="big"><p class="mut">${tt('لاعب')} ${i+1} ${tt('من')} ${n}${extra}</p><h2>${tt('سلّم الجوال إلى')}<br>${esc(name)}</h2>${en?`<p dir="ltr" style="margin:0;font-weight:800">Pass the phone to ${esc(name)}</p>`:''}<p class="mut">${tt('لا تخلّي أحد يشوف الشاشة')}</p>${en?'<p class="mut" dir="ltr" style="margin:0">Don\'t let anyone see the screen</p>':''}<button class="btn b" data-a="${act}">${btn}</button></div>`;
+const winBox=t=>`<div class="panel" style="background:var(--yellow);color:#16141a;text-align:center"><h2 style="font-size:38px">${t}</h2></div>`;
+
+const V={};
+V.home=()=>`<div class="hero">
+<div class="dots">${['--blue','--orange','--purple','--red','--teal','--yellow'].map(c=>`<i style="background:var(${c})"></i>`).join('')}</div>
+<span class="badge">${tt('انطلقنا! إطلاق تجريبي')}</span>
+<h1>${tt('ألعاب الاستراحة')}</h1>
+<p>${G.length} ${tt('لعبة لجمعتكم،')} <span class="hl">${tt('وجوال واحد يندار بينكم')}</span></p>
+<div class="langs" role="group" aria-label="اللغة / Dil"><button class="${LANG==='ar'?'on':''}" data-a="lang" data-v="ar" lang="ar">عربي</button><button class="${LANG==='tr'?'on':''}" data-a="lang" data-v="tr" lang="tr">Türkçe</button></div>
+<div class="chips"><span class="chip">${tt('مجاناً')}</span><span class="chip">${tt('بدون تحميل')}</span><span class="chip">${tt('بدون تسجيل')}</span></div>
+</div>
+${[1,2,3].map(s=>`<h3 class="sec">${SECS[s]}</h3><div class="grid">${G.filter(g=>g.sec===s).map(g=>`<button class="gc ${g.dk?'dk':''}" style="background:${g.c}" data-a="open" data-v="${g.id}">${g.nw?`<span class="new">${tt('جديد')}</span>`:''}${icon(g.id)}<b>${g.n}</b><small>${g.d}</small></button>`).join('')}</div>`).join('')}
+<div class="panel how"><h3 style="font-size:26px">${tt('شلون تلعبون؟')}</h3><ol><li>${tt('اختاروا لعبة واكتبوا أسماءكم أو أسماء الفرق.')}</li><li>${tt('الجوال يندار — كل واحد يشوف دوره أو كلمته بسرّية.')}</li><li>${tt('اضحكوا، اتهموا بعض، وشوفوا منو يفوز.')}</li></ol></div>
+<p class="foot mut">${tt('النسخة التجريبية · الأسماء تنحفظ على هذا الجوال بس')}</p>`;
+
+V.players=()=>{const g=gm(S.next),n=S.players.length;return `${top(g.n)}<div class="panel stack">
+<h3 style="font-size:26px">${tt('منو يلعب؟')}</h3>
+<form id="pf" class="row" style="flex-wrap:nowrap"><input id="pin" placeholder="${tt('اكتب اسم اللاعب')}" maxlength="16" autocomplete="off"><button class="btn" style="flex:none">${tt('ضيف')}</button></form>
+<div class="plist">${S.players.map((p,i)=>`<span class="pp">${esc(p)}<button data-a="rmP" data-v="${i}" aria-label="${tt('احذف')} ${esc(p)}">×</button></span>`).join('')||`<span class="mut">${tt('بعد ماكو أحد')}</span>`}</div>
+<p class="mut note">${tt('لازم')} ${g.min} ${tt('لاعبين على الأقل · هسه')} ${n}</p>
+<button class="btn w g" data-a="go" ${n<g.min?'disabled':''}>${tt('يلا نبدي')}</button></div>`};
+
+const CATS={get wala(){return [tt('تمثيل عام'),tt('أمثال'),tt('مختلط')]},get heads(){return [...Object.keys(SALFA),tt('أمثال'),tt('مختلط')]}};
+V.teams=()=>{const g=gm(S.next),t=S.teamNames||[tt('الفريق الأحمر'),tt('الفريق الأزرق')];return `${top(g.n)}<div class="panel stack">
+<h3 style="font-size:26px">${tt('قسّموا نفسكم فريقين')}</h3>
+<label>${tt('اسم الفريق الأول')}<input id="tn0" value="${esc(t[0])}" maxlength="18"></label>
+<label>${tt('اسم الفريق الثاني')}<input id="tn1" value="${esc(t[1])}" maxlength="18"></label>
+${CATS[g.id]?`<label>${tt('الفئة')}<select id="wc">${CATS[g.id].map(c=>`<option>${c}</option>`).join('')}</select></label>`:''}
+${g.times?`<label>${tt('وقت كل دور')}<select id="tm">${g.times.map(s=>`<option value="${s}">${s} ${tt('ثانية')}</option>`).join('')}</select></label>`:''}
+<button class="btn w g" data-a="goTeams">${tt('يلا نبدي')}</button></div>`};
+
+/* ================= Mafia ================= */
+const ROLES={get mafia(){return [tt('مافيا'),'var(--red)',tt('كل ليلة تتفق ويا جماعتك على واحد تطلّعونه. بالنهار مثّل إنك بريء.')]},get doc(){return [tt('الطبيب'),'var(--teal)',tt('كل ليلة تأشّر على واحد تحميه من المافيا — تكدر تحمي نفسك.')]},get det(){return [tt('المحقق'),'var(--blue)',tt('كل ليلة تأشّر على واحد، والراوي يكلك إذا مافيا لو لا.')]},get cit(){return [tt('مواطن'),'var(--purple)',tt('ما عندك قدرة خاصة. ركّز بالنقاش واكشف المافيا بالتصويت.')]},
+get killer(){return [tt('القاتل'),'var(--red)',tt('تطلّع الناس بغمزة — اغمز بسرعة وبدون ما يلاحظك المحقق.')]},get wdet(){return [tt('المحقق'),'var(--blue)',tt('اكشف نفسك للكل هسه! راقب العيون وعندك اتهامين بس.')]},get wcit(){return [tt('مواطن'),'var(--purple)',tt('إذا أحد غمزلك: عدّ لـ 5 بقلبك وبعدين موت بطريقة درامية.')]}};
+V.mafia=()=>{const g=S.g;
+if(g.phase==='reveal'){const p=g.pl[g.i];
+ if(!g.show)return passView(tt('المافيا'),g.i,g.pl.length,p.n,tt('اكشف دوري'),'rShow');
+ const r=ROLES[p.r],mates=p.r==='mafia'?g.pl.filter(x=>x.r==='mafia'&&x!==p).map(x=>x.n):[];
+ return `${top(tt('المافيا'))}<div class="big"><div class="role" style="background:${r[1]}"><p>${esc(p.n)}${tt('، إنت')}</p><h2>${r[0]}</h2><p>${r[2]}</p>${mates.length?`<p><b>${tt('جماعتك:')} ${mates.map(esc).join(tt('، '))}</b></p>`:''}</div><button class="btn" data-a="rNext">${tt('حفظت دوري — خبّي')}</button></div>`}
+if(g.phase==='narrIntro')return `${top(tt('المافيا'))}<div class="big"><h2>${tt('الكل شاف دوره')}</h2><p>${tt('هسه سلّموا الجوال للراوي — هو يدير اللعبة ويشوف كل الأدوار.')}</p><button class="btn b" data-a="mNarr">${tt('أنا الراوي')}</button></div>`;
+const alive=g.pl.filter(p=>p.alive),m=alive.filter(p=>p.r==='mafia').length,o=alive.length-m;
+const win=m===0?tt('المواطنين فازوا! المافيا كلها طلعت'):m>=o?tt('المافيا فازت!'):'';
+return `${top(tt('المافيا — الراوي'))}<div class="stack">${win?winBox(win):''}
+<div class="panel"><h3 style="font-size:26px">${tt('الليلة')} ${g.night}</h3><ol class="steps"><li>${tt('الكل يغمّض عيونه.')}</li><li>${tt('المافيا يفتحون ويتفقون بالإشارة على ضحية، وبعدين يغمّضون.')}</li><li>${tt('الطبيب يفتح ويأشّر على واحد يحميه، ويغمّض.')}</li>${g.pl.some(p=>p.r==='det')?`<li>${tt('المحقق يفتح ويأشّر على واحد — إذا مافيا أشّر له إبهام فوك، وإذا لا إبهام جوّه.')}</li>`:''}<li>${tt('الكل يفتح — أعلن منو طلع (إلا إذا الطبيب حماه).')}</li><li>${tt('النهار: نقاش وتصويت، واللي ياخذ أكثر أصوات يطلع.')}</li></ol></div>
+<div class="panel"><h3 style="font-size:26px">${tt('اللاعبين')} <span class="mut" style="font-size:17px">${tt('· باقي')} ${m} ${tt('مافيا و')} ${o} ${tt('غيرهم')}</span></h3>
+${g.pl.map((p,i)=>`<div class="mrow ${p.alive?'':'dead'}"><span class="nm"><b>${esc(p.n)}</b><span class="tag" style="background:${ROLES[p.r][1]}">${ROLES[p.r][0]}</span></span><button class="btn sm ${p.alive?'r':'ghost'}" data-a="kill" data-v="${i}">${p.alive?tt('طلّعه'):tt('رجّعه')}</button></div>`).join('')}</div>
+<div class="row"><button class="btn b" data-a="mNight">${tt('الليلة الجاية')}</button><button class="btn ghost" data-a="go" data-v="mafia">${tt('لعبة جديدة')}</button></div></div>`};
+
+/* ================= Wink ================= */
+V.wink=()=>{const g=S.g;
+if(g.phase==='reveal'){const p=g.pl[g.i];
+ if(!g.show)return passView(tt('غمزة'),g.i,g.pl.length,p.n,tt('اكشف دوري'),'rShow');
+ const r=ROLES[p.r];return `${top(tt('غمزة'))}<div class="big"><div class="role" style="background:${r[1]}"><p>${esc(p.n)}${tt('، إنت')}</p><h2>${r[0]}</h2><p>${r[2]}</p></div><button class="btn" data-a="rNext">${tt('حفظت دوري — خبّي')}</button></div>`}
+const k=g.pl.find(p=>p.r==='killer'),d=g.pl.find(p=>p.r==='wdet'),alive=g.pl.filter(p=>p.alive&&p.r!=='killer');
+return `${top(tt('غمزة'))}<div class="stack">${!g.showRoles&&alive.length<=1?winBox(tt('القاتل طلّع الكل!')):''}
+<div class="panel"><h3 style="font-size:26px">${tt('القوانين')}</h3><ol class="steps"><li>${tt('المحقق (')}${esc(d.n)}${tt(') يكعد بالنص ويراقب.')}</li><li>${tt('القاتل يغمز لأي واحد بسرّية.')}</li><li>${tt('اللي ينغمزله يعدّ لـ 5 بقلبه، وبعدين يموت بطريقة درامية ويطلع.')}</li><li>${tt('المحقق عنده اتهامين بس — إذا لكاه فاز، وإذا القاتل طلّع الكل فاز القاتل.')}</li></ol></div>
+<div class="panel"><h3 style="font-size:26px">${tt('منو باقي؟')}</h3>${g.pl.map((p,i)=>p.r==='wdet'?'':`<div class="mrow ${p.alive?'':'dead'}"><span class="nm"><b>${esc(p.n)}</b>${g.showRoles?`<span class="tag" style="background:${ROLES[p.r][1]}">${ROLES[p.r][0]}</span>`:''}</span><button class="btn sm ${p.alive?'r':'ghost'}" data-a="kill" data-v="${i}">${p.alive?tt('مات'):tt('رجّعه')}</button></div>`).join('')}</div>
+${g.showRoles?winBox(`${tt('القاتل كان')} ${esc(k.n)}`):`<button class="btn w r" data-a="wReveal">${tt('اكشف القاتل')}</button>`}
+<button class="btn w ghost" data-a="go" data-v="wink">${tt('لعبة جديدة')}</button></div>`};
+
+/* ================= Salfa + Spy ================= */
+V.salfa=()=>{const g=S.g,spy=g.id==='spy',name=spy?tt('الجاسوس'):tt('برا السالفة'),sc=S.sc[g.id]||{},outName=S.players[g.out];
+const board=`<div class="score">${S.players.map(p=>`<div>${esc(p)}<b>${sc[p]||0}</b></div>`).join('')}</div>`;
+if(g.phase==='cat')return `${top(name)}<div class="stack"><div class="panel stack"><h3 style="font-size:26px">${tt('اختاروا الفئة')} <span dir="ltr" style="font-size:18px">· Pick a category</span></h3><div class="opts">${Object.keys(SALFA).map(c=>`<button class="btn ghost" data-a="sCat" data-v="${esc(c)}"><span>${esc(c)}<small class="lat" dir="ltr">${esc(EN[c]||'')}</small></span></button>`).join('')}<button class="btn" data-a="sCat" data-v=""><span>${tt('عشوائي')}<small class="lat" dir="ltr">Random</small></span></button></div></div><h3 style="font-size:24px">${tt('النقاط')}</h3>${board}</div>`;
+if(g.phase==='reveal'){const p=S.players[g.i];
+ if(!g.show)return passView(name,g.i,S.players.length,p,spy?tt('شوف المكان'):tt('شوف السالفة · See word'),'sShow',spy?'':tt(' · الفئة: ')+esc(g.cat)+' ('+esc(EN[g.cat]||'')+')',!spy);
+ const out=spy&&g.i===g.out,w=(!spy&&g.i===g.out)?g.oword:g.word;
+ return `${top(name)}<div class="big"><div class="role" style="background:${out?'var(--red)':'var(--teal)'};color:${out?'#fff':'#16141a'}">${out?(spy?`<h2>${tt('إنت الجاسوس!')}</h2><p>${tt('ما تعرف المكان. اسمع أسئلتهم وحاول تعرفه — وإذا انكشفت عندك فرصة تخمّن.')}</p>`:`<h2>${tt('إنت برا السالفة!')}</h2><p>${tt('ما تعرف الكلمة. اسمع زين، جاوب بذكاء، وحاول تعرفها قبل لا يكشفوك.')}</p>`):`<p>${spy?tt('المكان هو'):`${tt('السالفة هي ·')} <span dir="ltr">Your word is</span>`}</p><div class="word">${esc(w)}</div>${lat(w)}${spy?'':enL(w)}<p>${spy?tt('جاوب بشي يثبت إنك تعرف المكان — بس لا تفضحه للجاسوس.'):tt('واحد منكم عنده كلمة ثانية وما يدري! لا تكون واضح هواية حتى ما يكشف الكلمة.')}</p>${spy?'':'<p dir="ltr" style="font-size:14px;margin:0">One of you has a different word and doesn\'t know it! Don\'t make yours too obvious.</p>'}`}</div><button class="btn" data-a="sNext">${spy?tt('خبّي وسلّم'):tt('خبّي وسلّم · Hide & pass')}</button></div>`}
+if(g.phase==='ask')return `${top(name)}<div class="stack"><div class="panel stack"><h3 style="font-size:26px">${tt('جولة الأسئلة')}</h3><p>${tt('كل واحد يسأل اللي جنبه سؤال')} ${spy?tt('عن المكان'):tt('عن السالفة')} ${tt('بدون ما يفضحها:')}</p>${spy?'':'<p dir="ltr" style="margin:0;font-size:15px">Each player asks the next one a question about the word — without giving it away:</p>'}${g.pairs.map(([a,b])=>`<div class="mrow"><b>${esc(a)}</b><span class="mut">${spy?tt('يسأل'):tt('يسأل · asks')}</span><b>${esc(b)}</b></div>`).join('')}<button class="btn ghost" data-a="sPairs">${tt('أسئلة جديدة')}</button></div>${spy?`<details><summary>${tt('كل الأماكن الممكنة')}</summary><p>${LOC.map(esc).join(' · ')}</p></details>`:''}<button class="btn w r" data-a="sVote">${spy?tt('خلصنا — نصوّت'):tt('خلصنا — نصوّت · Vote')}</button></div>`;
+if(g.phase==='vote')return `${top(name)}<div class="panel stack"><h3 style="font-size:26px">${tt('منو')} ${spy?tt('الجاسوس'):tt('برا السالفة')}${tt('؟')}</h3>${spy?'':'<p dir="ltr" style="margin:0;font-weight:800">Who has the different word?</p>'}<p class="mut">${tt('صوّتوا بالإشارة، واللي ياخذ أكثر أصوات اختاروه:')}</p><div class="opts">${S.players.map((p,i)=>`<button class="btn ghost" data-a="sAcc" data-v="${i}">${esc(p)}</button>`).join('')}</div></div>`;
+if(g.phase==='guess')return `${top(name)}<div class="panel stack"><h3 style="font-size:26px">${tt('كشفتوه!')} ${esc(outName)} ${tt('كان')} ${spy?tt('الجاسوس'):tt('برا السالفة')}</h3>${spy?'':`<p style="margin:0">${tt('كلمته كانت')} <b>${esc(g.oword)}</b> ${tt('— بس الكلمة الصح غيرها!')}</p><p dir="ltr" style="margin:0">Caught! Their word was <b>${esc(EN[g.oword]||TR[g.oword]||g.oword)}</b>. Now guess the real word:</p>`}<p>${tt('بس عنده فرصة أخيرة:')} ${esc(outName)}${tt('،')} ${spy?tt('شنو المكان'):tt('شنو السالفة')}${tt('؟')}</p><div class="opts">${g.opts.map(o=>`<button class="btn ghost" data-a="sGuess" data-v="${esc(o)}"><span>${esc(o)}${latI(o)}${spy?'':enI(o)}</span></button>`).join('')}</div></div>`;
+return `${top(name)}<div class="stack"><div class="panel" style="text-align:center;background:var(--yellow);color:#16141a"><h2 style="font-size:34px">${esc(g.msg)}</h2>${!spy&&g.msgEn?`<p dir="ltr" style="margin:4px 0;font-weight:800">${esc(g.msgEn)}</p>`:''}<p>${spy?tt('المكان'):tt('السالفة')} ${tt('كان')} <b>${esc(g.word)}</b> ${(x=>x&&x!==g.word?`<span dir="ltr">(${esc(x)})</span>`:'')(spy?TR[g.word]:EN[g.word]||TR[g.word])} · ${spy?tt('الجاسوس'):tt('اللي برا')}: <b>${esc(outName)}</b>${spy?'':` ${tt('(كلمته:')} <b>${esc(g.oword)}</b>)`}</p></div>${board}<button class="btn w g" data-a="sNew">${spy?tt('جولة جديدة'):tt('جولة جديدة · New round')}</button></div>`};
+
+/* ================= Team cards: wala / qool / heads ================= */
+V.cards=()=>{const g=S.g,name=gm(g.id).n,tm=g.teams[g.t];
+const how={wala:tt('واحد منكم ياخذ الجوال ويمثّل بدون ولا كلمة'),qool:tt('واحد منكم ياخذ الجوال ويوصّف الكلمة بدون الكلمات الممنوعة'),heads:tt('واحد منكم يحط الجوال على جبهته والشاشة لربعه — هم يوصفون وهو يخمّن. إذا عرفها يضغط يمين الشاشة، وللتخطي يسارها')}[g.id];
+if(g.phase==='ready')return `${top(name)}<div class="stack">${scoreBoard(g.teams,g.t)}<div class="big"><h2>${tt('دور')} ${esc(tm.n)}</h2><p>${how} ${tt('— عندكم')} ${g.time} ${tt('ثانية.')}</p><button class="btn g" data-a="cStart">${tt('ابدأ الوقت')}</button></div><button class="btn ghost w" data-a="cEnd">${tt('انهي اللعبة')}</button></div>`;
+if(g.phase==='play'){const c=g.deck[g.di%g.deck.length],w=g.id==='qool'?c[0]:c;
+ if(g.id==='heads')return `<div class="big" style="min-height:90vh"><div id="tmr" class="timer">${g.time}</div><div class="hz"><button class="zone ok" data-a="cOk">${tt('صح')}</button><div class="role" style="background:var(--lime)"><div class="word">${esc(w)}</div>${lat(w)}</div><button class="zone sk" data-a="cSkip">${tt('تخطّي')}</button></div><div class="row" style="align-items:center;justify-content:center"><span class="mut">${tt('هالدور:')} ${g.got} ${tt('صح')}</span><button class="btn ghost sm" data-a="home">${tt('الرئيسية')}</button></div></div>`;
+ return `${top(tm.n)}<div class="big"><div id="tmr" class="timer">${g.time}</div><div class="role" style="background:${gm(g.id).c};${g.id==='wala'?'color:#16141a':''}"><div class="word">${esc(w)}</div>${lat(w)}${g.id==='qool'?`<p style="margin:14px 0 6px">${tt('ممنوع تكول:')}</p><div class="forb">${c[1].map(f=>`<span>${esc(f)}${latI(f)}</span>`).join('')}</div>`:''}</div><div class="row" style="justify-content:center"><button class="btn g" style="min-width:130px" data-a="cOk">${tt('صح')}</button><button class="btn ghost" style="min-width:130px" data-a="cSkip">${tt('تخطّي')}</button></div><p class="mut">${tt('هالدور:')} ${g.got} ${tt('صح')}</p></div>`}
+if(g.phase==='over'){const [a,b]=g.teams;return `${top(name)}<div class="stack">${winBox(a.sc===b.sc?tt('تعادل!'):`${tt('فاز')} ${esc((a.sc>b.sc?a:b).n)}!`)}${scoreBoard(g.teams,-1)}<button class="btn w g" data-a="cAgain">${tt('نلعب مرة ثانية')}</button></div>`}
+return `${top(name)}<div class="stack"><div class="big"><h2>${tt('خلص الوقت!')}</h2><p>${esc(tm.n)} ${tt('جاب')} ${g.got} ${tt('صح.')}</p></div>${scoreBoard(g.teams,-1)}<button class="btn w g" data-a="cTurn">${tt('دور الفريق الثاني')}</button></div>`};
+
+/* ================= Top 10 ================= */
+V.top10=()=>{const g=S.g,[title,ans]=g.topics[g.ti%g.topics.length];
+return `${top(tt('توب ١٠'))}<div class="stack">${scoreBoard(g.teams,g.t)}
+<div class="panel stack"><p class="mut" style="margin:0">${tt('الموضوع')}</p><h2 style="font-size:38px">${esc(title)}</h2>
+<div class="board">${ans.map((a,i)=>{const r=g.rev[i];return `<div class="slot ${r!=null?'open t'+r:''}"><i>${i+1}</i>${r!=null?`<span>${esc(a)}${latI(a)}</span>`:''}</div>`}).join('')}</div>
+<p style="margin:0">${tt('الدور على')} <b>${esc(g.teams[g.t].n)}</b> ${tt('· الغلطات:')} ${'✕'.repeat(g.strikes)||tt('ماكو')} <span class="mut">${tt('(3 غلطات وينتقل الدور)')}</span></p>
+<div class="row"><button class="btn r" data-a="tWrong">${tt('جواب غلط')}</button><button class="btn ghost" data-a="tSwitch">${tt('بدّل الدور')}</button></div></div>
+<details><summary>${tt('للمقدّم بس — اضغط على الجواب إذا أحد كاله')}</summary><div class="opts" style="margin-top:12px">${ans.map((a,i)=>g.rev[i]!=null?'':`<button class="btn ghost" data-a="tHit" data-v="${i}"><span>${esc(a)}${latI(a)}</span></button>`).join('')}</div><button class="btn w" style="margin-top:12px" data-a="tAll">${tt('اكشف الباقي')}</button></details>
+<button class="btn w g" data-a="tNext">${tt('موضوع جديد')}</button></div>`};
+
+/* ================= Name 5 ================= */
+V.name5=()=>{const g=S.g,tm=g.teams[g.t],topic=g.topics[g.ti%g.topics.length];
+if(g.phase==='ready')return `${top(tt('سمّي ٥'))}<div class="stack">${scoreBoard(g.teams,g.t)}<div class="big"><h2>${tt('دور')} ${esc(tm.n)}</h2><p>${tt('من تضغط يطلع الموضوع ويبدي الوقت (')}${g.time} ${tt('ثواني). لازم تكولون 5 أشياء منه قبل ما يخلص!')}</p><button class="btn g" data-a="nStart">${tt('طلّع الموضوع')}</button></div></div>`;
+if(g.phase==='play')return `${top(tm.n)}<div class="big"><div id="tmr" class="timer">${g.time}</div><p style="margin:0">${tt('سمّي 5…')}</p><div class="word">${esc(topic)}</div><button class="btn g" data-a="nDone">${tt('جابوا الخمسة!')}</button></div>`;
+return `${top(tt('سمّي ٥'))}<div class="stack"><div class="big"><h2>${esc(tm.n)} ${tt('جابوا 5 أشياء صح؟')}</h2><p class="mut">${esc(topic)}</p><div class="row" style="justify-content:center"><button class="btn g" data-a="nJudge" data-v="1">${tt('إي (+1)')}</button><button class="btn r" data-a="nJudge" data-v="0">${tt('لا')}</button></div></div>${scoreBoard(g.teams,-1)}</div>`};
+
+/* ================= Wavelength ================= */
+const scale=(t,gs)=>`<div class="scale">${Array.from({length:10},(_,i)=>`<span class="${t===i+1?'t':''} ${gs===i+1?'g':''}">${i+1}</span>`).join('')}</div>`;
+V.wave=()=>{const g=S.g,tm=g.teams[g.t],[a,b]=g.spec;
+const head=`<div class="spec"><span>1 = ${esc(a)}</span><span>10 = ${esc(b)}</span></div>`;
+if(g.phase==='clue')return `${top(tt('الموجة'))}<div class="stack">${scoreBoard(g.teams,g.t)}<div class="panel stack"><h2 style="font-size:34px">${tt('دور')} ${esc(tm.n)}</h2><p>${tt('واحد من الفريق ياخذ الجوال ويشوف الرقم السري بسرّية، وبعدين يعطي تلميح واحد بس (كلمة أو شي) يوصل لهالرقم على المقياس.')}</p>${head}${scale()}<button class="btn w b" data-a="wPeek">${tt('أنا اللي ألمّح — شوف الرقم')}</button></div></div>`;
+if(g.phase==='peek')return `${top(tt('الموجة'))}<div class="big"><p>${tt('الرقم السري')}</p><div class="letter">${g.target}</div><div style="width:100%">${head}${scale(g.target)}</div><p class="mut">${tt('مثال: إذا المقياس «بارد ← حار» والرقم 9، تكدر تكول «شاي بالصيف»')}</p><button class="btn" data-a="wHide">${tt('حفظته — خبّي وسلّم لفريقي')}</button></div>`;
+if(g.phase==='guess')return `${top(tt('الموجة'))}<div class="panel stack"><h3 style="font-size:26px">${esc(tm.n)}${tt(': سمعتوا التلميح؟ اختاروا الرقم')}</h3>${head}${scale(0,g.guess)}<input type="range" id="wg" min="1" max="10" value="${g.guess}" aria-label="${tt('تخمين الرقم')}"><p style="text-align:center;margin:0">${tt('تخمينكم:')} <b id="wgv" style="font-size:28px">${g.guess}</b></p><button class="btn w g" data-a="wLock">${tt('ثبّت الجواب')}</button></div>`;
+const d=Math.abs(g.target-g.guess),pts=[3,2,1][d]||0;
+return `${top(tt('الموجة'))}<div class="stack">${winBox(pts?`+${pts} ${tt('لـ')} ${esc(tm.n)}`:tt('بعيدين هواية!'))}<div class="panel stack">${head}${scale(g.target,g.guess)}<p style="margin:0">${tt('الرقم كان')} <b>${g.target}</b> ${tt('وخمّنتوا')} <b>${g.guess}</b> ${tt('· بالضبط = 3، فرق 1 = 2، فرق 2 = 1')}</p></div>${scoreBoard(g.teams,-1)}<button class="btn w g" data-a="wNext">${tt('الدور الجاي')}</button></div>`};
+
+/* ================= Harf ================= */
+V.harf=()=>{const g=S.g;
+const cats=`<div class="chips">${[tt('اسم'),tt('حيوان'),tt('نبات'),tt('جماد'),tt('بلد')].map(c=>`<span class="chip">${c}</span>`).join('')}</div>`;
+if(g.phase==='play')return `${top(tt('حرف'))}<div class="big"><div id="tmr" class="timer">${g.time}</div><div class="letter">${g.letter}</div>${cats}<p>${tt('كل فريق يكتب على ورقة كلمة لكل خانة تبدي بهالحرف!')}</p><button class="btn r" data-a="hStop">${tt('ستوب!')}</button></div>`;
+return `${top(tt('حرف'))}<div class="stack">${scoreBoard(g.teams,-1)}<div class="big" style="min-height:0">${g.letter?`<div class="letter">${g.letter}</div>${cats}`:`<p>${tt('جهّزوا ورقة وقلم لكل فريق، واكتبوا: اسم، حيوان، نبات، جماد، بلد.')}</p>`}</div>
+${g.letter?`<div class="panel stack"><h3 style="font-size:24px">${tt('صححوا الأوراق')}</h3><p class="mut note">${tt('كل جواب صح = 10، وإذا الفريقين نفس الجواب = 5 لكل واحد.')}</p>${g.teams.map((t,i)=>`<div class="mrow"><b>${esc(t.n)}</b><span class="row"><button class="btn sm g" data-a="hPts" data-v="${i},10">+10</button><button class="btn sm" data-a="hPts" data-v="${i},5">+5</button><button class="btn sm ghost" data-a="hPts" data-v="${i},-5">−5</button></span></div>`).join('')}</div>`:''}
+<button class="btn w b" data-a="hNew">${g.letter?tt('حرف جديد'):tt('طلّع الحرف')}</button></div>`};
+
+/* ================= Emoji ================= */
+V.emoji=()=>{const g=S.g,[e,ans,cat]=g.list[g.i%g.list.length];
+return `${top(tt('خمّن الإيموجي'))}<div class="stack">${scoreBoard(g.teams,-1)}<div class="panel big" style="min-height:0"><p class="mut" style="margin:0">${tt('لغز')} ${g.i+1} ${tt('· الفئة:')} ${esc(cat)}</p><div class="emo" dir="ltr">${e}</div>${g.show?`<p style="margin:0">${tt('الجواب:')} <b class="hl">${esc(ans)}</b></p>${latI(ans)}`:`<button class="btn ghost" data-a="eShow">${tt('اظهر الجواب')}</button>`}</div>
+<p class="mut note" style="text-align:center;margin:0">${tt('أول فريق يكول الجواب الصح ياخذ النقطة:')}</p>
+<div class="opts">${g.teams.map((t,i)=>`<button class="btn ${i?'b':''}" data-a="ePt" data-v="${i}">+1 ${esc(t.n)}</button>`).join('')}</div><button class="btn w ghost" data-a="eNext">${tt('تخطّي')}</button></div>`};
+
+/* ================= Jaras ================= */
+V.jarasSetup=()=>`${top(tt('الجرس'))}<div class="panel stack"><h3 style="font-size:26px">${tt('منو يتنافس؟')}</h3><p class="mut">${tt('2 إلى 4 لاعبين أو فرق، وواحد يكون المقدّم ويقرا الأسئلة.')}</p>${[0,1,2,3].map(i=>`<input id="j${i}" placeholder="${i<2?tt('لاعب ')+(i+1):tt('لاعب ')+(i+1)+tt(' (اختياري)')}" maxlength="14" value="${esc((S.jn||[])[i]||'')}">`).join('')}<button class="btn w g" data-a="jGo">${tt('يلا نبدي')}</button></div>`;
+const BZC=['var(--red)','var(--blue)','var(--teal)','var(--purple)'];
+V.jaras=()=>{const g=S.g,q=g.qs[g.qi%g.qs.length];
+return `${top(tt('الجرس'))}<div class="stack">${scoreBoard(g.pl,g.buzz??-1)}
+<div class="panel stack"><p class="mut" style="margin:0">${tt('سؤال')} ${g.qi+1} ${tt('· المقدّم يقرا')}</p><h2 style="font-size:32px">${esc(q[0])}</h2>${g.showA?`<p style="margin:0">${tt('الجواب:')} <b class="hl">${esc(q[1])}</b></p>`:`<button class="btn ghost" data-a="jShow">${tt('اظهر الجواب للمقدّم')}</button>`}</div>
+<div class="buzz">${g.pl.map((p,i)=>`<button class="bz ${g.buzz===i?'hit':''} ${g.out.includes(i)?'out':''}" style="background:${BZC[i]}" data-a="buzz" data-v="${i}">${esc(p.n)}</button>`).join('')}</div>
+${g.buzz!=null?`<div class="panel stack" style="text-align:center"><h3 style="font-size:28px">${esc(g.pl[g.buzz].n)} ${tt('ضغط أول!')}</h3><div class="row" style="justify-content:center"><button class="btn g" data-a="jOk">${tt('صح')}</button><button class="btn r" data-a="jNo">${tt('غلط')}</button></div></div>`:''}
+<button class="btn ghost w" data-a="jNext">${tt('سؤال جديد')}</button></div>`};
+
+/* ================= Akthar ================= */
+V.akthar=()=>{const g=S.g;
+return `${top(tt('مين الأكثر؟'))}<div class="big"><p class="mut">${tt('سؤال')} ${g.i+1}</p><p style="font-size:22px;margin:0">${tt('مين أكثر واحد بينكم…')}</p><div class="word" style="font-size:clamp(30px,9vw,52px)">${esc(g.list[g.i%g.list.length])}${tt('؟')}</div>
+<div class="timer">${g.cd||''}</div>
+${g.cd?'':`<div class="row" style="justify-content:center"><button class="btn b" data-a="aCount">${tt('عدّ 3، 2، 1')}</button><button class="btn ghost" data-a="aNext">${tt('اللي بعده')}</button></div>`}
+<p class="mut note">${tt('على العدّ الكل يأشّر على واحد مرة وحدة — واللي تتجمع عليه الأصابع يشرح ليش!')}</p></div>`};
+
+/* ================= WYR ================= */
+V.wyr=()=>{const g=S.g,[a,b]=g.list[g.i%g.list.length];
+return `${top(tt('هل تفضّل؟'))}<div class="big"><p class="mut">${tt('سؤال')} ${g.i+1}</p><h2 style="font-size:32px">${tt('هل تفضّل…')}</h2>
+<button class="choice ${g.ch===0?'on':''}" style="background:var(--teal)" data-a="yPick" data-v="0">${esc(a)}</button><div class="or">${tt('لو')}</div><button class="choice ${g.ch===1?'on':''}" style="background:var(--orange)" data-a="yPick" data-v="1">${esc(b)}</button>
+<p class="mut note">${tt('كل واحد يرفع إيده على اختياره — والأقلية تدافع عن نفسها!')}</p><button class="btn b" data-a="yNext">${tt('اللي بعده')}</button></div>`};
+
+/* ================= Truth or dare ================= */
+V.tod=()=>{const g=S.g,p=S.players[g.p];
+if(g.phase==='spin')return `${top(tt('صراحة وجرأة'))}<div class="big"><h2>${tt('منو عليه الدور؟')}</h2><button class="btn b" data-a="dSpin">${tt('دوّر')}</button></div>`;
+if(g.phase==='pick')return `${top(tt('صراحة وجرأة'))}<div class="big"><p class="mut">${tt('الدور على')}</p><h2>${esc(p)}</h2><div class="opts" style="width:100%;max-width:420px"><button class="choice" style="background:var(--sky)" data-a="dPick" data-v="t">${tt('صراحة')}</button><button class="choice" style="background:var(--coral)" data-a="dPick" data-v="d">${tt('جرأة')}</button></div></div>`;
+return `${top(tt('صراحة وجرأة'))}<div class="big"><p class="mut">${esc(p)} · ${g.type==='t'?tt('صراحة'):tt('جرأة')}</p><div class="role" style="background:${g.type==='t'?'var(--sky)':'var(--coral)'};color:#16141a"><div class="word" style="font-size:clamp(26px,7vw,40px)">${esc(g.card)}</div></div><div class="row" style="justify-content:center"><button class="btn ghost" data-a="dPick" data-v="${g.type}">${tt('بطاقة ثانية')}</button><button class="btn b" data-a="dSpinGo">${tt('اللي بعده')}</button></div></div>`};
+
+/* ================= Who am I ================= */
+V.whoami=()=>{const g=S.g,[cat,w]=g.list[g.i%g.list.length];
+if(g.phase==='hide')return `${top(tt('مين أنا؟'))}<div class="big"><h2>${tt('اللي يخمّن لا يشوف الشاشة!')}</h2><p>${tt('سلّموا الجوال لواحد ثاني يمسك السر. اللي يخمّن يسأل أسئلة جوابها نعم أو لا بس — عنده 20 سؤال.')}</p><button class="btn b" data-a="wiShow">${tt('شوف السر')}</button></div>`;
+if(g.phase==='ask')return `${top(tt('مين أنا؟'))}<div class="big"><p class="mut">${tt('الفئة (تكدرون تكولوها):')} ${esc(cat)}</p><div class="role" style="background:var(--orange);color:#16141a"><div class="word">${esc(w)}</div>${lat(w)}</div><div class="timer">${g.q}<span style="font-size:28px"> / 20</span></div><div class="row" style="justify-content:center"><button class="btn" data-a="wiQ">${tt('+ سؤال')}</button><button class="btn g" data-a="wiEnd" data-v="1">${tt('عرفها!')}</button><button class="btn r" data-a="wiEnd" data-v="0">${tt('استسلم')}</button></div></div>`;
+return `${top(tt('مين أنا؟'))}<div class="big">${winBox(g.won?`${tt('عرفها بـ')} ${g.q} ${tt('سؤال!')}`:tt('ما عرفها!'))}<p>${tt('السر كان')} <b>${esc(w)}</b>${latI(w)}</p><button class="btn b" data-a="wiNext">${tt('اللي بعده')}</button></div>`};
+
+/* ================= Draw & pass ================= */
+V.draw=()=>{const g=S.g,n=g.order.length,last=g.chain[g.chain.length-1],p=g.order[g.k];
+if(g.phase==='show')return `${top(tt('ارسم ومرّر'))}<div class="stack"><h3 style="font-size:28px">${tt('شوفوا شلون تغيّرت!')}</h3><div class="chain">${g.chain.map((c,i)=>`<div><p class="mut" style="margin:0 0 4px">${i?esc(c.by)+(c.t==='img'?tt(' رسم:'):tt(' خمّن:')):tt('الكلمة الأصلية:')}</p>${c.t==='img'?`<img src="${c.v}" alt="${tt('رسمة')} ${esc(c.by)}">`:`<div class="txt">${esc(c.v)}</div>`}</div>`).join('')}</div><button class="btn w g" data-a="go" data-v="draw">${tt('جولة جديدة')}</button></div>`;
+const isDraw=last.t==='txt';
+if(g.phase==='pass')return passView(tt('ارسم ومرّر'),g.k,n,p,isDraw?tt('جاهز أرسم'):tt('جاهز أخمّن'),'drGo',' · '+(isDraw?tt('دورك ترسم'):tt('دورك تخمّن الرسمة')));
+if(isDraw)return `${top(tt('ارسم ومرّر'))}<div class="stack"><p style="margin:0">${esc(p)}${tt('، ارسم:')} <b class="hl" style="font-size:22px">${esc(last.v)}</b>${latI(last.v)} <span class="mut note">${tt('(بدون كتابة!)')}</span></p><canvas id="cv"></canvas><div class="pens">${['#16141a','#ef4135','#3f6df2','#1fbf9c','#ffc933'].map(c=>`<button class="pen ${pen===c?'on':''}" style="background:${c}" data-a="pen" data-v="${c}" aria-label="${tt('لون')}"></button>`).join('')}<button class="pen ${pen==='#ffffff'?'on':''}" style="background:#fff" data-a="pen" data-v="#ffffff" aria-label="${tt('ممحاة')}"></button><button class="btn sm ghost" data-a="drClear">${tt('امسح الكل')}</button></div><button class="btn w g" data-a="drDone">${tt('خلصت الرسمة')}</button></div>`;
+return `${top(tt('ارسم ومرّر'))}<div class="stack"><p style="margin:0">${esc(p)}${tt('، شنو هاي الرسمة؟')}</p><div class="chain"><img src="${last.v}" alt="${tt('الرسمة')}"></div><form id="dgf" class="stack"><input id="dg" placeholder="${tt('اكتب تخمينك')}" maxlength="30" autocomplete="off"><button class="btn w g">${tt('ثبّت التخمين')}</button></form></div>`};
+
+function initCanvas(){const c=document.getElementById('cv');if(!c)return;const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;
+ const x=c.getContext('2d');x.scale(d,d);x.fillStyle='#fff';x.fillRect(0,0,r.width,r.height);x.lineCap=x.lineJoin='round';
+ let dr=false,lp;const pos=e=>{const b=c.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+ const w=()=>pen==='#ffffff'?22:4;
+ c.onpointerdown=e=>{dr=true;lp=pos(e);try{c.setPointerCapture(e.pointerId)}catch(_){}x.fillStyle=pen;x.beginPath();x.arc(lp[0],lp[1],w()/2,0,7);x.fill()};
+ c.onpointermove=e=>{if(!dr)return;const q=pos(e);x.strokeStyle=pen;x.lineWidth=w();x.beginPath();x.moveTo(lp[0],lp[1]);x.lineTo(q[0],q[1]);x.stroke();lp=q};
+ c.onpointerup=c.onpointercancel=()=>{dr=false}}
+
+/* ================= Render ================= */
+const VIEW={wala:'cards',qool:'cards',heads:'cards',spy:'salfa'};
+function render(){
+ const v=S.s==='game'?V[VIEW[S.g.id]||S.g.id]:V[S.s];
+ app.innerHTML=v();
+ const key=S.s+(S.g?.id||'')+(S.g?.phase||'')+(S.g?.i??'')+(S.g?.k??'');
+ if(key!==lastS){scrollTo(0,0);lastS=key}
+ if(S.g?.id==='draw')initCanvas();
+}
+const setG=g=>{S.g=g;S.s='game';render()};
+const pairs=()=>{const o=shuf(S.players);return o.map((p,i)=>[p,o[(i+1)%o.length]])};
+const revealGame=(id,roles)=>setG({id,phase:'reveal',i:0,show:false,night:1,pl:S.players.map((p,i)=>({n:p,r:roles[i],alive:true}))});
+
+function startGame(id){
+ const g=gm(id),n=S.players.length;
+ if(id==='mafia'){const mc=n>=10?3:n>=7?2:1;let r=Array(mc).fill('mafia').concat('doc');if(n>=6)r.push('det');while(r.length<n)r.push('cit');return revealGame(id,shuf(r))}
+ if(id==='wink'){let r=['killer','wdet'];while(r.length<n)r.push('wcit');return revealGame(id,shuf(r))}
+ if(id==='salfa')return setG({id,phase:'cat'});
+ if(id==='spy'){const word=pick(LOC);return setG({id,phase:'reveal',word,out:Math.random()*n|0,i:0,show:false,pairs:pairs()})}
+ if(id==='akthar')return setG({id,list:shuf(MOST),i:0,cd:0});
+ if(id==='wyr')return setG({id,list:shuf(WYR),i:0,ch:null});
+ if(id==='tod')return setG({id,phase:'spin',p:0,last:-1});
+ if(id==='whoami')return setG({id,list:shuf(WHOLIST),i:0,phase:'hide',q:0});
+ if(id==='draw')return setG({id,order:shuf(S.players),k:0,phase:'pass',chain:[{t:'txt',v:pick(DRAWWORDS),by:''}]});
+ if(id==='jaras'){S.s='jarasSetup';return render()}
+ if(g.teams){S.s='teams';return render()}
+}
+const deckFor=(id,cat)=>{
+ if(id==='qool')return shuf(TABOO);
+ if(id==='wala')return shuf(cat===tt('أمثال')?PROVERBS:cat===tt('مختلط')?[...CHARADES,...PROVERBS]:CHARADES);
+ return shuf(SALFA[cat]||(cat===tt('أمثال')?PROVERBS:[...Object.values(SALFA).flat(),...CHARADES]))};
+
+/* ================= Actions ================= */
+const A={
+lang(v){setLang(v);S.lang=LANG;S.teamNames=null;S.g=null;try{localStorage.setItem('estraha-lang',LANG)}catch(e){}render()},
+home(){S.s='home';S.g=null;render()},
+open(id){S.next=id;if(gm(id).pl){S.s='players';render();setTimeout(()=>document.getElementById('pin')?.focus(),50);return}startGame(id)},
+rmP(i){S.players.splice(+i,1);savePlayers();render()},
+go(v){startGame(v||S.next)},
+goTeams(){const val=i=>document.getElementById(i)?.value,n0=val('tn0').trim()||tt('الفريق الأول'),n1=val('tn1').trim()||tt('الفريق الثاني');S.teamNames=[n0,n1];
+ const teams=[{n:n0,sc:0},{n:n1,sc:0}],id=S.next,time=+(val('tm')||60);
+ if(id==='top10')return setG({id,teams,t:0,topics:shuf(TOP),ti:0,rev:{},strikes:0});
+ if(id==='name5')return setG({id,teams,t:0,time,topics:shuf(NAME5),ti:0,phase:'ready'});
+ if(id==='wave')return setG({id,teams,t:0,phase:'clue',spec:pick(SPECTRA),target:1+(Math.random()*10|0),guess:5});
+ if(id==='harf')return setG({id,teams,time,used:[],letter:'',phase:'idle'});
+ if(id==='emoji')return setG({id,teams,list:shuf(EMOJI),i:0,show:false});
+ setG({id,teams,t:0,time,phase:'ready',deck:deckFor(id,val('wc')),di:0,got:0})},
+/* reveal (mafia/wink) */
+rShow(){S.g.show=true;render()},
+rNext(){const g=S.g;g.show=false;g.i++;if(g.i>=g.pl.length)g.phase=g.id==='mafia'?'narrIntro':'run';render()},
+mNarr(){S.g.phase='narr';render()},
+kill(i){const p=S.g.pl[+i];p.alive=!p.alive;render()},
+mNight(){S.g.night++;render()},
+wReveal(){S.g.showRoles=true;render()},
+/* salfa / spy */
+sCat(c){const cat=c||pick(Object.keys(SALFA)),word=pick(SALFA[cat]);S.g={id:'salfa',phase:'reveal',cat,word,oword:pick(SALFA[pick(Object.keys(SALFA).filter(k=>k!==cat))].filter(x=>x!==word)),out:Math.random()*S.players.length|0,i:0,show:false,pairs:pairs()};render()},
+sPairs(){S.g.pairs=pairs();render()},
+sShow(){S.g.show=true;render()},
+sNext(){const g=S.g;g.show=false;g.i++;if(g.i>=S.players.length)g.phase='ask';render()},
+sVote(){S.g.phase='vote';render()},
+sAcc(i){const g=S.g,sc=S.sc[g.id]=S.sc[g.id]||{},out=S.players[g.out];
+ if(+i===g.out){g.phase='guess';g.opts=g.id==='spy'?shuf(LOC):shuf([g.word,...shuf(SALFA[g.cat].filter(w=>w!==g.word&&w!==g.oword)).slice(0,7)])}
+ else{sc[out]=(sc[out]||0)+2;g.phase='res';g.msg=`${tt('غلط!')} ${out} ${tt('فلت منكم (+2)')}`;g.msgEn=`Wrong! ${out} got away (+2)`}render()},
+sGuess(w){const g=S.g,sc=S.sc[g.id],out=S.players[g.out];
+ if(w===g.word){sc[out]=(sc[out]||0)+1;g.msg=`${out} ${tt('عرفها! (+1)')}`;g.msgEn=`${out} guessed the word! (+1)`}
+ else{S.players.forEach(p=>{if(p!==out)sc[p]=(sc[p]||0)+1});g.msg=tt('انكشف وما عرفها — الباقين +1');g.msgEn='Caught and wrong guess — everyone else +1'}
+ g.phase='res';render()},
+sNew(){if(S.g.id==='spy')return startGame('spy');S.g={id:'salfa',phase:'cat'};render()},
+/* cards */
+cStart(){const g=S.g;g.phase='play';g.got=0;g.endAt=Date.now()+g.time*1000;beep(660);render()},
+cOk(){const g=S.g;g.teams[g.t].sc++;g.got++;g.di++;beep(990,.08);render()},
+cSkip(){S.g.di++;beep(330,.06);render()},
+cTurn(){const g=S.g;g.t=1-g.t;g.phase='ready';render()},
+cEnd(){S.g.phase='over';render()},
+cAgain(){const g=S.g;g.teams.forEach(t=>t.sc=0);g.t=0;g.phase='ready';render()},
+/* top10 */
+tHit(i){const g=S.g;g.rev[i]=g.t;g.teams[g.t].sc++;beep(990,.1);render()},
+tWrong(){const g=S.g;g.strikes++;beep(220,.3);if(g.strikes>=3){g.strikes=0;g.t=1-g.t}render()},
+tSwitch(){const g=S.g;g.t=1-g.t;g.strikes=0;render()},
+tAll(){const g=S.g;g.topics[g.ti%g.topics.length][1].forEach((a,i)=>{if(g.rev[i]==null)g.rev[i]='x'});render()},
+tNext(){const g=S.g;g.ti++;g.rev={};g.strikes=0;render()},
+/* name5 */
+nStart(){const g=S.g;g.phase='play';g.endAt=Date.now()+g.time*1000;g.endTo='judge';beep(660);render()},
+nDone(){const g=S.g;g.phase='judge';g.endAt=0;render()},
+nJudge(v){const g=S.g;if(v==='1'){g.teams[g.t].sc++;beep(990,.1)}g.t=1-g.t;g.ti++;g.phase='ready';render()},
+/* wave */
+wPeek(){S.g.phase='peek';render()},
+wHide(){S.g.phase='guess';S.g.guess=5;render()},
+wLock(){const g=S.g,d=Math.abs(g.target-g.guess);g.teams[g.t].sc+=[3,2,1][d]||0;g.phase='res';beep(d<3?990:220,.2);render()},
+wNext(){const g=S.g;g.t=1-g.t;g.spec=pick(SPECTRA.filter(s=>s!==g.spec));g.target=1+(Math.random()*10|0);g.guess=5;g.phase='clue';render()},
+/* harf */
+hNew(){const g=S.g;let left=LETTERS.filter(l=>!g.used.includes(l));if(!left.length){g.used=[];left=LETTERS}g.letter=pick(left);g.used.push(g.letter);g.phase='play';g.endAt=Date.now()+g.time*1000;g.endTo='stop';beep(660);render()},
+hStop(){const g=S.g;g.phase='stop';g.endAt=0;beep(300,.5);render()},
+hPts(v){const [i,p]=v.split(',').map(Number);S.g.teams[i].sc+=p;render()},
+/* emoji */
+eShow(){S.g.show=true;render()},
+ePt(i){S.g.teams[+i].sc++;beep(990,.1);A.eNext()},
+eNext(){S.g.i++;S.g.show=false;render()},
+/* jaras */
+jGo(){const n=[0,1,2,3].map(i=>document.getElementById('j'+i).value.trim());S.jn=n;const pl=n.map((x,i)=>({n:x||(i<2?tt('لاعب ')+(i+1):''),sc:0})).filter(p=>p.n);
+ setG({id:'jaras',pl,qs:shuf(QUIZ),qi:0,buzz:null,out:[],showA:false})},
+buzz(i){const g=S.g;i=+i;if(g.buzz!=null||g.out.includes(i))return;g.buzz=i;beep(1200,.35);render()},
+jShow(){S.g.showA=true;render()},
+jOk(){const g=S.g;g.pl[g.buzz].sc++;A.jNext()},
+jNo(){const g=S.g;g.out.push(g.buzz);g.buzz=null;beep(200,.3);if(g.out.length>=g.pl.length)g.showA=true;render()},
+jNext(){const g=S.g;g.qi++;g.buzz=null;g.out=[];g.showA=false;render()},
+/* akthar */
+aCount(){const g=S.g;let n=3;g.cd=n;render();beep(600,.1);const t=setInterval(()=>{n--;if(S.g!==g){clearInterval(t);return}if(n>0){g.cd=n;beep(600,.1)}else{g.cd=tt('أشّروا!');beep(1000,.4);clearInterval(t);setTimeout(()=>{if(S.g===g){g.cd=0;render()}},2200)}render()},900)},
+aNext(){S.g.i++;S.g.cd=0;render()},
+/* wyr */
+yPick(v){S.g.ch=+v;render()},
+yNext(){S.g.i++;S.g.ch=null;render()},
+/* tod */
+dSpin(){const g=S.g,n=S.players.length;let p=Math.random()*n|0;if(n>1&&p===g.last)p=(p+1)%n;g.p=p;g.last=p;g.phase='pick';beep(700,.1);render()},
+dSpinGo(){S.g.phase='spin';render()},
+dPick(t){const g=S.g;g.type=t;const L=t==='t'?TRUTH:DARE;let c=pick(L);if(c===g.card)c=pick(L);g.card=c;g.phase='card';render()},
+/* whoami */
+wiShow(){S.g.phase='ask';S.g.q=0;render()},
+wiQ(){const g=S.g;g.q++;if(g.q>=20){g.won=false;g.phase='res';beep(220,.4)}render()},
+wiEnd(v){const g=S.g;g.won=v==='1';g.phase='res';beep(g.won?990:220,.3);render()},
+wiNext(){const g=S.g;g.i++;g.phase='hide';g.q=0;render()},
+/* draw */
+drGo(){S.g.phase='do';render()},
+pen(c,b){pen=c;document.querySelectorAll('.pen').forEach(x=>x.classList.toggle('on',x===b))},
+drClear(){initCanvas()},
+drDone(){const g=S.g,c=document.getElementById('cv');g.chain.push({t:'img',v:c.toDataURL('image/jpeg',.55),by:g.order[g.k]});drStep()}
+};
+function drStep(){const g=S.g;g.k++;g.phase=g.k>=g.order.length?'show':'pass';render()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();A[b.dataset.a]?.(b.dataset.v,b)});
+document.addEventListener('input',e=>{if(e.target.id!=='wg')return;S.g.guess=+e.target.value;const v=document.getElementById('wgv');if(v)v.textContent=e.target.value;document.querySelectorAll('.scale span').forEach((s,i)=>s.classList.toggle('g',i+1===S.g.guess))});
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='pf'){const v=document.getElementById('pin').value.trim();if(v&&!S.players.includes(v)&&S.players.length<20){S.players.push(v);savePlayers()}render();document.getElementById('pin')?.focus()}
+ if(e.target.id==='dgf'){const g=S.g,v=document.getElementById('dg').value.trim()||tt('ما عرفت!');g.chain.push({t:'txt',v,by:g.order[g.k]});drStep()}});
+
+/* timer */
+setInterval(()=>{const g=S?.g;if(!g||g.phase!=='play'||!g.endAt)return;const r=Math.max(0,Math.ceil((g.endAt-Date.now())/1000)),el=document.getElementById('tmr');
+ if(el){el.textContent=r;el.classList.toggle('low',r<=(g.time<=20?3:10))}
+ if(r<=0){g.phase=g.endTo||'end';g.endAt=0;beep(300,.6);render()}},250);
+
+/* #tr or #ar in the link decides, then the last choice, then the phone's language */
+function firstLang(){const h=location.hash.slice(1);if(h==='tr'||h==='ar')return h;let s;try{s=localStorage.getItem('estraha-lang')}catch(e){}return s||(/^tr/i.test(navigator.language||'')?'tr':'ar')}
+const start=d=>{S=d&&d.s?d:{s:'home',players:loadPlayers()};S.sc=S.sc||{};S.lang=S.lang||firstLang();setLang(S.lang);S.players=S.players||[];if(S.g?.id==='akthar')S.g.cd=0;if(S.s==='game'&&!S.g)S.s='home';render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
