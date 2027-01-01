@@ -1,11 +1,11 @@
 /* Two boards with one interface: Board2D (flat, for lessons and quick play) and Board3D (a real table, three.js).
    set({pc,flip,sel,dots,last,chk,stars,ar,capW,capB}) draws a position; onTap(square) reports touches. */
 const TABLES={
- qahwa:{t:'مقهى بغداد',x:'خشب جوز دافي',bg:'#2b1710',card:'#432619',ink:'#fdf0dd',mut:'#d3b295',acc:'#35cdbd',ai:'#06302c',L:'#e3bd88',D:'#8a4f2b',F:'#4a2614',T:'#5b2f1a',W:'#f6e3c0',B:'#3a1d12',grain:1,rough:.42,metal:0},
- rukham:{t:'مرمر',x:'أبيض وأسود، بارد ونظيف',bg:'#e8e4de',card:'#ffffff',ink:'#1d1a1a',mut:'#67605c',acc:'#b3182c',ai:'#ffffff',L:'#f4f1ec',D:'#6f6d72',F:'#2a282b',T:'#cfc8bf',W:'#fffdf8',B:'#29272b',grain:2,rough:.16,metal:0},
- dijla:{t:'ليل دجلة',x:'أزرق غامق وضو مرجاني',bg:'#08293a',card:'#0f3d54',ink:'#e9f8fc',mut:'#98c3d1',acc:'#ff8f66',ai:'#3a1204',L:'#a9d8e2',D:'#2b7089',F:'#06202e',T:'#0d3a50',W:'#f4fbff',B:'#0a2a3d',grain:0,rough:.12,metal:.15},
- butula:{t:'البطولة',x:'أخضر وكريمي مثل البطولات',bg:'#173f2e',card:'#22573f',ink:'#f8f5e2',mut:'#b3cfb9',acc:'#ffd94f',ai:'#2c2400',L:'#eeebd3',D:'#5f8f4e',F:'#20392c',T:'#1d4d38',W:'#fbf7e6',B:'#26302b',grain:0,rough:.5,metal:0},
- qasr:{t:'القصر',x:'أحمر ملوكي ومعدن لمّاع',bg:'#4d0c1a',card:'#6d1527',ink:'#fff0e8',mut:'#e3aaa8',acc:'#ffc4d1',ai:'#4d0c1a',L:'#f2cfc0',D:'#a3344a',F:'#3a0712',T:'#611020',W:'#f3d9a8',B:'#5d5a68',grain:0,rough:.24,metal:.85}};
+ qahwa:{t:tx('مقهى بغداد'),x:tx('خشب جوز دافي'),bg:'#2b1710',card:'#432619',ink:'#fdf0dd',mut:'#d3b295',acc:'#35cdbd',ai:'#06302c',L:'#e3bd88',D:'#8a4f2b',F:'#4a2614',T:'#5b2f1a',W:'#f6e3c0',B:'#3a1d12',grain:1,rough:.42,metal:0},
+ rukham:{t:tx('مرمر'),x:tx('أبيض وأسود، بارد ونظيف'),bg:'#e8e4de',card:'#ffffff',ink:'#1d1a1a',mut:'#67605c',acc:'#b3182c',ai:'#ffffff',L:'#f4f1ec',D:'#6f6d72',F:'#2a282b',T:'#cfc8bf',W:'#fffdf8',B:'#29272b',grain:2,rough:.16,metal:0},
+ dijla:{t:tx('ليل دجلة'),x:tx('أزرق غامق وضو مرجاني'),bg:'#08293a',card:'#0f3d54',ink:'#e9f8fc',mut:'#98c3d1',acc:'#ff8f66',ai:'#3a1204',L:'#a9d8e2',D:'#2b7089',F:'#06202e',T:'#0d3a50',W:'#f4fbff',B:'#0a2a3d',grain:0,rough:.12,metal:.15},
+ butula:{t:tx('البطولة'),x:tx('أخضر وكريمي مثل البطولات'),bg:'#173f2e',card:'#22573f',ink:'#f8f5e2',mut:'#b3cfb9',acc:'#ffd94f',ai:'#2c2400',L:'#eeebd3',D:'#5f8f4e',F:'#20392c',T:'#1d4d38',W:'#fbf7e6',B:'#26302b',grain:0,rough:.5,metal:0},
+ qasr:{t:tx('القصر'),x:tx('أحمر ملوكي ومعدن لمّاع'),bg:'#4d0c1a',card:'#6d1527',ink:'#fff0e8',mut:'#e3aaa8',acc:'#ffc4d1',ai:'#4d0c1a',L:'#f2cfc0',D:'#a3344a',F:'#3a0712',T:'#611020',W:'#f3d9a8',B:'#5d5a68',grain:0,rough:.24,metal:.85}};
 /* turned outlines: [radius,height]; shared by the 3D lathe and the flat icons */
 const BASE=[[0,0],[.36,0],[.375,.05],[.34,.1],[.3,.12],[.31,.16],[.25,.2]];
 const PROF={
@@ -64,7 +64,7 @@ function Board2D(host){
 /* ---------- 3D table ---------- */
 function Board3D(){
  if(!window.THREE)return null;let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'})}catch(e){return null}
- const cv=R.domElement;cv.className='b3';cv.setAttribute('aria-label','طاولة شطرنج ثلاثية الأبعاد');R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
+ const cv=R.domElement;cv.className='b3';cv.setAttribute('aria-label',tx('طاولة شطرنج ثلاثية الأبعاد'));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.5,90),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const sun=new THREE.DirectionalLight('#fff3e0',2.3);sun.position.set(-5,11,4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:2,far:26});sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;sun.shadow.radius=4;sc.add(sun,new THREE.HemisphereLight('#ffffff','#6b5546',.55));
  {const e=new THREE.Scene(),bx=(c,i,w,h,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};e.background=new THREE.Color('#3a3330');bx('#fff4e2',9,5,3,-6,7,3);bx('#dfeaff',5,3,6,8,4,-3);bx('#ffe2c0',3,8,1.5,0,5,-9);bx('#8a7767',1,20,20,0,-6,0);const g=new THREE.PMREMGenerator(R);sc.environment=g.fromScene(e,.03).texture;g.dispose()}
